@@ -5,7 +5,7 @@ import pytest
 
 from drug_label_assistant import data
 
-has_data = data.LABELS_PATH.exists() and data.QUESTIONS_PATH.exists()
+has_data = data.DRUG_LABELS_PATH.exists() and data.QUESTIONS_PATH.exists()
 needs_data = pytest.mark.skipif(
     not has_data, reason="run scripts/download_data.py first"
 )
@@ -22,9 +22,9 @@ def test_load_labels_skips_records_without_id_or_passages(tmp_path):
         {"set_id": "", "drug_name": "tmp", "chunks": []},
         {"set_id": "b", "drug_name": "B", "chunks": []},
     ])
-    labels = data.load_labels(path)
-    assert list(labels) == ["a"]
-    assert labels["a"].passages == ("p0", "p1")
+    drug_labels = data.load_drug_labels(path)
+    assert list(drug_labels) == ["a"]
+    assert drug_labels["a"].passages == ("p0", "p1")
 
 
 def test_load_questions_keeps_gold_order_and_drops_repeats(tmp_path):
@@ -45,16 +45,16 @@ def test_load_questions_keeps_gold_order_and_drops_repeats(tmp_path):
 
 @pytest.fixture(scope="module")
 def real():
-    return data.load_labels(), data.load_questions()
+    return data.load_drug_labels(), data.load_questions()
 
 
 @needs_data
 def test_real_data_counts(real):
-    labels, questions = real
-    assert len(labels) == 699  # the paper says 700
+    drug_labels, questions = real
+    assert len(drug_labels) == 699  # the paper says 700
     tasks = Counter(q.task for q in questions)
     assert tasks == {"factual": 9875, "multihop": 3398, "refusal": 3934}
-    assert all(q.set_id in labels for q in questions)
+    assert all(q.set_id in drug_labels for q in questions)
     assert all(not q.gold for q in questions if q.task == "refusal")
     assert all(len(q.gold) == 2 for q in questions if q.task == "multihop")
 
@@ -65,10 +65,10 @@ def normalize(text):
 
 @needs_data
 def test_gold_numbers_point_to_the_quoted_text(real):
-    labels, questions = real
+    drug_labels, questions = real
     misses = 0
     for q in questions:
-        passages = labels[q.set_id].passages
+        passages = drug_labels[q.set_id].passages
         for i, quoted in zip(q.gold, q.gold_texts):
             assert 0 <= i < len(passages)
             want, got = normalize(quoted), normalize(passages[i])

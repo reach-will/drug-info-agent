@@ -8,12 +8,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw" / "fdarxbench"
-LABELS_PATH = RAW_DIR / "labels.jsonl"
+DRUG_LABELS_PATH = RAW_DIR / "labels.jsonl"
 QUESTIONS_PATH = RAW_DIR / "qa.jsonl"
 
 
 @dataclass(frozen=True)
-class Label:
+class DrugLabel:
     set_id: str
     drug_name: str
     passages: tuple[str, ...]
@@ -36,15 +36,15 @@ def read_jsonl(path: Path) -> Iterator[dict]:
                 yield json.loads(line)
 
 
-def load_labels(path: Path = LABELS_PATH) -> dict[str, Label]:
-    """Return labels by set_id, skipping records with no id or no passages."""
-    labels = {}
+def load_drug_labels(path: Path = DRUG_LABELS_PATH) -> dict[str, DrugLabel]:
+    """Return drug labels by set_id, skipping records with no id or no passages."""
+    drug_labels = {}
     for rec in read_jsonl(path):
         if rec["set_id"] and rec["chunks"]:
-            labels[rec["set_id"]] = Label(
+            drug_labels[rec["set_id"]] = DrugLabel(
                 rec["set_id"], rec["drug_name"], tuple(rec["chunks"])
             )
-    return labels
+    return drug_labels
 
 
 def load_questions(path: Path = QUESTIONS_PATH) -> list[Question]:

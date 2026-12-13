@@ -2,7 +2,7 @@ import pytest
 
 from drug_label_assistant import data
 from drug_label_assistant.bm25 import BM25Index
-from drug_label_assistant.data import Label, Question
+from drug_label_assistant.data import DrugLabel, Question
 from drug_label_assistant.within_label import (
     PAPER_BM25,
     score_by_task,
@@ -10,7 +10,7 @@ from drug_label_assistant.within_label import (
 )
 
 needs_data = pytest.mark.skipif(
-    not (data.LABELS_PATH.exists() and data.QUESTIONS_PATH.exists()),
+    not (data.DRUG_LABELS_PATH.exists() and data.QUESTIONS_PATH.exists()),
     reason="run scripts/download_data.py first",
 )
 
@@ -31,13 +31,13 @@ def test_bm25_ranks_the_matching_passage_first():
 
 
 def test_search_stays_inside_each_questions_label():
-    labels = {
-        "a": Label("a", "A", ("headache is common", "store cold")),
-        "b": Label("b", "B", ("rash is common", "headache is rare")),
+    drug_labels = {
+        "a": DrugLabel("a", "A", ("headache is common", "store cold")),
+        "b": DrugLabel("b", "B", ("rash is common", "headache is rare")),
     }
     qs = [question("q1", "factual", [0], "a", "headache"),
           question("q2", "factual", [1], "b", "headache")]
-    run = search_within_label(labels, qs, k=1)
+    run = search_within_label(drug_labels, qs, k=1)
     assert run["q1"].keys() == {"0"}
     assert run["q2"].keys() == {"1"}
 
@@ -59,9 +59,9 @@ def test_questions_without_results_score_zero():
 
 @needs_data
 def test_reproduces_the_papers_bm25_scores():
-    labels = data.load_labels()
+    drug_labels = data.load_drug_labels()
     qs = [q for q in data.load_questions() if q.gold]
-    scores = score_by_task(qs, search_within_label(labels, qs))
+    scores = score_by_task(qs, search_within_label(drug_labels, qs))
     for task, paper in PAPER_BM25.items():
         for metric, value in paper.items():
             assert scores[task][metric] == pytest.approx(value, abs=0.005)

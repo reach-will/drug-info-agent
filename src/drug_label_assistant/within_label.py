@@ -7,7 +7,7 @@ from collections import defaultdict
 from ranx import Qrels, Run, evaluate
 
 from drug_label_assistant.bm25 import BM25Index
-from drug_label_assistant.data import Label, Question
+from drug_label_assistant.data import DrugLabel, Question
 
 METRICS = ["recall@1", "recall@5", "recall@10"]
 
@@ -19,7 +19,7 @@ PAPER_BM25 = {
 
 
 def search_within_label(
-    labels: dict[str, Label], questions: list[Question], k: int = 10
+    drug_labels: dict[str, DrugLabel], questions: list[Question], k: int = 10
 ) -> dict[str, dict[str, float]]:
     """Rank each question's label passages; return {qid: {passage: score}}."""
     by_label = defaultdict(list)
@@ -27,7 +27,7 @@ def search_within_label(
         by_label[q.set_id].append(q)
     run = {}
     for set_id, group in by_label.items():
-        index = BM25Index(labels[set_id].passages)
+        index = BM25Index(drug_labels[set_id].passages)
         results = index.search([q.text for q in group], k)
         for q, hits in zip(group, results):
             run[q.qid] = {str(i): score for i, score in hits}

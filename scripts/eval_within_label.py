@@ -21,9 +21,9 @@ OUT = Path(__file__).resolve().parents[1] / "results" / "within_label_bm25.json"
 
 
 def main() -> None:
-    labels = data.load_labels()
+    drug_labels = data.load_drug_labels()
     questions = [q for q in data.load_questions() if q.gold]
-    scores = score_by_task(questions, search_within_label(labels, questions))
+    scores = score_by_task(questions, search_within_label(drug_labels, questions))
 
     print(f"{'task':10}" + "".join(f"{m:>22}" for m in METRICS))
     for task, row in scores.items():
