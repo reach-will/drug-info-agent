@@ -1,23 +1,25 @@
 # Drug label assistant
 
-Agentic RAG over 700 FDA drug labels, built with Google ADK. The project has
-two parts:
+Agentic RAG over 699 FDA drug labels (the official documents that come with
+medicines), built with Google ADK. The project has two parts:
 
 1. **A retrieval study.** It compares BM25, dense, hybrid and reranked
    search on [FDARxBench](https://github.com/xiongbetty/FDARxBench)'s gold
-   passages. Each method is scored on two steps: finding the right label
-   among all 700, and finding the right passage inside it.
-2. **An agent.** It answers questions by combining label search with
+   passages. Each method is scored on two steps: finding the right drug
+   label among all of them, and finding the right passage inside it.
+2. **An agent.** It answers questions by combining drug label search with
    read-only SQL over openFDA tables (products, approvals, recalls,
    shortages). When a question needs a pharmacist, it drafts a review
    request and saves it only after the user approves.
 
 **Status:** the BM25 baseline reproduces the paper. Dense and hybrid search,
-search across all labels, SQL and the agent come next.
+search across all drug labels, SQL and the agent come next.
+
+This is a lookup tool over public FDA documents. It does not give medical advice.
 
 ## Results so far
 
-BM25 inside each question's own label, the paper's setting
+BM25 inside each question's own drug label, the paper's setting
 ([`results/within_label_bm25.json`](results/within_label_bm25.json)):
 
 | Questions | Recall@1 | Recall@5 | Recall@10 |
@@ -29,8 +31,6 @@ The paper doesn't state its BM25 settings. English stemming and stopwords
 match it. Recall is the share of a question's gold passages found in the
 top k.
 
-This is a lookup tool over public FDA documents. It does not give medical advice.
-
 ## Plan
 
 | Part | Approach |
@@ -41,43 +41,20 @@ This is a lookup tool over public FDA documents. It does not give medical advice
 | Agent | Google ADK with Gemini |
 | Agent evals | ADK evals with custom metrics: correct SQL results, search before answering, handoff when needed, no write without approval. Tool use is scored by outcomes rather than exact tool names, so renaming a tool doesn't break the tests. |
 
-FDARxBench's passages are used as they are, so its gold passage IDs stay valid.
+FDARxBench's passages are used as they are, so its gold passage numbers stay
+valid.
 
-## Get the data
-
-Needs Python 3.12 or newer, with no other packages.
-
-```
-python scripts/download_data.py
-```
-
-Files go to `data/raw/`. Running it again skips files that are already complete.
-Use `--refresh` to get the latest openFDA data.
-
-## Run the evaluation
+## How to run
 
 ```
 pip install -e ".[dev]"
+python scripts/download_data.py
 python scripts/eval_within_label.py
 pytest
 ```
 
-The tests include a check that BM25 still matches the paper within 0.005.
-
-| File | Contents |
-|---|---|
-| `fdarxbench/labels.jsonl` | Drug labels split into passages |
-| `fdarxbench/qa.jsonl` | Questions with gold answers and gold passages |
-| `openfda/shortages.json.zip` | Drug shortages |
-| `openfda/enforcement.json.zip` | Drug recalls |
-| `openfda/ndc.json.zip` | Drug products |
-| `openfda/drugsfda.json.zip` | Drug approvals |
-| `openfda/linked_labels.jsonl.gz` | Full labels of drugs that have a shortage or recall (not used yet) |
-| `manifest.json` | Source, date, record count and SHA-256 of every file |
-
-FDARxBench is pinned to one commit, so it is always the same. openFDA publishes
-only its current data, so a later download can differ. `manifest.json` records
-which version you have.
+[docs/pipeline.md](docs/pipeline.md) explains each step: what it reads and
+writes, how long it takes, what the tests check, and the terms used.
 
 ## Data sources
 
