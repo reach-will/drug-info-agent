@@ -1,0 +1,32 @@
+{
+  "retriever": "bm25",
+  "scope": "within_label",
+  "questions": {
+    "factual": 9875,
+    "multihop": 3398
+  },
+  "scores": {
+    "factual": {
+      "recall@1": 0.5581179193617225,
+      "recall@5": 0.7476384191975274,
+      "recall@10": 0.7971132703053923
+    },
+    "multihop": {
+      "recall@1": 0.3553560918187169,
+      "recall@5": 0.7770747498528546,
+      "recall@10": 0.883313713949382
+    }
+  },
+  "paper": {
+    "factual": {
+      "recall@1": 0.558,
+      "recall@5": 0.748,
+      "recall@10": 0.797
+    },
+    "multihop": {
+      "recall@1": 0.355,
+      "recall@5": 0.778,
+      "recall@10": 0.883
+    }
+  }
+}

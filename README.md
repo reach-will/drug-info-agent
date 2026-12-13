@@ -12,7 +12,22 @@ two parts:
    shortages). When a question needs a pharmacist, it drafts a review
    request and saves it only after the user approves.
 
-**Status:** the data download works. Search, SQL and the agent come next.
+**Status:** the BM25 baseline reproduces the paper. Dense and hybrid search,
+search across all labels, SQL and the agent come next.
+
+## Results so far
+
+BM25 inside each question's own label, the paper's setting
+([`results/within_label_bm25.json`](results/within_label_bm25.json)):
+
+| Questions | Recall@1 | Recall@5 | Recall@10 |
+|---|---|---|---|
+| Factual (9,875) | 0.558 (paper 0.558) | 0.748 (paper 0.748) | 0.797 (paper 0.797) |
+| Multi-hop (3,398) | 0.355 (paper 0.355) | 0.777 (paper 0.778) | 0.883 (paper 0.883) |
+
+The paper doesn't state its BM25 settings. English stemming and stopwords
+match it. Recall is the share of a question's gold passages found in the
+top k.
 
 This is a lookup tool over public FDA documents. It does not give medical advice.
 
@@ -38,6 +53,16 @@ python scripts/download_data.py
 
 Files go to `data/raw/`. Running it again skips files that are already complete.
 Use `--refresh` to get the latest openFDA data.
+
+## Run the evaluation
+
+```
+pip install -e ".[dev]"
+python scripts/eval_within_label.py
+pytest
+```
+
+The tests include a check that BM25 still matches the paper within 0.005.
 
 | File | Contents |
 |---|---|
