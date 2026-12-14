@@ -3,6 +3,7 @@ name = "drug-label-assistant"
 version = "0.1.0"
 description = "An agent that answers drug shortage, recall and label questions with document search and SQL."
 requires-python = ">=3.12"
+license = "Apache-2.0"
 dependencies = ["bm25s>=0.3", "PyStemmer>=3.2", "ranx>=0.3.21"]
 
 [project.optional-dependencies]

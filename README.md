@@ -79,3 +79,7 @@ writes, how long it takes, what the tests check, and the terms used.
   described in [the paper](https://arxiv.org/abs/2603.19539).
 - [openFDA](https://open.fda.gov/) ([CC0 unless noted](https://open.fda.gov/license/)).
   The FDA does not endorse this project.
+
+## License
+
+[Apache 2.0](LICENSE), the same as FDARxBench.
