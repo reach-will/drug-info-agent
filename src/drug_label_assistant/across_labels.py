@@ -1,0 +1,119 @@
+"""Search all drug labels at once, as a real user's question would need.
+
+Two scores per question:
+- label-finding: is the question's own drug label among the top k labels?
+- passage-finding: are its gold passages among the top k passages?
+
+Passage ids are "<set_id>:<passage number>", so they are unique across
+drug labels.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+
+from drug_label_assistant.bm25 import BM25Index
+from drug_label_assistant.data import DrugLabel, Question
+from drug_label_assistant.within_label import score_by_task
+
+Run = dict[str, dict[str, float]]
+
+
+def passage_id(set_id: str, number: int) -> str:
+    return f"{set_id}:{number}"
+
+
+def set_id_of(pid: str) -> str:
+    return pid.rsplit(":", 1)[0]
+
+
+def _search(
+    drug_labels: dict[str, DrugLabel],
+    set_ids: list[str],
+    questions: list[Question],
+    k: int,
+) -> Run:
+    ids, texts = [], []
+    for set_id in set_ids:
+        for n, text in enumerate(drug_labels[set_id].passages):
+            ids.append(passage_id(set_id, n))
+            texts.append(text)
+    results = BM25Index(texts).search([q.text for q in questions], k)
+    return {
+        q.qid: {ids[i]: score for i, score in hits}
+        for q, hits in zip(questions, results)
+    }
+
+
+def search_all(
+    drug_labels: dict[str, DrugLabel], questions: list[Question], k: int = 100
+) -> Run:
+    """Rank passages from every drug label with one BM25 index."""
+    return _search(drug_labels, list(drug_labels), questions, k)
+
+
+class DrugNameMatcher:
+    """Finds the drug labels whose drug name appears in a question."""
+
+    def __init__(self, drug_labels: dict[str, DrugLabel]):
+        self._names = [
+            (set_id, name := label.drug_name.lower(),
+             re.compile(rf"(?<!\w){re.escape(name)}(?!\w)"))
+            for set_id, label in drug_labels.items()
+        ]
+
+    def __call__(self, text: str) -> list[str]:
+        text = text.lower()
+        # The substring check is a fast pre-filter; the regex then requires
+        # whole words, so "Aspirin" doesn't match "aspirins".
+        return [
+            set_id
+            for set_id, name, pattern in self._names
+            if name in text and pattern.search(text)
+        ]
+
+
+def search_named_drugs(
+    drug_labels: dict[str, DrugLabel], questions: list[Question], k: int = 100
+) -> Run:
+    """Baseline: search only drug labels named in the question.
+
+    If the question names no drug, search all drug labels.
+    """
+    match = DrugNameMatcher(drug_labels)
+    groups = defaultdict(list)
+    for q in questions:
+        groups[tuple(match(q.text)) or tuple(drug_labels)].append(q)
+    run = {}
+    for set_ids, group in groups.items():
+        run.update(_search(drug_labels, list(set_ids), group, k))
+    return run
+
+
+def to_label_run(run: Run) -> Run:
+    """Rank drug labels by their best passage's score."""
+    label_run = {}
+    for qid, hits in run.items():
+        best = {}
+        for pid, score in hits.items():
+            set_id = set_id_of(pid)
+            best[set_id] = max(score, best.get(set_id, score))
+        label_run[qid] = best
+    return label_run
+
+
+def score_both(
+    questions: list[Question], run: Run
+) -> dict[str, dict[str, dict[str, float]]]:
+    """Label-finding and passage-finding recall@k, per task."""
+    return {
+        "label": score_by_task(
+            questions, to_label_run(run), lambda q: [q.set_id]
+        ),
+        "passage": score_by_task(
+            questions,
+            run,
+            lambda q: [passage_id(q.set_id, g) for g in q.gold],
+        ),
+    }

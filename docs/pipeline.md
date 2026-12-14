@@ -13,6 +13,8 @@ Steps are listed in the order they run.
 | Gold passages | The passages that contain a question's answer. These are the ground truth that search is scored against. |
 | qrels / run | ranx's names for the gold passages per question (qrels) and the ranked passages a retriever returned (run). |
 | Recall@k | Share of a question's gold passages found in the top k results, averaged over questions. |
+| Label-finding | Whether the question's own drug label is among the top k drug labels. Each drug label is ranked by its best passage. With one right answer, recall@k here is just "found or not". |
+| Passage-finding | Recall@k on passages, when passages from all drug labels compete. |
 
 ## Setup
 
@@ -95,11 +97,45 @@ python scripts/eval_within_label.py
   recall on a hand-worked example, and a real-data check that fails if the
   scores drift more than 0.005 from the paper.
 
+## 4. Search across all drug labels
+
+```
+python scripts/eval_across_labels.py
+```
+
+- **What it does:** the realistic setting. A user's question doesn't come
+  with its drug label attached, so search has to find the right drug label
+  among 699 (32,252 passages) and the right passage in it. Each question is
+  scored on label-finding and passage-finding separately, so a miss can be
+  traced to the step that failed.
+- **Retrievers:**
+  - `bm25_all_labels`: one BM25 index over every passage.
+  - `bm25_named_drugs_first`: a baseline. If the question contains a drug
+    label's drug name (whole words, any case), search only those drug
+    labels. If it names none, search all of them.
+- **Splits:** all questions, questions that name their own drug (11,485),
+  and questions that don't (1,788). Of those 1,788, 517 name a different
+  drug label's drug and 1,271 match no drug name at all.
+- **Writes:** `results/across_labels_bm25.json`.
+- **Time:** about 50 seconds.
+- **Checks** (`tests/test_across_labels.py`): passage ids stay unique across
+  drug labels, name matching ignores case but needs whole words, the filter
+  searches only the named drug labels, a drug label scores as its best
+  passage, label-finding and passage-finding are scored separately, the
+  11,485 count, and that searching all drug labels scores lower than
+  searching one (on 1 in 20 questions, for speed).
+
+Many "wrong drug" misses are ambiguous questions rather than search errors.
+For example, "What are the contraindications for acetazolamide therapy?" is
+gold for the *Acetazolamide Extended-Release* drug label, but the plain
+*Acetazolamide* drug label answers it too. The benchmark counts only one as
+right.
+
 ## Run all checks
 
 ```
 pytest
 ```
 
-About 15 to 20 seconds. The first run after installing is slower while ranx
+About 20 seconds. The first run after installing is slower while ranx
 compiles. Tests that need the real data are skipped until step 1 has run.
