@@ -33,7 +33,7 @@ considered.
 |---|---|
 | [0001](decisions/0001-fdarxbench-and-openfda.md) | Use FDARxBench and openFDA as the data |
 | [0002](decisions/0002-passages-as-is.md) | Use FDARxBench's passages as they are, without re-chunking |
-| [0003](decisions/0003-search-in-python.md) | Run search in Python with numpy, not a vector database |
+| [0003](decisions/0003-search-in-python.md) | Run search in Python with numpy |
 | [0004](decisions/0004-ranx-for-metrics.md) | Score retrieval with ranx, not hand-written metrics |
 | [0005](decisions/0005-google-adk.md) | Build the agent with Google ADK only |
 | [0006](decisions/0006-postgres-in-docker.md) | Run Postgres in Docker for the openFDA tables |

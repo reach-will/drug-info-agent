@@ -1,4 +1,4 @@
-# 0003: Run search in Python with numpy, not a vector database
+# 0003: Run search in Python with numpy
 
 **Status:** accepted, 2026-12-14
 
@@ -28,5 +28,3 @@ with vectors cached as files. Postgres holds only the openFDA tables.
   It would matter with millions of vectors, changing data or SQL filters
   combined with search. A possible last step: a pgvector backend with a
   test that it returns the same results as numpy.
-- **Qdrant, Chroma, Weaviate, Elasticsearch:** another service to run,
-  for no gain at this size.

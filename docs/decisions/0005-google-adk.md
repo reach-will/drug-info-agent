@@ -10,10 +10,12 @@ user to approve actions, a local UI to inspect runs, and evals.
 ## Decision
 
 Use [Google ADK](https://google.github.io/adk-docs/) with Gemini, and its
-own evaluation tools. No LangChain, LangGraph or other agent frameworks.
+own evaluation tools, for all agent code.
 
 ## Why
 
+- The project is meant to show ADK in depth; this was a fixed choice
+  from the start, not the result of comparing frameworks.
 - ADK covers tools, approvals, a local dev UI (`adk web`) and evals in one
   framework.
 - One framework keeps the project focused on the agent's behaviour, not
@@ -21,5 +23,6 @@ own evaluation tools. No LangChain, LangGraph or other agent frameworks.
 
 ## Considered
 
-- **LangChain, LangGraph, LlamaIndex:** overlap with ADK.
-- **Phoenix or Langfuse for tracing:** `adk web` is enough for now.
+Other agent frameworks weren't compared. Tracing uses `adk web` for now;
+a dedicated tracing tool can be evaluated later if runs get hard to
+inspect.

@@ -23,5 +23,3 @@ on a hand-worked example.
 
 - **Hand-written metrics:** good for learning, but a weaker result to show.
   The hand-worked test covers understanding instead.
-- **DeepEval, Ragas:** aimed at LLM-judged answer quality, not search
-  scored against gold passages.
