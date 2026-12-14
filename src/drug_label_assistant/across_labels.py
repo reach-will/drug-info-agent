@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from collections.abc import Callable
 
 from drug_label_assistant.bm25 import BM25Index
 from drug_label_assistant.data import DrugLabel, Question
@@ -28,12 +29,13 @@ def set_id_of(pid: str) -> str:
     return pid.rsplit(":", 1)[0]
 
 
-def _search(
+def bm25_search(
     drug_labels: dict[str, DrugLabel],
     set_ids: list[str],
     questions: list[Question],
     k: int,
 ) -> Run:
+    """Rank the passages of the given drug labels with one BM25 index."""
     ids, texts = [], []
     for set_id in set_ids:
         for n, text in enumerate(drug_labels[set_id].passages):
@@ -46,11 +48,19 @@ def _search(
     }
 
 
+# A search function ranks the passages of the given drug labels
+# (drug_labels, set_ids, questions, k) -> Run. BM25 and dense both fit.
+Search = Callable[[dict[str, DrugLabel], list[str], list[Question], int], Run]
+
+
 def search_all(
-    drug_labels: dict[str, DrugLabel], questions: list[Question], k: int = 100
+    drug_labels: dict[str, DrugLabel],
+    questions: list[Question],
+    k: int = 100,
+    search: Search = bm25_search,
 ) -> Run:
-    """Rank passages from every drug label with one BM25 index."""
-    return _search(drug_labels, list(drug_labels), questions, k)
+    """Rank passages from every drug label."""
+    return search(drug_labels, list(drug_labels), questions, k)
 
 
 class DrugNameMatcher:
@@ -75,7 +85,10 @@ class DrugNameMatcher:
 
 
 def search_named_drugs(
-    drug_labels: dict[str, DrugLabel], questions: list[Question], k: int = 100
+    drug_labels: dict[str, DrugLabel],
+    questions: list[Question],
+    k: int = 100,
+    search: Search = bm25_search,
 ) -> Run:
     """Baseline: search only drug labels named in the question.
 
@@ -87,7 +100,7 @@ def search_named_drugs(
         groups[tuple(match(q.text)) or tuple(drug_labels)].append(q)
     run = {}
     for set_ids, group in groups.items():
-        run.update(_search(drug_labels, list(set_ids), group, k))
+        run.update(search(drug_labels, list(set_ids), group, k))
     return run
 
 
