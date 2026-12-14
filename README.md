@@ -12,9 +12,9 @@ medicines), built with Google ADK. The project has two parts:
    shortages). When a question needs a pharmacist, it drafts a review
    request and saves it only after the user approves.
 
-**Status:** the BM25 baseline reproduces the paper, and BM25 search across
-all drug labels is scored. Dense and hybrid search, SQL and the agent come
-next.
+**Status:** the BM25 baseline reproduces the paper, and BM25 and dense
+search across all drug labels are scored. Hybrid search, a reranker, SQL
+and the agent come next.
 
 This is a lookup tool over public FDA documents. It does not give medical advice.
 
@@ -32,20 +32,27 @@ The paper doesn't state its BM25 settings. English stemming and stopwords
 match it. Recall is the share of a question's gold passages found in the
 top k.
 
-BM25 across all 699 drug labels
-([`results/across_labels_bm25.json`](results/across_labels_bm25.json)),
+Search across all 699 drug labels
+([`results/across_labels.json`](results/across_labels.json)),
 recall@1 / @10:
 
 | Search | Finds the drug label | Finds the passage, factual | Finds the passage, multi-hop |
 |---|---|---|---|
-| All drug labels | 0.86 / 0.99 | 0.43 / 0.71 | 0.28 / 0.68 |
-| Drug labels named in the question first | 0.93 / 0.96 | 0.51 / 0.75 | 0.32 / 0.81 |
+| BM25, all drug labels | 0.86 / 0.99 | 0.43 / 0.71 | 0.28 / 0.68 |
+| BM25, drug labels named in the question first | 0.93 / 0.96 | 0.51 / 0.75 | 0.32 / 0.81 |
+| Dense, all drug labels | 0.91 / 1.00 | 0.46 / 0.77 | 0.27 / 0.74 |
+| Dense, drug labels named in the question first | 0.94 / 0.96 | 0.47 / 0.76 | 0.28 / 0.76 |
 
-Drug-label scores combine factual and multi-hop questions. A plain
-drug-name filter beats changing nothing: it puts the right drug label first
-more often and finds more passages. It costs recall at 10, because when a
-question names a different drug (often a near-duplicate, like plain and
-extended-release acetazolamide), the filter hides the right one.
+Drug-label scores combine factual and multi-hop questions. Dense search
+uses [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5).
+
+- A plain drug-name filter helps BM25 a lot: it puts the right drug label
+  first more often and finds more passages. It costs recall at 10, because
+  when a question names a different drug (often a near-duplicate, like
+  plain and extended-release acetazolamide), the filter hides the right one.
+- Dense search alone gets most of that gain at the top without the loss at
+  10, and the filter adds little to it.
+- No significance tests yet; they come with hybrid search.
 
 ## Plan
 
