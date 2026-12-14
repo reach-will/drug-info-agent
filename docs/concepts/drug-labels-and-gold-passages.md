@@ -1,0 +1,58 @@
+# Drug labels and gold passages
+
+## Drug label
+
+A drug label is the official FDA document that comes with a medicine (the
+package insert). It has standard sections: Indications and Usage, Dosage
+and Administration, Contraindications, Warnings, Adverse Reactions and so
+on. Each drug label has a `set_id`, the FDA's id for it.
+
+In this project "label" never means a machine-learning label. That's why
+the code says `DrugLabel` and `load_drug_labels()`.
+
+FDARxBench has 699 drug labels (the paper says 700; 5 records in the file
+are empty).
+
+## Passage
+
+FDARxBench splits each drug label into passages of about one section each
+(32,252 in total, median about 53 words). Search returns passages, and a
+passage is identified by its drug label and its number inside it, written
+`<set_id>:<number>`.
+
+## Question
+
+A test question tied to one drug label, of one of three types:
+
+| Type | Count | Gold passages |
+|---|---|---|
+| Factual | 9,875 | Usually 1 (sometimes 2-5) |
+| Multi-hop | 3,398 | Always 2: the answer needs both |
+| Unanswerable | 3,934 | None: the drug label doesn't answer it |
+
+## Gold passages
+
+The gold passages of a question are the passages that contain its answer.
+They are the ground truth that search is scored against, like `y_true` in
+classification. The benchmark's authors chose them when writing the
+questions.
+
+This is standard in search benchmarks (TREC, BEIR, MS MARCO): a set of
+questions, a collection of documents, and for each question the documents
+that answer it. ranx calls these "qrels" (query relevance judgments).
+
+Two quirks of FDARxBench's gold passages:
+
+- **88 wrong numbers.** In 88 multi-hop cases the gold number points to a
+  different passage than the text the benchmark quotes. They're kept so
+  scores stay comparable with the paper.
+- **Near-duplicates count as wrong.** Some drugs have near-identical drug
+  labels (plain and extended-release acetazolamide). A question about one
+  may be answered by the other, but only one is gold.
+
+## Code
+
+- [`src/drug_label_assistant/data.py`](../../src/drug_label_assistant/data.py):
+  `load_drug_labels()` and `load_questions()`.
+- [`tests/test_data.py`](../../tests/test_data.py): the counts and quirks
+  above.

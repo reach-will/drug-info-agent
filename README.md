@@ -77,7 +77,8 @@ python scripts/eval_across_labels.py
 pytest
 ```
 
-[docs/pipeline.md](docs/pipeline.md) explains each step: what it reads and
+The [project wiki](docs/README.md) explains the concepts, decisions and
+findings. [docs/pipeline.md](docs/pipeline.md) explains each step: what it reads and
 writes, how long it takes, what the tests check, and the terms used.
 
 ## Data sources

@@ -1,6 +1,7 @@
 # Working on this repo
 
-Read `README.md` and `docs/pipeline.md` first. If `notes/plan.md` exists
+Read `README.md`, `docs/README.md` (the project wiki) and
+`docs/pipeline.md` first. If `notes/plan.md` exists
 (private, gitignored), read it too: it holds the plan and the next step.
 
 ## Setup and checks
@@ -26,6 +27,15 @@ Read `README.md` and `docs/pipeline.md` first. If `notes/plan.md` exists
   what it reads and writes, how long it takes, and what the tests check.
 - The README stays short: what the project is, results, and how to run it.
 - README conclusions say only what the numbers support.
+- `docs/` is the project wiki (index: `docs/README.md`). Each step updates
+  it in the same commits as the code:
+  - a page in `docs/concepts/` for each new idea, in plain words, linked
+    to the code that uses it;
+  - a numbered page in `docs/decisions/` for each decision (status,
+    context, decision, why, considered); a changed decision gets a new
+    page, and the old one stays;
+  - new results in `docs/findings.md`, newest first.
+- Use relative markdown links, so pages work on GitHub and in Obsidian.
 
 ## Words
 

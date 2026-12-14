@@ -5,6 +5,8 @@ Steps are listed in the order they run.
 
 ## Terms
 
+Short versions; the [wiki](README.md) has a page for each idea.
+
 | Term | Meaning |
 |---|---|
 | Drug label | The official FDA document for one medicine (the package insert), with sections like Indications, Dosage and Warnings. Not a machine-learning label. |
@@ -125,7 +127,7 @@ python scripts/eval_across_labels.py
     labels. If it names none, search all of them.
 - **Dense model:** [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5)
   (33M parameters, 384-number vectors), with the query prefix the model
-  expects. Passages longer than 512 tokens (about 5%) are cut at 512.
+  expects. Passages longer than 512 tokens (about 6%) are cut at 512.
 - **Splits:** all questions, questions that name their own drug (11,485),
   and questions that don't (1,788). Of those 1,788, 517 name a different
   drug label's drug and 1,271 match no drug name at all.
