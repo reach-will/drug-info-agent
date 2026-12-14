@@ -15,6 +15,8 @@ Steps are listed in the order they run.
 | Recall@k | Share of a question's gold passages found in the top k results, averaged over questions. |
 | Label-finding | Whether the question's own drug label is among the top k drug labels. Each drug label is ranked by its best passage. With one right answer, recall@k here is just "found or not". |
 | Passage-finding | Recall@k on passages, when passages from all drug labels compete. |
+| BM25 | Keyword search: ranks passages by the question's words they contain, weighting rare words higher. |
+| Dense search | Meaning search: a small model turns each passage and question into a vector (an embedding), and passages are ranked by how close their vector is to the question's. It can match "kidney" to "renal"; BM25 can't. |
 
 ## Setup
 
@@ -24,6 +26,14 @@ Needs Python 3.12 or newer.
 python -m venv .venv
 .venv\Scripts\activate        # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
+```
+
+Dense search runs on CPU, but a GPU is much faster. For an NVIDIA GPU,
+install the CUDA build of PyTorch first, as shown on
+[pytorch.org](https://pytorch.org/get-started/locally/), for example:
+
+```
+pip install torch --index-url https://download.pytorch.org/whl/cu126
 ```
 
 ## 1. Download the data
@@ -108,22 +118,31 @@ python scripts/eval_across_labels.py
   among 699 (32,252 passages) and the right passage in it. Each question is
   scored on label-finding and passage-finding separately, so a miss can be
   traced to the step that failed.
-- **Retrievers:**
-  - `bm25_all_labels`: one BM25 index over every passage.
-  - `bm25_named_drugs_first`: a baseline. If the question contains a drug
-    label's drug name (whole words, any case), search only those drug
+- **Retrievers:** BM25 and dense search, each run two ways:
+  - `*_all_labels`: rank every passage.
+  - `*_named_drugs_first`: a baseline filter. If the question contains a
+    drug label's drug name (whole words, any case), search only those drug
     labels. If it names none, search all of them.
+- **Dense model:** [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5)
+  (33M parameters, 384-number vectors), with the query prefix the model
+  expects. Passages longer than 512 tokens (about 5%) are cut at 512.
 - **Splits:** all questions, questions that name their own drug (11,485),
   and questions that don't (1,788). Of those 1,788, 517 name a different
   drug label's drug and 1,271 match no drug name at all.
-- **Writes:** `results/across_labels_bm25.json`.
-- **Time:** about 50 seconds.
-- **Checks** (`tests/test_across_labels.py`): passage ids stay unique across
+- **Writes:** `results/across_labels.json`, and the embeddings to
+  `data/cache/embeddings/` so later runs skip the model.
+- **Time:** about 2 minutes, plus about 4 minutes the first time to embed
+  32,252 passages and 13,273 questions on an RTX 2050 (4 GB). The first run
+  also downloads the model (about 130 MB).
+- **Checks** (`tests/test_across_labels.py`, `tests/test_dense.py`): passage ids stay unique across
   drug labels, name matching ignores case but needs whole words, the filter
   searches only the named drug labels, a drug label scores as its best
   passage, label-finding and passage-finding are scored separately, the
   11,485 count, and that searching all drug labels scores lower than
-  searching one (on 1 in 20 questions, for speed).
+  searching one (on 1 in 20 questions, for speed). For dense search: top-k
+  ordering, that it plugs into both ways of searching (tested with a tiny
+  fake model), and that the real model matches "renal impairment" to a
+  passage about "kidney problems" and caches its vectors.
 
 Many "wrong drug" misses are ambiguous questions rather than search errors.
 For example, "What are the contraindications for acetazolamide therapy?" is
@@ -137,5 +156,5 @@ right.
 pytest
 ```
 
-About 20 seconds. The first run after installing is slower while ranx
+About 1 minute, mostly loading the dense model and compiling ranx. The first run after installing is slower while ranx
 compiles. Tests that need the real data are skipped until step 1 has run.

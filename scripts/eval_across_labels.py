@@ -1,7 +1,7 @@
-"""Score BM25 over all drug labels, with and without a drug-name filter.
+"""Score search over all drug labels, with and without a drug-name filter.
 
 Usage: python scripts/eval_across_labels.py
-Writes results/across_labels_bm25.json.
+Writes results/across_labels.json.
 """
 
 from __future__ import annotations
@@ -16,14 +16,10 @@ from drug_label_assistant.across_labels import (
     search_all,
     search_named_drugs,
 )
+from drug_label_assistant.dense import DenseSearch, Encoder
 from drug_label_assistant.within_label import METRICS
 
-OUT = Path(__file__).resolve().parents[1] / "results" / "across_labels_bm25.json"
-
-RETRIEVERS = {
-    "bm25_all_labels": search_all,
-    "bm25_named_drugs_first": search_named_drugs,
-}
+OUT = Path(__file__).resolve().parents[1] / "results" / "across_labels.json"
 
 
 def main() -> None:
@@ -37,21 +33,33 @@ def main() -> None:
         "does_not_name_its_drug": [q for q in questions if not names_own[q.qid]],
     }
 
+    encoder = Encoder()
+    dense_model = encoder.model_name
+    dense = DenseSearch(drug_labels, questions, encoder)
+    runs = {
+        "bm25_all_labels": lambda: search_all(drug_labels, questions),
+        "bm25_named_drugs_first": lambda: search_named_drugs(drug_labels, questions),
+        "dense_all_labels": lambda: search_all(drug_labels, questions, search=dense),
+        "dense_named_drugs_first": lambda: search_named_drugs(
+            drug_labels, questions, search=dense
+        ),
+    }
+
     results = {}
-    for name, search in RETRIEVERS.items():
-        run = search(drug_labels, questions)
+    for name, make_run in runs.items():
+        run = make_run()
         results[name] = {
             subset: score_both(qs, run) for subset, qs in subsets.items()
         }
 
     for subset in subsets:
         print(f"\n{subset} ({len(subsets[subset])} questions)")
-        print(f"{'retriever':24}{'level':9}{'task':10}"
+        print(f"{'retriever':26}{'level':9}{'task':10}"
               + "".join(f"{m:>11}" for m in METRICS))
-        for name in RETRIEVERS:
+        for name in runs:
             for level, by_task in results[name][subset].items():
                 for task, row in by_task.items():
-                    print(f"{name:24}{level:9}{task:10}"
+                    print(f"{name:26}{level:9}{task:10}"
                           + "".join(f"{row[m]:>11.3f}" for m in METRICS))
 
     counts = {
@@ -61,7 +69,8 @@ def main() -> None:
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(
         json.dumps(
-            {"scope": "across_labels", "questions": counts, "scores": results},
+            {"scope": "across_labels", "dense_model": dense_model,
+             "questions": counts, "scores": results},
             indent=2,
         )
         + "\n",
