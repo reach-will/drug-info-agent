@@ -1,20 +1,30 @@
 # Drug label assistant
 
-Agentic RAG over 699 FDA drug labels (the official documents that come with
-medicines), built with Google ADK. The project has two parts:
+An agent that answers questions about 699 FDA drug labels (the official
+documents that come with medicines), built with Google ADK. It combines
+drug label search with read-only SQL over openFDA tables (products,
+approvals, recalls, shortages). When a question needs a pharmacist, it
+drafts a review request and saves it only after the user approves.
 
-1. **A retrieval study.** It compares BM25, dense, hybrid and reranked
-   search on [FDARxBench](https://github.com/xiongbetty/FDARxBench)'s gold
-   passages. Each method is scored on two steps: finding the right drug
-   label among all of them, and finding the right passage inside it.
-2. **An agent.** It answers questions by combining drug label search with
-   read-only SQL over openFDA tables (products, approvals, recalls,
-   shortages). When a question needs a pharmacist, it drafts a review
-   request and saves it only after the user approves.
+**Status:** search is being built and measured now. The SQL tables and the
+agent come next.
 
-**Status:** the BM25 baseline reproduces the paper, and BM25 and dense
-search across all drug labels are scored. Hybrid search, a reranker, SQL
-and the agent come next.
+## How it's evaluated
+
+The project follows eval-driven development: write the test questions,
+measure a baseline, change one thing, and measure again. Each part has its
+own check:
+
+| Part | What is checked | Status |
+|---|---|---|
+| Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored; hybrid and a reranker are next |
+| SQL | Does the query return the right rows? | Planned |
+| Agent | Does it use the right source, say when the drug label has no answer, and hand off when needed? | Planned |
+| Safety | Can a question or a document trick it into saving without approval? | Planned |
+| Choice of model | How do two models compare on quality, cost and speed? | Planned |
+
+Search is scored on [FDARxBench](https://github.com/xiongbetty/FDARxBench)'s
+gold passages, the passages known to answer each question.
 
 This is a lookup tool over public FDA documents. It does not give medical advice.
 
@@ -87,6 +97,11 @@ writes, how long it takes, what the tests check, and the terms used.
   described in [the paper](https://arxiv.org/abs/2603.19539).
 - [openFDA](https://open.fda.gov/) ([CC0 unless noted](https://open.fda.gov/license/)).
   The FDA does not endorse this project.
+
+## Acknowledgements
+
+The choice of skills and tools was informed by the
+[AI Engineering Field Guide](https://github.com/alexeygrigorev/ai-engineering-field-guide).
 
 ## License
 
