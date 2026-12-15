@@ -1,5 +1,8 @@
 # Drug label assistant
 
+**An eval-driven AI agent for FDA drug labels: search, SQL and human
+approval, each measured against a baseline before it changes.**
+
 An agent that answers questions about 699 FDA drug labels (the official
 documents that come with medicines), built with Google ADK. It combines
 drug label search with read-only SQL over openFDA tables (products,
