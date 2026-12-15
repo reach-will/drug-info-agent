@@ -34,6 +34,6 @@ BM25's word counts, where most words are absent from a given passage.
 
 ## Code
 
-- [`dense.py`](../../src/drug_label_assistant/dense.py): `Encoder`
+- [`dense.py`](../../src/drug_info_agent/dense.py): `Encoder`
   (embedding and caching), `top_k()` and `DenseSearch`.
 - [`tests/test_dense.py`](../../tests/test_dense.py).

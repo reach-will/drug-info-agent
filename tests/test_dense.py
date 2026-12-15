@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from drug_label_assistant.across_labels import search_all, search_named_drugs
-from drug_label_assistant.data import DrugLabel, Question
-from drug_label_assistant.dense import DenseSearch, Encoder, top_k
+from drug_info_agent.across_labels import search_all, search_named_drugs
+from drug_info_agent.data import DrugLabel, Question
+from drug_info_agent.dense import DenseSearch, Encoder, top_k
 
 DRUG_LABELS = {
     "a": DrugLabel("a", "Aspirin", ("bleeding", "storage")),

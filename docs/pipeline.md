@@ -74,7 +74,7 @@ published later.
 ## 2. Load drug labels and questions
 
 There's no command for this step: every later step calls
-`drug_label_assistant.data`, which reads the FDARxBench files into:
+`drug_info_agent.data`, which reads the FDARxBench files into:
 
 - **Drug labels:** 699 labels, each a list of passages. The file has 704
   records; 5 have no id or passages and are skipped. The paper says 700.

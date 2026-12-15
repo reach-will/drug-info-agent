@@ -31,6 +31,6 @@ others. Not tried yet.
 
 ## Code
 
-- [`across_labels.py`](../../src/drug_label_assistant/across_labels.py):
+- [`across_labels.py`](../../src/drug_info_agent/across_labels.py):
   `DrugNameMatcher` and `search_named_drugs()`, which works with BM25 or
   dense search.

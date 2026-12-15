@@ -1,9 +1,9 @@
 import pytest
 
-from drug_label_assistant import data
-from drug_label_assistant.bm25 import BM25Index
-from drug_label_assistant.data import DrugLabel, Question
-from drug_label_assistant.within_label import (
+from drug_info_agent import data
+from drug_info_agent.bm25 import BM25Index
+from drug_info_agent.data import DrugLabel, Question
+from drug_info_agent.within_label import (
     PAPER_BM25,
     score_by_task,
     search_within_label,

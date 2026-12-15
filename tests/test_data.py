@@ -3,7 +3,7 @@ from collections import Counter
 
 import pytest
 
-from drug_label_assistant import data
+from drug_info_agent import data
 
 has_data = data.DRUG_LABELS_PATH.exists() and data.QUESTIONS_PATH.exists()
 needs_data = pytest.mark.skipif(

@@ -1,15 +1,15 @@
 import pytest
 
-from drug_label_assistant import data
-from drug_label_assistant.across_labels import (
+from drug_info_agent import data
+from drug_info_agent.across_labels import (
     DrugNameMatcher,
     score_both,
     search_all,
     search_named_drugs,
     to_label_run,
 )
-from drug_label_assistant.data import DrugLabel, Question
-from drug_label_assistant.within_label import score_by_task, search_within_label
+from drug_info_agent.data import DrugLabel, Question
+from drug_info_agent.within_label import score_by_task, search_within_label
 
 needs_data = pytest.mark.skipif(
     not (data.DRUG_LABELS_PATH.exists() and data.QUESTIONS_PATH.exists()),

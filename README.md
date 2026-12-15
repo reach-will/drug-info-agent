@@ -1,4 +1,4 @@
-# Drug label assistant
+# Drug info agent
 
 **An AI agent that answers questions about FDA drug labels, built with
 eval-driven development.**

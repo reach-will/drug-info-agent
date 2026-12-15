@@ -13,8 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
-from drug_label_assistant.across_labels import Run, passage_id
-from drug_label_assistant.data import DrugLabel, Question
+from drug_info_agent.across_labels import Run, passage_id
+from drug_info_agent.data import DrugLabel, Question
 
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cache" / "embeddings"
 

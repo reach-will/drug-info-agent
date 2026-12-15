@@ -9,8 +9,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from drug_label_assistant import data
-from drug_label_assistant.within_label import (
+from drug_info_agent import data
+from drug_info_agent.within_label import (
     METRICS,
     PAPER_BM25,
     score_by_task,

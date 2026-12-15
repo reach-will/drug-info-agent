@@ -14,9 +14,9 @@ import re
 from collections import defaultdict
 from collections.abc import Callable
 
-from drug_label_assistant.bm25 import BM25Index
-from drug_label_assistant.data import DrugLabel, Question
-from drug_label_assistant.within_label import score_by_task
+from drug_info_agent.bm25 import BM25Index
+from drug_info_agent.data import DrugLabel, Question
+from drug_info_agent.within_label import score_by_task
 
 Run = dict[str, dict[str, float]]
 

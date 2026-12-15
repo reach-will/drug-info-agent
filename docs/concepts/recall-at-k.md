@@ -47,8 +47,8 @@ wrong passage inside the right one.
 
 ## Code
 
-- [`within_label.py`](../../src/drug_label_assistant/within_label.py):
+- [`within_label.py`](../../src/drug_info_agent/within_label.py):
   `score_by_task()` builds ranx's qrels and run and scores each question
   type.
-- [`across_labels.py`](../../src/drug_label_assistant/across_labels.py):
+- [`across_labels.py`](../../src/drug_info_agent/across_labels.py):
   `score_both()` and `to_label_run()` for the two levels.

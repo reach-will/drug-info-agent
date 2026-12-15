@@ -7,8 +7,8 @@ from collections.abc import Callable
 
 from ranx import Qrels, Run, evaluate
 
-from drug_label_assistant.bm25 import BM25Index
-from drug_label_assistant.data import DrugLabel, Question
+from drug_info_agent.bm25 import BM25Index
+from drug_info_agent.data import DrugLabel, Question
 
 METRICS = ["recall@1", "recall@5", "recall@10"]
 
