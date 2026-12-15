@@ -37,6 +37,7 @@ considered.
 | [0004](decisions/0004-ranx-for-metrics.md) | Score retrieval with ranx, not hand-written metrics |
 | [0005](decisions/0005-google-adk.md) | Build the agent with Google ADK only |
 | [0006](decisions/0006-postgres-in-docker.md) | Run Postgres in Docker for the openFDA tables |
+| [0007](decisions/0007-local-embeddings.md) | Use a free local embedding model as the baseline |
 
 ## Adding to the wiki
 
