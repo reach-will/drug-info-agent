@@ -1,22 +1,22 @@
 # Drug label assistant
 
-**An eval-driven AI agent for FDA drug labels: search, SQL and human
-approval, each measured against a baseline before it changes.**
+**An AI agent that answers questions about FDA drug labels, built with
+eval-driven development.**
 
-An agent that answers questions about 699 FDA drug labels (the official
-documents that come with medicines), built with Google ADK. It combines
-drug label search with read-only SQL over openFDA tables (products,
+It combines search over 699 drug labels (the official documents that come
+with medicines) with read-only SQL over openFDA tables (products,
 approvals, recalls, shortages). When a question needs a pharmacist, it
-drafts a review request and saves it only after the user approves.
+drafts a review request and saves it only after the user approves. It is
+built with Google ADK.
 
 **Status:** search is being built and measured now. The SQL tables and the
 agent come next.
 
 ## How it's evaluated
 
-The project follows eval-driven development: write the test questions,
-measure a baseline, change one thing, and measure again. Each part has its
-own check:
+Evals steer the development: write the test questions, measure a baseline,
+change one thing, measure again, and let the scores decide whether the
+change stays. Each part has its own check:
 
 | Part | What is checked | Status |
 |---|---|---|
