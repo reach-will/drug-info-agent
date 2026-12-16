@@ -2,7 +2,8 @@
 
 Start by reading `README.md`, `docs/README.md` (the project wiki) and
 `docs/pipeline.md`. If `notes/plan.md` exists (private, gitignored), read
-it too: it holds the plan and the next step.
+it too: it holds what's next. `docs/` holds what is true now; when a
+planned thing is built, move it there and delete it from the plan.
 
 ## Setup and checks
 
@@ -19,8 +20,8 @@ it too: it holds the plan and the next step.
 - Put code, its tests and its docs in one commit. Put generated results
   and the README table in a separate commit after it, so code review and
   result review stay apart.
-- Work on a branch per step and leave it unmerged and unpushed: the
-  maintainer reviews each branch, then merges and pushes it.
+- Work on a branch per step and keep it local: the maintainer reviews
+  each branch, then merges and pushes it.
 
 ## Limits
 
@@ -69,8 +70,11 @@ alternatives considered.
 - Search: Python with bm25s, sentence-transformers and numpy. At 32k
   passages exact search in numpy is fast, and the agent and the
   experiments share the same code.
-- Metrics, significance tests and rank fusion: ranx. Agent evals: ADK's
-  own evaluation with custom metrics that score outcomes.
+- Search metrics, significance tests and rank fusion: ranx.
+- Agent evals: plain code checks that score outcomes. Add an LLM judge
+  where code can't decide, with a decision page when it's added.
+- Add a tool when a test result shows the need or the maintainer asks for
+  it, so the project stays small.
 - Look up current library docs (especially ADK's) before using an API.
   These libraries change quickly, and remembered APIs are often out of
   date.

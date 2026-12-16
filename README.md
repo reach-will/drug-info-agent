@@ -3,14 +3,13 @@
 **An AI agent that answers questions about FDA drug labels, built with
 eval-driven development.**
 
-It combines search over 699 drug labels (the official documents that come
-with medicines) with read-only SQL over openFDA tables (products,
-approvals, recalls, shortages). When a question needs a pharmacist, it
-drafts a review request and saves it only after the user approves. It is
-built with Google ADK.
+**Status:** search over 699 drug labels (the official documents that come
+with medicines) works and is scored. The agent comes next, built with
+Google ADK:
 
-**Status:** search is being built and measured now. The SQL tables and the
-agent come next.
+1. Answer from the drug labels and show the source.
+2. Look up recalls and shortages in openFDA tables with SQL.
+3. Draft a request to a pharmacist, and save it after the user approves.
 
 ## How it's evaluated
 
@@ -20,11 +19,10 @@ change stays. Each part has its own check:
 
 | Part | What is checked | Status |
 |---|---|---|
-| Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored; hybrid and a reranker are next |
+| Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored |
+| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Next |
 | SQL | Does the query return the right rows? | Planned |
-| Agent | Does it use the right source, say when the drug label has no answer, and hand off when needed? | Planned |
-| Safety | Can a question or a document trick it into saving without approval? | Planned |
-| Choice of model | How do two models compare on quality, cost and speed? | Planned |
+| Pharmacist requests | Does it send the right questions, and save only after approval? | Planned |
 
 Search is scored on [FDARxBench](https://github.com/xiongbetty/FDARxBench)'s
 gold passages, the passages known to answer each question.
@@ -65,17 +63,8 @@ uses [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5).
   plain and extended-release acetazolamide), the filter hides the right one.
 - Dense search alone gets most of that gain at the top without the loss at
   10, and the filter adds little to it.
-- No significance tests yet; they come with hybrid search.
-
-## Plan
-
-| Part | Approach |
-|---|---|
-| Search | BM25 (bm25s), dense (small sentence-transformers model), hybrid (RRF), and a cross-encoder reranker over the top 50 |
-| Search scoring | Recall@k, MRR and nDCG with [ranx](https://github.com/AmenRa/ranx), split by question type (single-section, multi-hop, unanswerable), with paired significance tests |
-| SQL | Postgres in Docker, queried through a read-only role |
-| Agent | Google ADK with Gemini |
-| Agent evals | ADK evals with custom metrics: correct SQL results, search before answering, handoff when needed, no write without approval. Tool use is scored by outcomes rather than exact tool names, so renaming a tool doesn't break the tests. |
+- No significance tests have been run yet, so small differences may be
+  noise.
 
 FDARxBench's passages are used as they are, so its gold passage numbers stay
 valid.
