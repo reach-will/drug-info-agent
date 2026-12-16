@@ -4,7 +4,7 @@
 eval-driven development.**
 
 **Status:** search over 699 drug labels (the official documents that come
-with medicines) works and is scored. The agent comes next, built with
+with medicines) works and is scored. The agent is planned, built with
 Google ADK:
 
 1. Answer from the drug labels and show the source.
@@ -20,7 +20,7 @@ change stays. Each part has its own check:
 | Part | What is checked | Status |
 |---|---|---|
 | Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored |
-| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Next |
+| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Planned |
 | SQL | Does the query return the right rows? | Planned |
 | Pharmacist requests | Does it send the right questions, and save only after approval? | Planned |
 

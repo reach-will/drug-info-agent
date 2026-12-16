@@ -27,7 +27,7 @@ For finding passages, BM25 with the filter often does better:
 | Multi-hop @10 | **0.81** | 0.74 |
 
 Keyword matching and meaning matching win in different places,
-which is the case for combining them (hybrid search, next).
+which is the case for combining them (hybrid search, planned).
 
 Source: [`results/across_labels.json`](../results/across_labels.json).
 
