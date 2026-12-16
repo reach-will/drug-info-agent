@@ -10,7 +10,8 @@ on. Each drug label has a `set_id`, the FDA's id for it.
 In this project "label" never means a machine-learning label. That's why
 the code says `DrugLabel` and `load_drug_labels()`.
 
-FDARxBench has 699 drug labels (the paper says 700; 5 records in the file
+[FDARxBench](fdarxbench.md) has 699 drug labels
+([the paper](https://arxiv.org/abs/2603.19539) says 700; 5 records in the file
 are empty).
 
 ## Passage
@@ -34,8 +35,9 @@ A test question tied to one drug label, of one of three types:
 
 The gold passages of a question are the passages that contain its answer.
 They are the ground truth that search is scored against, like `y_true` in
-classification. The benchmark's authors chose them when writing the
-questions.
+classification. Most questions were written by a language model from
+passages it was shown, and those passages became the gold ones. See
+[how the benchmark was made](fdarxbench.md#how-it-was-made).
 
 This is standard in search benchmarks (TREC, BEIR, MS MARCO): a set of
 questions, a collection of documents, and for each question the documents

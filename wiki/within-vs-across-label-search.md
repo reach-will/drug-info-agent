@@ -2,8 +2,8 @@
 
 ## Within one drug label (the paper's setting)
 
-The FDARxBench paper gives search only the passages of the question's own
-drug label, about 46 on average, and asks it to find the right one. This
+The [FDARxBench paper](https://arxiv.org/abs/2603.19539) gives search only the
+passages of the question's own drug label, about 46 on average, and asks it to find the right one. This
 tests whether search can find the right section, assuming the drug label
 is already known.
 

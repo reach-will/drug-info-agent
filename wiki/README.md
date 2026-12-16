@@ -6,6 +6,8 @@ decided and what it found, see the [project docs](../docs/README.md).
 
 - [Drug labels and gold passages](drug-labels-and-gold-passages.md):
   the data, and what "right answer" means here.
+- [FDARxBench](fdarxbench.md): where the questions come from, and what
+  that means for the scores.
 - [Recall@k](recall-at-k.md): how search is scored, for passages
   and for drug labels.
 - [Within-label vs across-label search](within-vs-across-label-search.md):

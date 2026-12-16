@@ -5,6 +5,7 @@ it was last read. Add a source when it answers a question the project has.
 
 | Topic | Source | Used for | Read |
 |---|---|---|---|
+| Benchmark | [FDARxBench paper](https://arxiv.org/abs/2603.19539) (read in part) | How the questions were made, and the BM25 scores to reproduce | 2026-12-15 |
 | AI engineering | [AI Engineering Field Guide](https://github.com/alexeygrigorev/ai-engineering-field-guide) | Project steps, and the skills employers ask for | 2026-12-15 |
 | Evals | [Anthropic: evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | How to test an agent | 2026-12-15 |
 | Evals | [Hamel Husain: evals FAQ](https://hamel.dev/blog/posts/evals-faq/) (read in part) | Error analysis, and the case against writing evals first | 2026-12-15 |
