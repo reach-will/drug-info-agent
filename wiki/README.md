@@ -1,7 +1,7 @@
 # Wiki
 
-The ideas behind this project, in plain words: one page per idea, each
-linked to the code that uses it. For how this project runs, what it
+The ideas behind this project, in plain words: one page per idea,
+linked to the code that uses it, if any. For how this project runs, what it
 decided and what it found, see the [project docs](../docs/README.md).
 
 - [Drug labels and gold passages](drug-labels-and-gold-passages.md):
@@ -14,5 +14,8 @@ decided and what it found, see the [project docs](../docs/README.md).
 - [Dense search](dense-search.md): meaning search with embeddings.
 - [Drug-name filter](drug-name-filter.md): the simple baseline
   that searches only the drug labels a question names.
+- [Rerankers](rerankers.md): a second, more careful look at search results.
+- [Evals](evals.md): how to test answers that can vary.
+- [Sources](sources.md): the outside pages this project relies on.
 
 A new idea gets a page here and a line above.

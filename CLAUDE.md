@@ -49,6 +49,13 @@ These protect things that are hard to undo.
     open. When a decision changes, add a new page and keep the old one as
     a record;
   - new results in `docs/findings.md`, newest first.
+- Keep the wiki useful with three habits:
+  - when the maintainer asks how something works and the answer is worth
+    keeping, offer to save it as a wiki page;
+  - link each outside claim to its source, date anything that can change,
+    and list the sources the project relies on in `wiki/sources.md`;
+  - at the end of each version, check `wiki/` and `docs/` for outdated or
+    contradictory pages.
 - Use relative markdown links, so pages work on GitHub and in Obsidian.
   A test checks that every link resolves and every page is indexed.
 
