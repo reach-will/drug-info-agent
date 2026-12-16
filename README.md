@@ -58,11 +58,14 @@ Drug-label scores combine factual and multi-hop questions. Dense search
 uses [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5).
 
 - A plain drug-name filter helps BM25 a lot: it puts the right drug label
-  first more often and finds more passages. It costs recall at 10, because
+  first more often and finds more passages. It costs drug-label recall at 10, because
   when a question names a different drug (often a near-duplicate, like
   plain and extended-release acetazolamide), the filter hides the right one.
-- Dense search alone gets most of that gain at the top without the loss at
-  10, and the filter adds little to it.
+- For finding the drug label, dense search alone gets most of that gain at
+  the top without the loss at 10.
+- For finding passages, BM25 with the filter scores higher than dense search
+  alone on multi-hop questions and at 1 on factual ones. Dense search alone
+  is slightly ahead at 10 on factual ones.
 - No significance tests have been run yet, so small differences may be
   noise.
 

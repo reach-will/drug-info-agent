@@ -4,19 +4,29 @@ What the results have shown so far, newest first. Numbers come from the
 files in [`results/`](../results/). No significance tests have been run
 yet, so small differences may be noise.
 
-## Dense search finds the right drug label more often than BM25
+## Dense search mostly beats plain BM25, but not BM25 with the filter
 
 Across all 699 drug labels, dense search puts the question's drug label
 first for 91% of questions, against 86% for [BM25](../wiki/bm25.md). It
 also finds more gold passages by 10 results (factual 0.77 vs 0.71,
 multi-hop 0.74 vs 0.68).
 
-The [drug-name filter](../wiki/drug-name-filter.md) adds little on top of
-dense search: dense already gets most of the filter's gain at the top
+For finding the drug label, dense search alone gets most of the gain that
+the [drug-name filter](../wiki/drug-name-filter.md) gives BM25 at the top,
 without its loss at 10.
 
-BM25 with the filter is still the best for multi-hop passages at 10
-(0.81). Keyword matching and meaning matching win in different places,
+For finding passages, BM25 with the filter often does better:
+
+| Passage recall | BM25 with the filter | Dense alone |
+|---|---|---|
+| Factual @1 | **0.51** | 0.46 |
+| Factual @5 | 0.70 | 0.70 |
+| Factual @10 | 0.75 | **0.77** |
+| Multi-hop @1 | **0.32** | 0.27 |
+| Multi-hop @5 | **0.70** | 0.62 |
+| Multi-hop @10 | **0.81** | 0.74 |
+
+Keyword matching and meaning matching win in different places,
 which is the case for combining them (hybrid search, next).
 
 Source: [`results/across_labels.json`](../results/across_labels.json).
