@@ -36,7 +36,9 @@ really has.
 
 Search is scored today, with [recall@k](recall-at-k.md). The code is in
 [`across_labels.py`](../src/drug_info_agent/across_labels.py) and the
-scores are in [findings](../docs/findings.md). The agent's evals come with
-the agent.
+scores are in [findings](../docs/findings.md). The agent's first 10
+questions are in [`questions.json`](../evals/questions.json), written before
+the agent: 6 the drug labels answer, 3 they don't cover, and 1 that asks for
+medical advice.
 
 Sources: the two pages above, read 2026-12-15. See [sources](sources.md).

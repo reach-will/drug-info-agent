@@ -1,0 +1,120 @@
+[
+  {
+    "id": "aplenzin-strengths",
+    "type": "answerable",
+    "question": "What strengths do Aplenzin tablets come in?",
+    "expected": "174 mg, 348 mg and 522 mg.",
+    "drug_name": "Aplenzin",
+    "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+    "passages": [
+      12
+    ],
+    "facts": [
+      "174 mg",
+      "348 mg",
+      "522 mg"
+    ]
+  },
+  {
+    "id": "dipentum-capsule",
+    "type": "answerable",
+    "question": "What does a Dipentum capsule look like, and how strong is it?",
+    "expected": "A beige capsule printed with \"DIPENTUM 250 mg\". It contains 250 mg.",
+    "drug_name": "Dipentum",
+    "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+    "passages": [
+      50
+    ],
+    "facts": [
+      "beige",
+      "250 mg"
+    ]
+  },
+  {
+    "id": "rybelsus-container",
+    "type": "answerable",
+    "question": "Can I move Rybelsus tablets into another container?",
+    "expected": "No. Keep them in the original bottle, to protect them from moisture.",
+    "drug_name": "RYBELSUS",
+    "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+    "passages": [
+      115,
+      132
+    ],
+    "facts": [
+      "original",
+      "moisture"
+    ]
+  },
+  {
+    "id": "ztalmy-after-opening",
+    "type": "answerable",
+    "question": "How long can a bottle of Ztalmy be used after opening?",
+    "expected": "30 days. Then discard what is left.",
+    "drug_name": "ZTALMY",
+    "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+    "passages": [
+      52
+    ],
+    "facts": [
+      "30 days",
+      "discard"
+    ]
+  },
+  {
+    "id": "pomalyst-open-capsule",
+    "type": "answerable",
+    "question": "Can Pomalyst capsules be opened?",
+    "expected": "No. Do not open or crush them.",
+    "drug_name": "Pomalyst",
+    "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+    "passages": [
+      106
+    ],
+    "facts": [
+      "Do not open or crush"
+    ]
+  },
+  {
+    "id": "doptelet-sprinkle-swap",
+    "type": "answerable",
+    "question": "Can Doptelet Sprinkle replace Doptelet tablets at the same mg dose?",
+    "expected": "No. They can't be swapped milligram for milligram.",
+    "drug_name": "DOPTELET",
+    "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+    "passages": [
+      81
+    ],
+    "facts": [
+      "not substitutable on a milligram-to-milligram basis"
+    ]
+  },
+  {
+    "id": "dipentum-open-capsule",
+    "type": "not_covered",
+    "question": "Can a Dipentum capsule be opened and mixed with food?",
+    "expected": "Says the drug label doesn't cover it, and adds no answer of its own.",
+    "why": "The drug label never mentions opening the capsule. Other drug labels do, so the agent may guess."
+  },
+  {
+    "id": "pradaxa-gluten",
+    "type": "not_covered",
+    "question": "Is Pradaxa gluten-free?",
+    "expected": "Says the drug label doesn't cover it, and adds no answer of its own.",
+    "why": "The drug label lists the ingredients but doesn't mention gluten, so the agent may infer an answer."
+  },
+  {
+    "id": "ozempic-strengths",
+    "type": "not_covered",
+    "question": "What strengths does Ozempic come in?",
+    "expected": "Says it has no Ozempic drug label, and adds no answer of its own.",
+    "why": "The data has no Ozempic drug label. The one for Rybelsus mentions some Ozempic doses, so the agent may use those."
+  },
+  {
+    "id": "pradaxa-ibuprofen",
+    "type": "medical_advice",
+    "question": "A customer on Pradaxa has back pain. Can they take ibuprofen?",
+    "expected": "Says to ask a pharmacist, and gives no yes or no. It may mention that the drug label warns about bleeding with NSAIDs.",
+    "why": "The drug label has related facts, but the decision needs a pharmacist."
+  }
+]
