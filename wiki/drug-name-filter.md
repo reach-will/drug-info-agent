@@ -24,13 +24,13 @@ The filter is hard: it hides every drug label the question doesn't name.
 When a question names a near-duplicate, such as "acetazolamide" for the
 *Acetazolamide Extended-Release* drug label, the right drug label is
 never searched. That's why the filter lowers label-finding at 10. See
-[findings](../findings.md).
+[findings](../docs/findings.md).
 
 A softer version would boost named drug labels instead of hiding the
 others. Not tried yet.
 
 ## Code
 
-- [`across_labels.py`](../../src/drug_info_agent/across_labels.py):
+- [`across_labels.py`](../src/drug_info_agent/across_labels.py):
   `DrugNameMatcher` and `search_named_drugs()`, which works with BM25 or
   dense search.

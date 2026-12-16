@@ -21,7 +21,7 @@ BM25's word counts, where most words are absent from a given passage.
 - Passages longer than 512 tokens (1,843, about 6%) are cut at 512.
 - Search compares the question with every passage in numpy: exact, and
   fast enough for 32,252 passages. See
-  [decision 0003](../decisions/0003-search-in-python.md).
+  [decision 0003](../docs/decisions/0003-search-in-python.md).
 - Vectors are cached in `data/cache/embeddings/`, keyed by the model and
   the texts, so changing either recomputes them.
 
@@ -34,6 +34,6 @@ BM25's word counts, where most words are absent from a given passage.
 
 ## Code
 
-- [`dense.py`](../../src/drug_info_agent/dense.py): `Encoder`
+- [`dense.py`](../src/drug_info_agent/dense.py): `Encoder`
   (embedding and caching), `top_k()` and `DenseSearch`.
-- [`tests/test_dense.py`](../../tests/test_dense.py).
+- [`tests/test_dense.py`](../tests/test_dense.py).

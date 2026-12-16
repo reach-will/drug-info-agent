@@ -5,7 +5,7 @@ Steps are listed in the order they run.
 
 ## Terms
 
-Short versions; the [wiki](README.md) has a page for each idea.
+Short versions; the [wiki](../wiki/README.md) has a page for each idea.
 
 | Term | Meaning |
 |---|---|

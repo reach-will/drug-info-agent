@@ -1,7 +1,6 @@
 # Working on this repo
 
-Start by reading `README.md`, `docs/README.md` (the project wiki) and
-`docs/pipeline.md`. If `notes/plan.md` exists (private, gitignored), read
+Start by reading `README.md`, `docs/README.md` and `docs/pipeline.md`. If `notes/plan.md` exists (private, gitignored), read
 it too: it holds what's next. `docs/` holds what is true now; when a
 planned thing is built, move it there and delete it from the plan.
 
@@ -39,9 +38,9 @@ These protect things that are hard to undo.
   what it reads and writes, how long it takes, and what the tests check.
 - Keep the README short: what the project is, results, and how to run it.
   Its conclusions say only what the numbers support.
-- `docs/` is the project wiki (index: `docs/README.md`). Update it in the
-  same commits as the code:
-  - a page in `docs/concepts/` for each new idea, in plain words, linked
+- `wiki/` explains ideas and `docs/` records this project. Each has a
+  `README.md` as its index. Update them in the same commits as the code:
+  - a page in `wiki/` for each new idea, in plain words, linked
     to the code that uses it;
   - a numbered page in `docs/decisions/` for each decision (status,
     context, decision, why, considered). Under "considered", list an

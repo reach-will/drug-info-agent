@@ -1,28 +1,14 @@
-# Project wiki
+# Project docs
 
-Everything about how this project works and why, in plain words. It grows
-with the code: each step updates the pages it touches in the same commit.
+How this project runs, what it decided and what it found. The ideas behind
+it are explained in the [wiki](../wiki/README.md). Each step updates the
+pages it touches in the same commit.
 
 ## Start here
 
 - [Findings](findings.md): what the results have shown so far.
 - [Pipeline](pipeline.md): how to run each step, what it reads and
   writes, and what the tests check.
-
-## Concepts
-
-One page per idea, each linked to the code that uses it.
-
-- [Drug labels and gold passages](concepts/drug-labels-and-gold-passages.md):
-  the data, and what "right answer" means here.
-- [Recall@k](concepts/recall-at-k.md): how search is scored, for passages
-  and for drug labels.
-- [Within-label vs across-label search](concepts/within-vs-across-label-search.md):
-  the paper's easy setting and the realistic one.
-- [BM25](concepts/bm25.md): keyword search.
-- [Dense search](concepts/dense-search.md): meaning search with embeddings.
-- [Drug-name filter](concepts/drug-name-filter.md): the simple baseline
-  that searches only the drug labels a question names.
 
 ## Decisions
 
@@ -39,9 +25,8 @@ considered.
 | [0006](decisions/0006-postgres-in-docker.md) | Run Postgres in Docker for the openFDA tables |
 | [0007](decisions/0007-local-embeddings.md) | Use a free local embedding model as the baseline |
 
-## Adding to the wiki
+## Adding to the docs
 
-- A new idea gets a page in `concepts/` and a line above.
 - A new decision gets the next number in `decisions/`, using the same
   headings as the others. A changed decision gets a new page that says
   which one it replaces; old pages stay as a record.

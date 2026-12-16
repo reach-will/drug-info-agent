@@ -7,11 +7,11 @@ yet, so small differences may be noise.
 ## Dense search finds the right drug label more often than BM25
 
 Across all 699 drug labels, dense search puts the question's drug label
-first for 91% of questions, against 86% for [BM25](concepts/bm25.md). It
+first for 91% of questions, against 86% for [BM25](../wiki/bm25.md). It
 also finds more gold passages by 10 results (factual 0.77 vs 0.71,
 multi-hop 0.74 vs 0.68).
 
-The [drug-name filter](concepts/drug-name-filter.md) adds little on top of
+The [drug-name filter](../wiki/drug-name-filter.md) adds little on top of
 dense search: dense already gets most of the filter's gain at the top
 without its loss at 10.
 
@@ -41,7 +41,7 @@ Source: [`results/across_labels.json`](../results/across_labels.json).
 The FDARxBench paper searches only inside each question's own drug label.
 Searching all 699 at once, BM25's passage recall@10 drops from 0.80 to
 0.71 on factual questions and from 0.88 to 0.68 on multi-hop ones. See
-[within-label vs across-label search](concepts/within-vs-across-label-search.md).
+[within-label vs across-label search](../wiki/within-vs-across-label-search.md).
 
 ## The paper's BM25 scores reproduce exactly
 
@@ -57,4 +57,4 @@ Source: [`results/within_label_bm25.json`](../results/within_label_bm25.json).
 In 88 multi-hop cases, the gold passage number points to a different
 passage than the text the benchmark quotes; 85 of them are one too far.
 They're kept as they are so scores stay comparable with the paper. See
-[drug labels and gold passages](concepts/drug-labels-and-gold-passages.md).
+[drug labels and gold passages](../wiki/drug-labels-and-gold-passages.md).

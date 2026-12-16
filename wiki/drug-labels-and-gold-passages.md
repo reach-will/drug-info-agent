@@ -52,7 +52,7 @@ Two quirks of FDARxBench's gold passages:
 
 ## Code
 
-- [`src/drug_info_agent/data.py`](../../src/drug_info_agent/data.py):
+- [`src/drug_info_agent/data.py`](../src/drug_info_agent/data.py):
   `load_drug_labels()` and `load_questions()`.
-- [`tests/test_data.py`](../../tests/test_data.py): the counts and quirks
+- [`tests/test_data.py`](../tests/test_data.py): the counts and quirks
   above.

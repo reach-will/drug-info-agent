@@ -8,7 +8,7 @@ tests whether search can find the right section, assuming the drug label
 is already known.
 
 This project reproduces that setting exactly, as a check that the data
-and scoring are right. See [findings](../findings.md).
+and scoring are right. See [findings](../docs/findings.md).
 
 ## Across all drug labels (the realistic setting)
 
@@ -22,7 +22,7 @@ from 0.88 to 0.68 on multi-hop questions.
 
 ## Code
 
-- [`within_label.py`](../../src/drug_info_agent/within_label.py) and
-  [`scripts/eval_within_label.py`](../../scripts/eval_within_label.py).
-- [`across_labels.py`](../../src/drug_info_agent/across_labels.py) and
-  [`scripts/eval_across_labels.py`](../../scripts/eval_across_labels.py).
+- [`within_label.py`](../src/drug_info_agent/within_label.py) and
+  [`scripts/eval_within_label.py`](../scripts/eval_within_label.py).
+- [`across_labels.py`](../src/drug_info_agent/across_labels.py) and
+  [`scripts/eval_across_labels.py`](../scripts/eval_across_labels.py).

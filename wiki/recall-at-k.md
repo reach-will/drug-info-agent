@@ -19,7 +19,7 @@ Two multi-hop questions, each with 2 gold passages:
 | q2 | 2, 3 | 9 | 0 of 2 = 0 |
 
 Recall@1 = (0.5 + 0) / 2 = 0.25. This exact case is a test in
-[`tests/test_within_label.py`](../../tests/test_within_label.py).
+[`tests/test_within_label.py`](../tests/test_within_label.py).
 
 Note that a multi-hop question can never reach recall@1 = 1: one result
 can't hold both gold passages.
@@ -47,8 +47,8 @@ wrong passage inside the right one.
 
 ## Code
 
-- [`within_label.py`](../../src/drug_info_agent/within_label.py):
+- [`within_label.py`](../src/drug_info_agent/within_label.py):
   `score_by_task()` builds ranx's qrels and run and scores each question
   type.
-- [`across_labels.py`](../../src/drug_info_agent/across_labels.py):
+- [`across_labels.py`](../src/drug_info_agent/across_labels.py):
   `score_both()` and `to_label_run()` for the two levels.

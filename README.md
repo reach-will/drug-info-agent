@@ -79,9 +79,9 @@ python scripts/eval_across_labels.py
 pytest
 ```
 
-The [project wiki](docs/README.md) explains the concepts, decisions and
-findings. [docs/pipeline.md](docs/pipeline.md) explains each step: what it reads and
-writes, how long it takes, what the tests check, and the terms used.
+The [wiki](wiki/README.md) explains the ideas, such as BM25 and recall@k.
+The [project docs](docs/README.md) cover the decisions and findings, and
+[how each step runs](docs/pipeline.md).
 
 ## Data sources
 

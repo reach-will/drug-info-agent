@@ -4,7 +4,7 @@
 
 ## Context
 
-[Dense search](../concepts/dense-search.md) needs an embedding model to
+[Dense search](../../wiki/dense-search.md) needs an embedding model to
 turn passages and questions into vectors. The model can run locally or
 behind a paid API. The 32,252 passages are about 5.3 million tokens
 (estimated from a sample, with the local model's tokenizer).
