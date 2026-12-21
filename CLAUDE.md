@@ -1,6 +1,6 @@
 # Working on this repo
 
-Start by reading `README.md`, `docs/README.md` and `docs/pipeline.md`. If `notes/plan.md` exists (private, gitignored), read
+Start by reading `README.md` and `docs/README.md`. If `notes/plan.md` exists (private, gitignored), read
 it too: it holds what's next. `docs/` holds what is true now; when a
 planned thing is built, move it there and delete it from the plan.
 
@@ -34,8 +34,9 @@ These protect things that are hard to undo.
 
 ## Docs
 
-- Give every pipeline step a section in `docs/pipeline.md`: the command,
-  what it reads and writes, how long it takes, and what the tests check.
+- Give every pipeline step a line in the README's "How to run" with its
+  command and how long it takes, and say what it reads and writes in its
+  script's docstring.
 - Keep the README short: what the project is, results, and how to run it.
   Its conclusions say only what the numbers support.
 - `wiki/` explains ideas and `docs/` records this project. Each has a

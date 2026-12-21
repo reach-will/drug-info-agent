@@ -3,9 +3,24 @@
     python scripts/download_data.py             # get whatever is missing
     python scripts/download_data.py --refresh   # also replace openFDA files
 
-Every finished file is recorded in data/raw/manifest.json. A file counts as
-complete only if its SHA-256 matches the manifest, so an interrupted run can
-simply be started again.
+Writes, about 160 MB in all:
+
+    fdarxbench/labels.jsonl          drug labels split into passages
+    fdarxbench/qa.jsonl              questions with gold passages
+    openfda/shortages.json.zip       drug shortages
+    openfda/enforcement.json.zip     drug recalls
+    openfda/ndc.json.zip             drug products
+    openfda/drugsfda.json.zip        drug approvals
+    openfda/linked_labels.jsonl.gz   full drug labels for drugs with a
+                                     shortage or recall (not used yet)
+
+FDARxBench is pinned to one commit, so it never changes. openFDA publishes
+only its current data, so a later download can differ.
+
+Every finished file is recorded in data/raw/manifest.json, with its source,
+date, record count and SHA-256. A file counts as complete only if its
+SHA-256 matches the manifest, so an interrupted run can simply be started
+again.
 """
 
 import argparse

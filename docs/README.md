@@ -7,8 +7,7 @@ pages it touches in the same commit.
 ## Start here
 
 - [Findings](findings.md): what the results have shown so far.
-- [Pipeline](pipeline.md): how to run each step, what it reads and
-  writes, and what the tests check.
+- [How to run](../README.md#how-to-run): the commands, in the main README.
 
 ## Decisions
 

@@ -78,17 +78,28 @@ valid.
 
 ## How to run
 
+Needs Python 3.12 or newer.
+
 ```
+python -m venv .venv
+.venv\Scripts\activate        # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
-python scripts/download_data.py
-python scripts/eval_within_label.py
-python scripts/eval_across_labels.py
-pytest
+python scripts/download_data.py       # about 160 MB into data/raw/
+python scripts/eval_within_label.py   # about 10 seconds
+python scripts/eval_across_labels.py  # about 2 minutes
+pytest                                # about 1 minute
 ```
 
+Each script says what it reads and writes at its top. The first run of
+`eval_across_labels.py` also downloads the dense model (about 130 MB) and
+embeds every passage and question, about 4 more minutes on an RTX 2050
+(4 GB). It runs on CPU too, only slower. For an NVIDIA GPU, install the
+CUDA build of PyTorch first, as shown on
+[pytorch.org](https://pytorch.org/get-started/locally/). Tests that need
+the downloaded data are skipped until it's there.
+
 The [wiki](wiki/README.md) explains the ideas, such as BM25 and recall@k.
-The [project docs](docs/README.md) cover the decisions and findings, and
-[how each step runs](docs/pipeline.md).
+The [project docs](docs/README.md) cover the decisions and findings.
 
 ## Data sources
 
