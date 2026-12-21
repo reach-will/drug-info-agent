@@ -1,8 +1,37 @@
 # Findings
 
 What the results have shown so far, newest first. Numbers come from the
-files in [`results/`](../results/). No significance tests have been run
-yet, so small differences may be noise.
+files in [`results/`](../results/). Small differences may be noise.
+
+Search across all drug labels is scored with hit rate and MRR since
+2026-12-21. The older sections below used recall@k, and their numbers are
+kept as they were.
+
+## With hit rate, dense search is best at 10; BM25 with the filter at 1
+
+We switched to hit rate and MRR, the metrics the
+[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) uses (see
+[recall@k, hit rate and MRR](../wiki/recall-at-k.md)). Hit rate only needs
+one gold passage in the top k, while recall needs all of them. That changes
+one conclusion: on multi-hop questions, BM25 with the filter no longer wins
+at every k.
+
+| Finds a gold passage | BM25 with the filter | Dense alone |
+|---|---|---|
+| Factual, hit rate@1 | **0.55** | 0.51 |
+| Factual, hit rate@10 | 0.85 | **0.87** |
+| Factual, MRR | **0.65** | 0.63 |
+| Multi-hop, hit rate@1 | **0.65** | 0.55 |
+| Multi-hop, hit rate@10 | 0.93 | **0.95** |
+| Multi-hop, MRR | **0.75** | 0.69 |
+
+Searching all drug labels is still harder than searching one: BM25's
+passage MRR drops from 0.70 to 0.57 on factual questions and from 0.82 to
+0.69 on multi-hop ones. Drug-label scores don't change, because each
+question has one right drug label, so hit rate equals recall there.
+
+Sources: [`results/across_labels.json`](../results/across_labels.json),
+[`results/within_label_bm25.json`](../results/within_label_bm25.json).
 
 ## Dense search mostly beats plain BM25, but not BM25 with the filter
 
