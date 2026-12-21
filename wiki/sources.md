@@ -7,8 +7,28 @@ it was last read. Add a source when it answers a question the project has.
 |---|---|---|---|
 | Benchmark | [FDARxBench paper](https://arxiv.org/abs/2603.19539) (read in part) | How the questions were made, and the BM25 scores to reproduce | 2026-12-15 |
 | AI engineering | [AI Engineering Field Guide](https://github.com/alexeygrigorev/ai-engineering-field-guide) | Project steps, and the skills employers ask for | 2026-12-15 |
+| AI engineering | [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) (README and [project rubric](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/project.md)) | Course order (agentic RAG, vector search, evaluation, monitoring, best practices), and what a finished project is scored on | 2026-12-19 |
+| AI engineering | [fitness-assistant](https://github.com/alexeygrigorev/fitness-assistant), the course's example project (recorded 2024) | How a finished project presents its evaluation and its choices | 2026-12-19 |
+| Search | [IBM: What is information retrieval?](https://www.ibm.com/think/topics/information-retrieval) | Learning how search works | 2026-12-16 |
+| Search | [Elastic: The BM25 algorithm and its variables](https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables) | Learning BM25 | 2026-12-16 |
+| Search | [The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/) | Learning embeddings | 2026-12-16 |
+| Search | [IBM: What is vector embedding?](https://www.ibm.com/think/topics/vector-embedding) | Learning embeddings | 2026-12-16 |
+| Search | [Sentence Transformers: Semantic search](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) | Learning dense search | 2026-12-16 |
+| Search | [Sentence Transformers: Retrieve & Re-Rank](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html) | Learning rerankers | 2026-12-16 |
+| Search | [Pinecone: Rerankers](https://www.pinecone.io/learn/series/rag/rerankers/) | Learning rerankers | 2026-12-16 |
+| Search | [Pinecone: Vector search filtering](https://www.pinecone.io/learn/vector-search-filtering/) | Learning filters | 2026-12-16 |
+| Search | [Reading Wikipedia to Answer Open-Domain Questions](https://arxiv.org/abs/1704.00051) | Finding the document, then the answer (abstract only) | 2026-12-16 |
+| Metrics | [Evidently AI: Precision and recall at K](https://www.evidentlyai.com/ranking-metrics/precision-recall-at-k) | Learning recall@k | 2026-12-16 |
+| Metrics | [Pinecone: Evaluation measures](https://www.pinecone.io/learn/offline-evaluation/) | Learning recall@k and other metrics | 2026-12-16 |
+| Drug labels | [DailyMed: About](https://dailymed.nlm.nih.gov/dailymed/about-dailymed.cfm) | What drug labels contain | 2026-12-16 |
 | Evals | [Anthropic: evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | How to test an agent | 2026-12-15 |
 | Evals | [Hamel Husain: evals FAQ](https://hamel.dev/blog/posts/evals-faq/) (read in part) | Error analysis, and the case against writing evals first | 2026-12-15 |
+| Pharmacy technicians | [BLS: Pharmacy technicians](https://www.bls.gov/ooh/healthcare/pharmacy-technicians.htm) | What the job involves | 2026-12-16 |
+| Pharmacy technicians | [O*NET: Pharmacy technicians](https://www.onetonline.org/link/summary/29-2052.00) | Detailed tasks | 2026-12-16 |
+| Pharmacy technicians | [University of Connecticut: Drug information course](https://continuingeducation.pharmacy.uconn.edu/course/druginformation) (course page only) | Which questions go to a pharmacist | 2026-12-16 |
+| Pharmacy technicians | [PTCB: exam changes for 2026](https://ptcb.org/news/ptce-job-analysis-study/) | What changed in the exam | 2026-12-16 |
+| Agents | [IBM: What is agentic RAG?](https://www.ibm.com/think/topics/agentic-rag) | Learning agentic RAG | 2026-12-16 |
+| Agents | [DrugRAG](https://arxiv.org/abs/2512.14896) (abstract only) | Evidence on RAG for pharmacy questions | 2026-12-16 |
 | Pharmacy technicians | [Certification exam outline, 2026](https://www.ptcb.org/lib24watch/files/pdf/168) | What technicians are expected to know | 2026-12-15 |
 | Drug labels | [21 CFR 201.57](https://www.law.cornell.edu/cfr/text/21/201.57) | Which sections a prescription drug label has | 2026-12-15 |
 | Recalls | [openFDA recall data](https://open.fda.gov/apis/drug/enforcement/) | What the recall table covers, and its limits | 2026-12-15 |

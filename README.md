@@ -44,30 +44,34 @@ match it. Recall is the share of a question's gold passages found in the
 top k.
 
 Search across all 699 drug labels
-([`results/across_labels.json`](results/across_labels.json)),
-recall@1 / @10:
+([`results/across_labels.json`](results/across_labels.json)), scored with
+hit rate and MRR, as in the
+[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp). Each cell is
+hit rate@1 / @10, then MRR:
 
-| Search | Finds the drug label | Finds the passage, factual | Finds the passage, multi-hop |
+| Search | Finds the drug label | Finds a gold passage, factual | Finds a gold passage, multi-hop |
 |---|---|---|---|
-| BM25, all drug labels | 0.86 / 0.99 | 0.43 / 0.71 | 0.28 / 0.68 |
-| BM25, drug labels named in the question first | 0.93 / 0.96 | 0.51 / 0.75 | 0.32 / 0.81 |
-| Dense, all drug labels | 0.91 / 1.00 | 0.46 / 0.77 | 0.27 / 0.74 |
-| Dense, drug labels named in the question first | 0.94 / 0.96 | 0.47 / 0.76 | 0.28 / 0.76 |
+| BM25, all drug labels | 0.86 / 0.99, 0.91 | 0.46 / 0.79, 0.57 | 0.56 / 0.92, 0.69 |
+| BM25, drug labels named in the question first | 0.93 / 0.96, 0.94 | **0.55** / 0.85, **0.65** | **0.65** / 0.93, **0.75** |
+| Dense, all drug labels | 0.91 / **1.00**, 0.94 | 0.51 / **0.87**, 0.63 | 0.55 / **0.95**, 0.69 |
+| Dense, drug labels named in the question first | **0.94** / 0.96, **0.95** | 0.52 / 0.86, 0.63 | 0.56 / 0.92, 0.70 |
 
 Drug-label scores combine factual and multi-hop questions. Dense search
 uses [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5).
+Hit rate@k is the share of questions with a right result in the top k. MRR
+averages 1 / the rank of the first right result (0 if it isn't in the top
+10).
 
 - A plain drug-name filter helps BM25 a lot: it puts the right drug label
-  first more often and finds more passages. It costs drug-label recall at 10, because
-  when a question names a different drug (often a near-duplicate, like
-  plain and extended-release acetazolamide), the filter hides the right one.
+  first more often and finds more passages. It costs drug-label hit rate at
+  10, because when a question names a different drug (often a
+  near-duplicate, like plain and extended-release acetazolamide), the filter
+  hides the right one.
 - For finding the drug label, dense search alone gets most of that gain at
   the top without the loss at 10.
-- For finding passages, BM25 with the filter scores higher than dense search
-  alone on multi-hop questions and at 1 on factual ones. Dense search alone
-  is slightly ahead at 10 on factual ones.
-- No significance tests have been run yet, so small differences may be
-  noise.
+- For finding a gold passage, BM25 with the filter is best at 1 and on MRR.
+  Dense search alone is best at 10.
+- Small differences may be noise.
 
 FDARxBench's passages are used as they are, so its gold passage numbers stay
 valid.

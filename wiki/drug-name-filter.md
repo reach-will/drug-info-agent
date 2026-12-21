@@ -1,36 +1,40 @@
 # Drug-name filter
 
-## The idea
+**In short:** if a question names a drug, search only that drug's label. If
+it names none, search all of them.
 
-Most questions name their drug ("What is Acamprosate Calcium used to
-treat?"). So a simple baseline: if the question contains a drug label's
-drug name, search only that drug label's passages. If it names none,
-search everything.
+## Learn it from
 
-It's worth measuring because it's cheap. If a filter this simple beats a
-better search model, that's a finding in itself.
+- [Pinecone: The missing WHERE clause in vector search](https://www.pinecone.io/learn/vector-search-filtering/)
+  Read "Pre-Filtering" and "Post-Filtering". Ours is a pre-filter: it
+  narrows the passages before searching. The slowdown the article warns
+  about matters less here, because we compare every passage anyway.
 
-## How it matches
+Opened on 2026-12-16. The rest of this page is about our own data.
 
-- Case doesn't matter, but whole words do: "Aspirin" matches "aspirin"
-  but not "aspirins".
-- If several drug names appear, all their drug labels are searched.
-- 11,485 of the 13,273 answerable questions contain their own drug label's
-  drug name. 517 contain only another drug label's name, and 1,271 none.
+## Check yourself
 
-## Failure mode
+Our own questions:
 
-The filter is hard: it hides every drug label the question doesn't name.
-When a question names a near-duplicate, such as "acetazolamide" for the
-*Acetazolamide Extended-Release* drug label, the right drug label is
-never searched. That's why the filter lowers label-finding at 10. See
-[findings](../docs/findings.md).
+- Why can this filter make search worse for some questions?
+- Why does it help [BM25](bm25.md) find passages more than it helps
+  [dense search](dense-search.md)? (We haven't tested why.)
 
-A softer version would boost named drug labels instead of hiding the
-others. Not tried yet.
+## In this project
 
-## Code
-
-- [`across_labels.py`](../src/drug_info_agent/across_labels.py):
-  `DrugNameMatcher` and `search_named_drugs()`, which works with BM25 or
-  dense search.
+- **Why we use it:** it's cheap, and most of the benchmark's questions name
+  their drug. The rules for [making the benchmark](fdarxbench.md) required
+  it, so expect less help with real questions.
+- **How it does:** it helps BM25 a lot. See
+  [findings](../docs/findings.md#a-drug-name-filter-helps-bm25-with-one-failure-mode).
+- **How it matches:** case doesn't matter, but whole words do: "Aspirin"
+  matches "aspirin" but not "aspirins". If several drugs are named, all
+  their drug labels are searched. The counts are in the
+  [pipeline page](../docs/pipeline.md#4-search-across-all-drug-labels).
+- **Weak spot:** it hides every drug label the question doesn't name. A
+  question that says "acetazolamide" never reaches the *Acetazolamide
+  Extended-Release* drug label. A softer version could boost named drug
+  labels instead of hiding the others. Not tried yet.
+- **Code:** `DrugNameMatcher` and `search_named_drugs()` in
+  [`across_labels.py`](../src/drug_info_agent/across_labels.py). They work
+  with BM25 or dense search.

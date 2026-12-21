@@ -2,7 +2,9 @@
 
 Two scores per question:
 - label-finding: is the question's own drug label among the top k labels?
-- passage-finding: are its gold passages among the top k passages?
+- passage-finding: is a gold passage among the top k passages?
+
+Both use hit rate and MRR, as in the LLM Zoomcamp course.
 
 Passage ids are "<set_id>:<passage number>", so they are unique across
 drug labels.
@@ -19,6 +21,10 @@ from drug_info_agent.data import DrugLabel, Question
 from drug_info_agent.within_label import score_by_task
 
 Run = dict[str, dict[str, float]]
+
+# Hit rate@k: share of questions with a right result in the top k.
+# MRR@10: mean of 1/rank of the first right result (0 if not in the top 10).
+METRICS = ["hit_rate@1", "hit_rate@5", "hit_rate@10", "mrr@10"]
 
 
 def passage_id(set_id: str, number: int) -> str:
@@ -119,14 +125,15 @@ def to_label_run(run: Run) -> Run:
 def score_both(
     questions: list[Question], run: Run
 ) -> dict[str, dict[str, dict[str, float]]]:
-    """Label-finding and passage-finding recall@k, per task."""
+    """Label-finding and passage-finding hit rate and MRR, per task."""
     return {
         "label": score_by_task(
-            questions, to_label_run(run), lambda q: [q.set_id]
+            questions, to_label_run(run), lambda q: [q.set_id], METRICS
         ),
         "passage": score_by_task(
             questions,
             run,
             lambda q: [passage_id(q.set_id, g) for g in q.gold],
+            METRICS,
         ),
     }

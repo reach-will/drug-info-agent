@@ -1,5 +1,32 @@
 # Drug labels and gold passages
 
+**In short:** a drug label is the FDA document that comes with a medicine.
+Gold passages are the parts of it that answer a test question, so we can
+check whether search found them.
+
+## Learn it from
+
+1. [DailyMed: About](https://dailymed.nlm.nih.gov/dailymed/about-dailymed.cfm)
+   What drug labels contain, from the US National Library of Medicine. You
+   can look up real ones on the same site.
+2. [21 CFR 201.57](https://www.law.cornell.edu/cfr/text/21/201.57)
+   The rule that sets the sections of a prescription drug label. Use it as a
+   reference.
+3. [The FDARxBench paper](https://arxiv.org/abs/2603.19539), section 3: how
+   the questions and their passages were made.
+
+All opened on 2026-12-16.
+
+## Check yourself
+
+From the
+[AI Engineering Field Guide's interview questions](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/questions/questions.md):
+
+- "How do you build a golden dataset for evaluation? How do you use it for
+  regression testing?"
+
+The rest of this page is about our own data.
+
 ## Drug label
 
 A drug label is the official FDA document that comes with a medicine (the
