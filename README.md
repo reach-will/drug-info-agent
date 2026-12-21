@@ -99,7 +99,7 @@ CUDA build of PyTorch first, as shown on
 the downloaded data are skipped until it's there.
 
 The [wiki](wiki/README.md) explains the ideas, such as BM25 and recall@k.
-The [project docs](docs/README.md) cover the decisions and findings.
+The [project docs](docs/README.md) cover the decisions.
 
 ## Data sources
 

@@ -31,8 +31,11 @@ Our own questions:
 | Tests | Finding the right passage | Finding the right drug label, then the passage |
 | Why we run it | To check our data and scoring against the paper | It's closer to real use |
 
-- **How they compare:** scores drop a lot across all drug labels. See
-  [findings](../docs/findings.md#searching-all-drug-labels-is-much-harder-than-searching-one).
+- **How they compare:** scores drop a lot across all drug labels. BM25's passage
+  [MRR](recall-at-k.md) goes from 0.70 to 0.57 on factual questions and from
+  0.82 to 0.69 on multi-hop ones
+  ([within](../results/within_label_bm25.json),
+  [across](../results/across_labels.json)).
 - **Two scores:** each question is scored on both
   [label-finding and passage-finding](recall-at-k.md#two-levels-drug-label-and-passage).
 - **Still not real use:** the benchmark's questions had to name their drug.
