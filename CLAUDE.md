@@ -41,8 +41,9 @@ These protect things that are hard to undo.
   Its conclusions say only what the numbers support.
 - `wiki/` explains ideas and `docs/` records this project. Each has a
   `README.md` as its index. Update them in the same commits as the code:
-  - a page in `wiki/` for each new idea, in plain words, linked
-    to the code that uses it;
+  - a page in `wiki/` for each new idea, in plain words, laid out as
+    `wiki/README.md` says: linked to the code that uses it, and each
+    term linked to its page where it first appears;
   - a numbered page in `docs/decisions/` for each decision (status,
     context, decision, why, considered). Under "considered", list an
     alternative only with a real comparison: what it would change and the
