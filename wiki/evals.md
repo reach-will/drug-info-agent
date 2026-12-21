@@ -30,6 +30,8 @@ From the
 - "How do you build a golden dataset for evaluation? How do you use it for
   regression testing?"
 
+Our [gold passages](drug-labels-and-gold-passages.md#gold-passages) are one kind of golden dataset.
+
 ## In this project
 
 - **Our approach does some of both:** a few questions for what the agent
@@ -38,5 +40,6 @@ From the
   in [findings](../docs/findings.md), and the code is in
   [`across_labels.py`](../src/drug_info_agent/across_labels.py).
 - **The agent** isn't built yet. Its first 10 questions are in
-  [`questions.json`](../evals/questions.json): 6 the drug labels answer, 3
-  they don't cover, and 1 that asks for medical advice.
+  [`questions.json`](../evals/questions.json): 6 the [drug labels](drug-labels-and-gold-passages.md#drug-label) answer, 3
+  they don't cover, and 1 that asks for
+  [medical advice](pharmacy-technicians.md#who-answers-what).

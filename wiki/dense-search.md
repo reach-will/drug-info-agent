@@ -1,7 +1,7 @@
 # Dense search
 
 **In short:** dense search matches by meaning. A model turns the question
-and each passage into lists of numbers (vectors), and the passages whose
+and each [passage](drug-labels-and-gold-passages.md#passage) into lists of numbers (vectors), and the passages whose
 vectors are closest to the question's come first.
 
 ## Learn it from
@@ -35,7 +35,7 @@ From the
 
 - **Why we use it:** it can match "renal impairment" to "kidney problems",
   which BM25 can't. A test checks exactly that.
-- **How it does:** it finds the right drug label more often than plain BM25,
+- **How it does:** it [finds the right drug label](recall-at-k.md#two-levels-drug-label-and-passage) more often than plain BM25,
   but BM25 with the [drug-name filter](drug-name-filter.md) often finds
   passages better. See [findings](../docs/findings.md).
 - **Model:** [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5),
@@ -45,7 +45,8 @@ From the
   ("Represent this sentence for searching relevant passages: "); passages
   don't. Vectors are normalized, so cosine similarity is a plain dot
   product. Passages over 512 tokens (1,843, about 6%) are cut there.
-- **Search:** numpy compares the question with all 32,252 passages. See
+- **Search:** numpy compares the question with
+  [all 32,252 passages](within-vs-across-label-search.md). See
   [decision 0003](../docs/decisions/0003-search-in-python.md).
 - **Code:** `Encoder`, `top_k()` and `DenseSearch` in
   [`dense.py`](../src/drug_info_agent/dense.py). Vectors are cached in

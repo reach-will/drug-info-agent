@@ -1,7 +1,8 @@
 # Drug-name filter
 
-**In short:** if a question names a drug, search only that drug's label. If
-it names none, search all of them.
+**In short:** if a question names a drug, search only that drug's
+[drug label](drug-labels-and-gold-passages.md#drug-label). If it names none,
+[search all of them](within-vs-across-label-search.md).
 
 ## Learn it from
 
@@ -29,12 +30,13 @@ Our own questions:
   [findings](../docs/findings.md#a-drug-name-filter-helps-bm25-with-one-failure-mode).
 - **How it matches:** case doesn't matter, but whole words do: "Aspirin"
   matches "aspirin" but not "aspirins". If several drugs are named, all
-  their drug labels are searched. Of the 13,273 questions with gold
-  passages, 11,485 name their own drug, 517 name only another drug label's
+  their drug labels are searched. Of the 13,273 questions with
+  [gold passages](drug-labels-and-gold-passages.md#gold-passages), 11,485 name their own drug, 517 name only another drug label's
   drug, and 1,271 name none.
 - **Weak spot:** it hides every drug label the question doesn't name. A
   question that says "acetazolamide" never reaches the *Acetazolamide
-  Extended-Release* drug label. A softer version could boost named drug
+  Extended-Release* drug label, a
+  [near-duplicate](drug-labels-and-gold-passages.md#gold-passages). A softer version could boost named drug
   labels instead of hiding the others. Not tried yet.
 - **Code:** `DrugNameMatcher` and `search_named_drugs()` in
   [`across_labels.py`](../src/drug_info_agent/across_labels.py). They work

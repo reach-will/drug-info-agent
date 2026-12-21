@@ -2,7 +2,7 @@
 
 **In short:** a drug label is the FDA document that comes with a medicine.
 Gold passages are the parts of it that answer a test question, so we can
-check whether search found them.
+[check whether search found them](recall-at-k.md).
 
 ## Learn it from
 
@@ -77,7 +77,8 @@ Two quirks of FDARxBench's gold passages:
   scores stay comparable with the paper.
 - **Near-duplicates count as wrong.** Some drugs have near-identical drug
   labels (plain and extended-release acetazolamide). A question about one
-  may be answered by the other, but only one is gold.
+  may be answered by the other, but only one is gold. This also trips the
+  [drug-name filter](drug-name-filter.md).
 
 ## Code
 

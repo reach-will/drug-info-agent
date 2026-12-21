@@ -1,7 +1,8 @@
 # Within-label vs across-label search
 
 **In short:** finding the right passage is easier when you already know
-which drug label to look in. Real questions don't tell you, so we test both.
+which [drug label](drug-labels-and-gold-passages.md#drug-label) to look in. Real questions, like a
+[pharmacy technician's](pharmacy-technicians.md), don't tell you, so we test both.
 
 ## Learn it from
 
