@@ -41,22 +41,36 @@ source can: this project and its data.
 
 ## Pages
 
+### Who it's for
+
 - [Pharmacy technicians](pharmacy-technicians.md): who this project is
   for, their exam, and where an agent could help.
+
+### The data
+
 - [Drug labels and gold passages](drug-labels-and-gold-passages.md):
   the data, and what "right answer" means here.
 - [FDARxBench](fdarxbench.md): where the questions come from, and what
   that means for the scores.
-- [Recall@k, hit rate and MRR](recall-at-k.md): how search is scored, for passages
-  and for drug labels.
-- [Within-label vs across-label search](within-vs-across-label-search.md):
-  the paper's easier setting and one closer to real use.
+
+### How search works
+
 - [BM25](bm25.md): keyword search.
 - [Dense search](dense-search.md): meaning search with embeddings.
 - [Drug-name filter](drug-name-filter.md): the simple baseline
   that searches only the drug labels a question names.
 - [Rerankers](rerankers.md): a second, more careful look at search results.
+
+### How we test
+
+- [Search metrics](search-metrics.md): recall@k, hit rate and MRR, for
+  passages and for drug labels.
+- [Searching one drug label or all of them](one-or-all-drug-labels.md):
+  the paper's easier setting and one closer to real use.
 - [Evals](evals.md): how to test answers that can vary.
+
+### Sources
+
 - [Sources](sources.md): the outside pages this project relies on.
 
-Every new page gets a line in this list.
+Every new page gets a line under one of these headings.
