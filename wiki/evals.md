@@ -1,44 +1,42 @@
 # Evals
 
-An eval is a test for a system whose answers can vary. A normal test asks
-"is the output exactly this?". An eval asks "is the output good enough?",
-and gives a score to compare versions with.
+**In short:** an eval is a test for a system whose answers can vary. It
+gives a score, so you can compare one version with the next.
 
-## Three ways to score an answer
+## Learn it from
 
-| Way | Good for | Weak spot |
-|---|---|---|
-| Plain code | Facts you can check: the right source, the right number, a request saved or not | Needs a clear rule |
-| LLM as a judge | Meaning: does the passage support the answer? | Makes mistakes, so compare it with human scores |
-| A person | Deciding what "good" means | Slow |
+1. [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+   Start here. It covers what an eval is made of and three ways to score an
+   answer (code, a model, a person) with the strengths and weak spots of
+   each.
+2. [Hamel Husain: Evals FAQ](https://hamel.dev/blog/posts/evals-faq/)
+   Use it as a reference. Read "Why is 'error analysis' so important in AI
+   evals" and "Why do you recommend binary (pass/fail) evaluations".
 
-Start with code, add a judge where code can't decide, and score some
-answers by hand to see whether the judge can be trusted. Pass or fail is
-easier to agree on than a score from 1 to 5.
+Both opened on 2026-12-16; the FAQ was read in part.
 
-## Evals that steer development
+**They disagree on one thing.** Anthropic recommends writing evals before
+the agent can pass them (eval-driven development). Husain generally advises
+against it: failures are hard to predict, so look at real errors first. He
+makes an exception where success is clearly defined.
 
-1. Write the test questions.
-2. Measure a baseline.
-3. Read the failures and find their cause.
-4. Change one thing and measure again.
-5. Keep the change if the score improves.
+## Check yourself
 
-This is called eval-driven development, and people disagree about it.
-[Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-recommends it. [Hamel Husain](https://hamel.dev/blog/posts/evals-faq/)
-answers "Generally no": failures are hard to predict, so look at real
-errors first and write evals for those. This project does some of both: a
-few questions for what the agent must do, then more from the failures it
-really has.
+From the
+[AI Engineering Field Guide's interview questions](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/questions/questions.md):
+
+- "What is "vibes-based" evaluation vs. a formal eval framework? How do you
+  build proper evals?"
+- "How do you build a golden dataset for evaluation? How do you use it for
+  regression testing?"
 
 ## In this project
 
-Search is scored today, with [recall@k](recall-at-k.md). The code is in
-[`across_labels.py`](../src/drug_info_agent/across_labels.py) and the
-scores are in [findings](../docs/findings.md). The agent's first 10
-questions are in [`questions.json`](../evals/questions.json), written before
-the agent: 6 the drug labels answer, 3 they don't cover, and 1 that asks for
-medical advice.
-
-Sources: the two pages above, read 2026-12-15. See [sources](sources.md).
+- **Our approach does some of both:** a few questions for what the agent
+  must do, then more from the failures it really has.
+- **Search** is scored today with [hit rate and MRR](recall-at-k.md). The scores are
+  in [findings](../docs/findings.md), and the code is in
+  [`across_labels.py`](../src/drug_info_agent/across_labels.py).
+- **The agent** isn't built yet. Its first 10 questions are in
+  [`questions.json`](../evals/questions.json): 6 the drug labels answer, 3
+  they don't cover, and 1 that asks for medical advice.

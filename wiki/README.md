@@ -41,7 +41,7 @@ source can: this project and its data.
   the data, and what "right answer" means here.
 - [FDARxBench](fdarxbench.md): where the questions come from, and what
   that means for the scores.
-- [Recall@k](recall-at-k.md): how search is scored, for passages
+- [Recall@k, hit rate and MRR](recall-at-k.md): how search is scored, for passages
   and for drug labels.
 - [Within-label vs across-label search](within-vs-across-label-search.md):
   the paper's easier setting and one closer to real use.

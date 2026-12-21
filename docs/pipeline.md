@@ -3,22 +3,9 @@
 How to run each step, what it reads and writes, and what checks it.
 Steps are listed in the order they run.
 
-## Terms
-
-Short versions; the [wiki](../wiki/README.md) has a page for each idea.
-
-| Term | Meaning |
-|---|---|
-| Drug label | The official FDA document for one medicine (the package insert), with sections like Indications, Dosage and Warnings. Not a machine-learning label. |
-| Passage | One section-sized piece of a drug label, as split by FDARxBench. Search returns passages. |
-| Question | A test question from FDARxBench, tied to one drug label. |
-| Gold passages | The passages that contain a question's answer. These are the ground truth that search is scored against. |
-| qrels / run | ranx's names for the gold passages per question (qrels) and the ranked passages a retriever returned (run). |
-| Recall@k | Share of a question's gold passages found in the top k results, averaged over questions. |
-| Label-finding | Whether the question's own drug label is among the top k drug labels. Each drug label is ranked by its best passage. With one right answer, recall@k here is just "found or not". |
-| Passage-finding | Recall@k on passages, when passages from all drug labels compete. |
-| BM25 | Keyword search: ranks passages by the question's words they contain, weighting rare words higher. |
-| Dense search | Meaning search: a small model turns each passage and question into a vector (an embedding), and passages are ranked by how close their vector is to the question's. It can match "kidney" to "renal"; BM25 can't. |
+New to the terms? The [wiki](../wiki/README.md) explains them. Start with
+[drug labels and gold passages](../wiki/drug-labels-and-gold-passages.md)
+and [recall@k, hit rate and MRR](../wiki/recall-at-k.md).
 
 ## Setup
 
@@ -84,9 +71,9 @@ There's no command for this step: every later step calls
 
 **Checks** (`tests/test_data.py`): the counts above, that every question's
 drug label exists, and that each gold passage number points to the text the
-benchmark quotes for it. 88 multi-hop gold numbers point to the wrong
-passage in the benchmark itself (85 of them one too far). They're kept as
-they are so scores stay comparable with the paper.
+benchmark quotes for it, apart from
+[88 known errors](findings.md#the-benchmark-has-88-wrong-gold-passage-numbers)
+in the benchmark.
 
 ## 3. Reproduce the paper's BM25 baseline
 
@@ -101,8 +88,8 @@ python scripts/eval_within_label.py
   which comes next.
 - **Settings:** bm25s with English stemming and stopwords. The paper
   doesn't state its settings; these are the ones that match it.
-- **Writes:** `results/within_label_bm25.json` with our scores next to the
-  paper's.
+- **Writes:** `results/within_label_bm25.json` with our recall next to the
+  paper's, plus hit rate and MRR to compare with step 4.
 - **Time:** about 10 seconds.
 - **Checks** (`tests/test_within_label.py`): BM25 ranks an obviously
   matching passage first, search stays inside each question's drug label,
@@ -115,11 +102,13 @@ python scripts/eval_within_label.py
 python scripts/eval_across_labels.py
 ```
 
-- **What it does:** the realistic setting. A user's question doesn't come
-  with its drug label attached, so search has to find the right drug label
-  among 699 (32,252 passages) and the right passage in it. Each question is
-  scored on label-finding and passage-finding separately, so a miss can be
-  traced to the step that failed.
+- **What it does:** searches all 699 drug labels (32,252 passages) at once.
+  This is [more realistic](../wiki/within-vs-across-label-search.md) than
+  step 3, but real questions
+  [may be harder](../wiki/fdarxbench.md#what-this-means-for-our-scores).
+  Each question is scored on finding the drug label and on finding
+  a gold passage, so a miss can be traced to the step that failed. Scores
+  are hit rate@1, @5, @10 and MRR@10, as in the LLM Zoomcamp.
 - **Retrievers:** BM25 and dense search, each run two ways:
   - `*_all_labels`: rank every passage.
   - `*_named_drugs_first`: a baseline filter. If the question contains a
@@ -136,21 +125,17 @@ python scripts/eval_across_labels.py
 - **Time:** about 2 minutes, plus about 4 minutes the first time to embed
   32,252 passages and 13,273 questions on an RTX 2050 (4 GB). The first run
   also downloads the model (about 130 MB).
-- **Checks** (`tests/test_across_labels.py`, `tests/test_dense.py`): passage ids stay unique across
-  drug labels, name matching ignores case but needs whole words, the filter
-  searches only the named drug labels, a drug label scores as its best
-  passage, label-finding and passage-finding are scored separately, the
-  11,485 count, and that searching all drug labels scores lower than
-  searching one (on 1 in 20 questions, for speed). For dense search: top-k
-  ordering, that it plugs into both ways of searching (tested with a tiny
-  fake model), and that the real model matches "renal impairment" to a
-  passage about "kidney problems" and caches its vectors.
+- **Checks:**
+  - `tests/test_across_labels.py`: the drug-name filter matches whole words
+    and searches only the named drug labels, the two scores are kept
+    separate, hit rate and MRR on a hand-worked example, and searching all
+    drug labels scores lower than searching one (on 1 in 20 questions, for
+    speed).
+  - `tests/test_dense.py`: results are ranked correctly, vectors are cached,
+    and the real model matches "renal impairment" to "kidney problems".
 
-Many "wrong drug" misses are ambiguous questions rather than search errors.
-For example, "What are the contraindications for acetazolamide therapy?" is
-gold for the *Acetazolamide Extended-Release* drug label, but the plain
-*Acetazolamide* drug label answers it too. The benchmark counts only one as
-right.
+Some misses are ambiguous questions rather than search errors. See
+[findings](findings.md#a-drug-name-filter-helps-bm25-with-one-failure-mode).
 
 ## Run all checks
 
@@ -158,5 +143,6 @@ right.
 pytest
 ```
 
-About 1 minute, mostly loading the dense model and compiling ranx. The first run after installing is slower while ranx
-compiles. Tests that need the real data are skipped until step 1 has run.
+About 1 minute, mostly loading the dense model. The first run after
+installing is slower while ranx compiles. Tests that need the real data are
+skipped until step 1 has run.

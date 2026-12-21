@@ -11,13 +11,13 @@ from pathlib import Path
 
 from drug_info_agent import data
 from drug_info_agent.across_labels import (
+    METRICS,
     DrugNameMatcher,
     score_both,
     search_all,
     search_named_drugs,
 )
 from drug_info_agent.dense import DenseSearch, Encoder
-from drug_info_agent.within_label import METRICS
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "across_labels.json"
 
