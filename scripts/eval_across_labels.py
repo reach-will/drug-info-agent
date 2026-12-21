@@ -1,7 +1,8 @@
 """Score search over all drug labels, with and without a drug-name filter.
 
 Usage: python scripts/eval_across_labels.py
-Writes results/across_labels.json.
+Writes results/across_labels.json, and caches the embeddings in
+data/cache/embeddings/ so later runs skip the model.
 """
 
 from __future__ import annotations
