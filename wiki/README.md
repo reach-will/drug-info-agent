@@ -28,7 +28,7 @@ in the docs, so the two don't drift apart.
    builds on.
 2. **Learn it from:** outside sources that teach it, and which part to read.
 3. **Check yourself:** questions to try without looking.
-4. **In this project:** how we use it, with links to the code, findings and
+4. **In this project:** how we use it, with links to the code, results and
    decisions.
 
 Link a term to its page where it first appears on a page, so a reader can

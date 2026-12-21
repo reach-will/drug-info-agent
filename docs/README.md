@@ -1,12 +1,13 @@
 # Project docs
 
-How this project runs, what it decided and what it found. The ideas behind
+How this project runs and what it decided. The ideas behind
 it are explained in the [wiki](../wiki/README.md). Each step updates the
 pages it touches in the same commit.
 
 ## Start here
 
-- [Findings](findings.md): what the results have shown so far.
+- [Results](../README.md#results-so-far): what the scores show so far, in the main
+  README.
 - [How to run](../README.md#how-to-run): the commands, in the main README.
 
 ## Decisions
@@ -29,5 +30,5 @@ considered.
 - A new decision gets the next number in `decisions/`, using the same
   headings as the others. A changed decision gets a new page that says
   which one it replaces; old pages stay as a record.
-- New results go in [findings.md](findings.md), saying only what the
-  numbers support.
+- New results go in the [main README](../README.md#results-so-far), saying only
+  what the numbers support.

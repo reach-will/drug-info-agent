@@ -27,7 +27,7 @@ Our own questions:
   their drug. The rules for [making the benchmark](fdarxbench.md) required
   it, so expect less help with real questions.
 - **How it does:** it helps BM25 a lot. See
-  [findings](../docs/findings.md#a-drug-name-filter-helps-bm25-with-one-failure-mode).
+  [results](../README.md#results-so-far).
 - **How it matches:** case doesn't matter, but whole words do: "Aspirin"
   matches "aspirin" but not "aspirins". If several drugs are named, all
   their drug labels are searched. Of the 13,273 questions with

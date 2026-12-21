@@ -50,7 +50,7 @@ These protect things that are hard to undo.
     evidence. Otherwise leave other tools unmentioned, so options stay
     open. When a decision changes, add a new page and keep the old one as
     a record;
-  - new results in `docs/findings.md`, newest first.
+  - new results in the README's "Results so far".
 - Keep the wiki useful with three habits:
   - when the maintainer asks how something works and the answer is worth
     keeping, offer to save it as a wiki page;

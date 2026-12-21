@@ -73,8 +73,8 @@ that answer it. ranx calls these "qrels" (query relevance judgments).
 Two quirks of FDARxBench's gold passages:
 
 - **88 wrong numbers.** In 88 multi-hop cases the gold number points to a
-  different passage than the text the benchmark quotes. They're kept so
-  scores stay comparable with the paper.
+  different passage than the text the benchmark quotes; 85 of them are one
+  too far. They're kept so scores stay comparable with the paper.
 - **Near-duplicates count as wrong.** Some drugs have near-identical drug
   labels (plain and extended-release acetazolamide). A question about one
   may be answered by the other, but only one is gold. This also trips the

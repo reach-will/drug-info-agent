@@ -37,7 +37,7 @@ Our [gold passages](drug-labels-and-gold-passages.md#gold-passages) are one kind
 - **Our approach does some of both:** a few questions for what the agent
   must do, then more from the failures it really has.
 - **Search** is scored today with [hit rate and MRR](recall-at-k.md). The scores are
-  in [findings](../docs/findings.md), and the code is in
+  in the [README](../README.md#results-so-far), and the code is in
   [`across_labels.py`](../src/drug_info_agent/across_labels.py).
 - **The agent** isn't built yet. Its first 10 questions are in
   [`questions.json`](../evals/questions.json): 6 the [drug labels](drug-labels-and-gold-passages.md#drug-label) answer, 3

@@ -37,7 +37,7 @@ From the
   which BM25 can't. A test checks exactly that.
 - **How it does:** it [finds the right drug label](recall-at-k.md#two-levels-drug-label-and-passage) more often than plain BM25,
   but BM25 with the [drug-name filter](drug-name-filter.md) often finds
-  passages better. See [findings](../docs/findings.md).
+  passages better. See [results](../README.md#results-so-far).
 - **Model:** [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5),
   which makes 384 numbers per text and fits a 4 GB GPU. Why a free local
   model: [decision 0007](../docs/decisions/0007-local-embeddings.md).
