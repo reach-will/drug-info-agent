@@ -1,28 +1,42 @@
 # Within-label vs across-label search
 
-## Within one drug label (the paper's setting)
+**In short:** finding the right passage is easier when you already know
+which drug label to look in. Real questions don't tell you, so we test both.
 
-The [FDARxBench paper](https://arxiv.org/abs/2603.19539) gives search only the
-passages of the question's own drug label, about 46 on average, and asks it to find the right one. This
-tests whether search can find the right section, assuming the drug label
-is already known.
+## Learn it from
 
-This project reproduces that setting exactly, as a check that the data
-and scoring are right. See [findings](../docs/findings.md).
+1. [The FDARxBench paper](https://arxiv.org/abs/2603.19539), section 4.2 and
+   Table 3: search inside one known drug label.
+2. [Reading Wikipedia to Answer Open-Domain Questions](https://arxiv.org/abs/1704.00051)
+   (Chen and others, 2017). The same problem on Wikipedia: first find the
+   right article, then the answer in it. The abstract is enough for the
+   idea, and it's the only part we've read.
 
-## Across all drug labels (the realistic setting)
+Opened on 2026-12-16.
 
-A real question doesn't come with its drug label attached. Search has to
-pick the right passage out of all 32,252, from 699 drug labels. That adds
-a step that can fail: finding the right drug label. So each question is
-scored on both [label-finding and passage-finding](recall-at-k.md#two-levels-drug-label-and-passage).
+## Check yourself
 
-The gap between the two settings is large: BM25's passage recall@10 drops
-from 0.88 to 0.68 on multi-hop questions.
+Our own questions:
 
-## Code
+- Which two things can go wrong when searching all drug labels, and how do
+  we tell them apart?
+- Why is searching all 699 drug labels still easier than real use?
 
-- [`within_label.py`](../src/drug_info_agent/within_label.py) and
-  [`scripts/eval_within_label.py`](../scripts/eval_within_label.py).
-- [`across_labels.py`](../src/drug_info_agent/across_labels.py) and
-  [`scripts/eval_across_labels.py`](../scripts/eval_across_labels.py).
+## In this project
+
+| | Within one drug label | Across all drug labels |
+|---|---|---|
+| Search is given | The question's own drug label, about 46 passages on average | All 699 drug labels, 32,252 passages |
+| Tests | Finding the right passage | Finding the right drug label, then the passage |
+| Why we run it | To check our data and scoring against the paper | It's closer to real use |
+
+- **How they compare:** scores drop a lot across all drug labels. See
+  [findings](../docs/findings.md#searching-all-drug-labels-is-much-harder-than-searching-one).
+- **Two scores:** each question is scored on both
+  [label-finding and passage-finding](recall-at-k.md#two-levels-drug-label-and-passage).
+- **Still not real use:** the benchmark's questions had to name their drug.
+  See [what this means for our scores](fdarxbench.md#what-this-means-for-our-scores).
+- **Code:** [`within_label.py`](../src/drug_info_agent/within_label.py) with
+  [`eval_within_label.py`](../scripts/eval_within_label.py), and
+  [`across_labels.py`](../src/drug_info_agent/across_labels.py) with
+  [`eval_across_labels.py`](../scripts/eval_across_labels.py).

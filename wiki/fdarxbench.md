@@ -1,19 +1,30 @@
 # FDARxBench
 
-The benchmark behind this project's search scores: FDA drug labels split
-into passages, and questions whose answers are known. It comes from
-Stanford, the University of Washington and the FDA.
+**In short:** the benchmark behind this project's search scores. It has FDA
+drug labels split into passages, and questions whose answers are known. It
+comes from Stanford, the University of Washington and the FDA.
 
-For the full story, read [the paper](https://arxiv.org/abs/2603.19539),
-especially section 3 and Appendix B. The data is
-[on GitHub](https://github.com/xiongbetty/FDARxBench). Unless a line says
-otherwise, the facts below come from the paper (version 2, read
-2026-12-15).
+## Learn it from
+
+1. [The paper](https://arxiv.org/abs/2603.19539). Read section 3 for how it
+   was made, Table 3 for the search scores, and Appendix B for the details.
+2. [The data on GitHub](https://github.com/xiongbetty/FDARxBench).
+
+Unless a line says otherwise, the facts below come from the paper (version
+2, read in part on 2026-12-15).
+
+## Check yourself
+
+From the Field Guide's
+[project deep dive questions](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/questions/03-project-deep-dive.md):
+
+- "How did you handle data quality and preprocessing challenges?"
 
 ## What it was made for
 
 Testing language models on the work of FDA staff who assess generic drugs.
-This project borrows it for pharmacy technicians, who may ask different
+This project borrows it for
+[pharmacy technicians](pharmacy-technicians.md), who may ask different
 things in different words.
 
 ## How it was made

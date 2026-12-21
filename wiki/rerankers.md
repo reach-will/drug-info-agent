@@ -1,41 +1,38 @@
 # Rerankers
 
-A reranker is a second, more careful look at search results. Search picks
-about 50 likely passages from all of them. The reranker scores each one
-against the question and puts the best first.
+**In short:** a reranker takes a second, slower look at the best search
+results and puts them in a better order. It can't add a passage that search
+missed.
 
-## Why it can be more accurate
+## Learn it from
 
-- [Dense search](dense-search.md) turns the question and the passage into
-  vectors separately, then compares the vectors. That is fast, but fine
-  details get lost. This kind of model is a **bi-encoder**.
-- A reranker reads the question and the passage together, so each word can
-  be compared with every other word. It gives one relevance score. This
-  kind of model is a **cross-encoder**.
+1. [Pinecone: Rerankers and two-stage retrieval](https://www.pinecone.io/learn/series/rag/rerankers/)
+   Start here. Read "Power of Rerankers", which has diagrams of the two
+   kinds of model and why one is slower but more accurate.
+2. [Sentence Transformers: Retrieve & Re-Rank](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
+   How to build it with the library we use, with a diagram of the whole
+   pipeline.
 
-Reading every passage this way would be too slow, so it runs only on the
-best few. It can reorder what search found, but can't add a passage that
-search missed.
+Both opened on 2026-12-16.
 
-## An example from this data
+## Check yourself
 
-Question: "What is the median plasma half-life of POMALYST in patients with
-multiple myeloma (MM) or Kaposi's sarcoma (KS)?"
+From the
+[AI Engineering Field Guide's interview questions](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/questions/questions.md):
 
-- Dense search put a passage about a clinical trial in KS patients first:
-  the right drug, but not the answer.
-- After reranking, the passage with the half-life moved from 15th to 1st.
-
-Other questions got worse. In an informal trial on 200 questions, the right
-passage moved up for 55 and down for 34. The example shows how it works;
-only a full, saved comparison can show whether it helps.
+- "What is re-ranking and why is it needed on top of vector retrieval?
+  Explain cross-encoder vs. bi-encoder."
 
 ## In this project
 
-Not used yet. The trial used
+Not used yet. We ran one informal trial on 200 questions, with
 [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2),
-a small model that runs locally.
+a small model that runs locally. The right passage moved up for 55
+questions and down for 34. Only a full, saved comparison can show whether it
+helps.
 
-Further reading: [retrieve and
-re-rank](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
-in the Sentence Transformers docs.
+One question it helped: "What is the median plasma half-life of POMALYST in
+patients with multiple myeloma (MM) or Kaposi's sarcoma (KS)?"
+[Dense search](dense-search.md) put a passage about a clinical trial first:
+the right drug, but not the answer. After reranking, the passage with the
+half-life moved from 15th to 1st.
