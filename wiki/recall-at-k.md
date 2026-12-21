@@ -1,6 +1,7 @@
 # Recall@k, hit rate and MRR
 
-**In short:** three ways to score a search against the gold passages.
+**In short:** three ways to score a search against the
+[gold passages](drug-labels-and-gold-passages.md#gold-passages).
 
 - **Recall@k:** of the passages that answer a question, the share that
   search put in its top k results.
@@ -38,12 +39,13 @@ and one result can't hold both.)
 
 ## In this project
 
-- **Search across all drug labels uses hit rate and MRR**, as in the
+- **[Search across all drug labels](within-vs-across-label-search.md) uses
+  hit rate and MRR**, as in the
   course (since 2026-12-21). Recall@k has a hidden ceiling here: a question
   with 2 gold passages can't score more than 0.5 at k = 1, so a perfect
   search would score only 0.834 at 1 on factual questions. Hit rate and MRR
   can reach 1.
-- **Recall@k stays only for reproducing the paper**, inside each question's
+- **Recall@k stays only for reproducing the [paper](fdarxbench.md)**, inside each question's
   own drug label, because that's what the paper reports.
 - We report k = 1, 5 and 10. At 1, only the very first result counts. At 10,
   it's closer to an agent that reads several results.

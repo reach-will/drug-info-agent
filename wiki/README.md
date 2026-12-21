@@ -24,11 +24,16 @@ in the docs, so the two don't drift apart.
 
 ## How a page is laid out
 
-1. **In short:** the idea in a sentence or two.
+1. **In short:** the idea in a sentence or two, linked to the pages it
+   builds on.
 2. **Learn it from:** outside sources that teach it, and which part to read.
 3. **Check yourself:** questions to try without looking.
 4. **In this project:** how we use it, with links to the code, findings and
    decisions.
+
+Link a term to its page where it first appears on a page, so a reader can
+follow any idea from the sentence they're in. Link to pages that exist;
+don't make one just to have a link.
 
 Outside sources teach the idea. Our own words cover only what no outside
 source can: this project and its data.

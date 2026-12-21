@@ -1,7 +1,8 @@
 # Pharmacy technicians
 
 **In short:** the people this project is for. They are often the first to
-hear a question about a medicine. They can pass on some printed facts, and
+hear a question about a medicine. They can pass on some printed facts from the
+[drug label](drug-labels-and-gold-passages.md#drug-label), and
 they send questions that need clinical judgment to a pharmacist.
 
 ## Learn it from
@@ -76,7 +77,7 @@ Our own questions:
 
 - **The maintainer chose this user** (confirmed 2026-12-16).
 - **The test data wasn't made for them.** [FDARxBench](fdarxbench.md) was
-  built for FDA reviewers, so the agent has its own questions in
+  built for FDA reviewers, so the agent has its own [eval](evals.md) questions in
   [`questions.json`](../evals/questions.json).
 - **The maintainer decided** (2026-12-18): when the drug label has an
   answer but the question belongs with a pharmacist, such as an

@@ -1,8 +1,9 @@
 # Rerankers
 
-**In short:** a reranker takes a second, slower look at the best search
-results and puts them in a better order. It can't add a passage that search
-missed.
+**In short:** a reranker takes a second, slower look at the best results
+of a first search, such as [BM25](bm25.md) or [dense search](dense-search.md),
+and puts them in a better order. It can't add a
+[passage](drug-labels-and-gold-passages.md#passage) that search missed.
 
 ## Learn it from
 
@@ -27,7 +28,7 @@ From the
 
 Not used yet. We ran one informal trial on 200 questions, with
 [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2),
-a small model that runs locally. The right passage moved up for 55
+a small model that runs locally. The right [passage](drug-labels-and-gold-passages.md#gold-passages) moved up for 55
 questions and down for 34. Only a full, saved comparison can show whether it
 helps.
 

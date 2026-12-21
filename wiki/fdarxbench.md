@@ -1,7 +1,7 @@
 # FDARxBench
 
-**In short:** the benchmark behind this project's search scores. It has FDA
-drug labels split into passages, and questions whose answers are known. It
+**In short:** the benchmark behind this project's [search scores](recall-at-k.md). It has
+FDA [drug labels split into passages](drug-labels-and-gold-passages.md), and questions whose answers are known. It
 comes from Stanford, the University of Washington and the FDA.
 
 ## Learn it from
@@ -34,8 +34,8 @@ things in different words.
 2. **Questions:** some factual questions fill in templates, such as "What
    is {drug} used to treat?". GPT-4o-mini wrote the other factual ones and
    the multi-hop ones from passages it was shown.
-3. **Unanswerable questions:** templates filled with a term that a keyword
-   search doesn't find in the drug label, then reworded by a model.
+3. **Unanswerable questions:** templates filled with a term that a
+   [keyword search](bm25.md) doesn't find in the drug label, then reworded by a model.
 4. **Filtering:** fixed rules, then a model as the judge. Three FDA
    reviewers rated 50 questions to guide and check that judge. They did
    not review every question.
@@ -50,8 +50,8 @@ things in different words.
   written from it. That can favour keyword search such as
   [BM25](bm25.md).
 - **Not every drug label is tested.** By our count, 450 of the 699 have an
-  answerable question. The others still compete in search across all drug
-  labels.
+  answerable question. The others still compete in
+  [search across all drug labels](within-vs-across-label-search.md).
 - **Some gold passages are debatable.** See the
   [two quirks](drug-labels-and-gold-passages.md#gold-passages) we found.
 
