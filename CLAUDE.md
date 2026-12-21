@@ -1,8 +1,9 @@
 # Working on this repo
 
 Start by reading `README.md` and `docs/README.md`. If `notes/plan.md` exists (private, gitignored), read
-it too: it holds what's next. `docs/` holds what is true now; when a
-planned thing is built, move it there and delete it from the plan.
+it too: it holds what's next. `docs/` records what was decided and why.
+When a planned thing is built, delete it from the plan and document it as
+the "Docs" section below says.
 
 ## Setup and checks
 

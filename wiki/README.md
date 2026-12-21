@@ -15,12 +15,13 @@ adapted to this project.
 
 - **The wiki** is what we understand now. Rewrite a page whenever we learn
   something new.
-- **The [project docs](../docs/README.md)** hold what we measured, what we
-  decided and how to run the project. Measurements and decisions are
-  records: add a new one instead of rewriting an old one.
+- **The [project docs](../docs/README.md)** hold what we decided and why.
+  The [main README](../README.md) holds what we measured and how to run the
+  project. Measurements and decisions are records: add a new one instead of
+  rewriting an old one.
 
-A wiki page can explain a measurement or a decision. It links to the record
-in the docs, so the two don't drift apart.
+A wiki page can explain a measurement or a decision. It links to the
+record, so the two don't drift apart.
 
 ## How a page is laid out
 

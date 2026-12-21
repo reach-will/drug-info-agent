@@ -1,8 +1,8 @@
 # Project docs
 
-How this project runs and what it decided. The ideas behind
-it are explained in the [wiki](../wiki/README.md). Each step updates the
-pages it touches in the same commit.
+What this project decided and why. The ideas behind it are explained in
+the [wiki](../wiki/README.md). Each step updates the pages it touches in
+the same commit.
 
 ## Start here
 
