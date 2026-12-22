@@ -45,6 +45,8 @@ and one result can't hold both.)
   with 2 gold passages can't score more than 0.5 at k = 1, so a perfect
   search would score only 0.834 at 1 on factual questions. Hit rate and MRR
   can reach 1.
+  What the switch hides:
+  [decision 0011](../docs/decisions/0011-hit-rate-and-mrr.md).
 - **Recall@k stays only for reproducing the [paper](fdarxbench.md)**, inside each question's
   own drug label, because that's what the paper reports.
 - We report k = 1, 5 and 10. At 1, only the very first result counts. At 10,
