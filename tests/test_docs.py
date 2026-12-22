@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [*ROOT.glob("docs/**/*.md"), *ROOT.glob("wiki/*.md"), ROOT / "README.md", ROOT / "CLAUDE.md"]
+PAGES = [*ROOT.glob("docs/**/*.md"), *ROOT.glob("wiki/*.md"), ROOT / "README.md", ROOT / "AGENTS.md"]
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: str(p.relative_to(ROOT)))
