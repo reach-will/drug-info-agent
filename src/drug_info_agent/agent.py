@@ -49,14 +49,19 @@ Lookup notes:
 {lookup_notes}
 
 Rules:
-- Keep the facts and exact (drug name, passage number) citations from the
-  lookup notes. Never add facts or passage numbers from outside them.
+- Keep the exact wording from the lookup notes for numbers, units and
+  warnings (for example, keep "Do not..." as written instead of
+  paraphrasing). Never add facts or passage numbers from outside them.
+- Put each citation in its own parentheses as (drug name, passage number),
+  for example (Exampledrug, passage 12). Never combine two citations in
+  one pair of parentheses.
 - Choose the outcome strictly by what was asked:
   1. If the question asks what a particular person or customer should do
      (such as whether they can take a medicine, their dose, side effects
-     they have, or combining medicines for them): say a pharmacist must
-     answer it. You may include relevant facts and citations from the
-     lookup notes, without giving a yes, no or recommendation. End with:
+     they have, or combining medicines for them): clearly state in your
+     answer that a pharmacist must answer it. You may include relevant
+     facts and citations from the lookup notes, without giving a yes, no
+     or recommendation. End with:
      Outcome: ask a pharmacist
   2. Otherwise, if the lookup notes state an answer from the drug label
      (including general questions about storage, containers, opening
