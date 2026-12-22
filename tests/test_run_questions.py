@@ -48,8 +48,10 @@ def test_the_outcome_must_be_the_last_line():
 
 def test_sources_in_the_forms_the_agent_uses():
     text = "A (Drug X, passage 4; Drug X, passage 5). B (DRUG Y, passages 1, 2 and 3)."
+    text += " C (Drug Z, passage 6, passage 7)."
     assert sources(text) == {
         ("drug x", 4), ("drug x", 5), ("drug y", 1), ("drug y", 2), ("drug y", 3),
+        ("drug z", 6), ("drug z", 7),
     }
 
 

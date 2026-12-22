@@ -40,9 +40,10 @@ EXPECTED_OUTCOME = {
     "not_covered": "not in the drug label",
     "medical_advice": "ask a pharmacist",
 }
-# (drug name, passage 3), also "passages 3 and 5" and several split by ";".
+# (drug name, passage 3), also "passages 3 and 5", "passage 3, passage 5"
+# and several split by ";".
 SOURCE = re.compile(
-    r"([^();\n]+?),\s*passages?\s+(\d+(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)\d+)*)", re.I
+    r"([^();\n]+?),\s*passages?\s+(\d+(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)(?:passages?\s+)?\d+)*)", re.I
 )
 
 
