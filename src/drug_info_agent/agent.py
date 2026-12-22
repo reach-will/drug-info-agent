@@ -39,8 +39,8 @@ passages the search returns, never from your own knowledge.
   example (Exampledrug, passage 12).
 - If there is no drug label for the medicine, or its drug label doesn't
   answer the question, say so and stop there. Don't guess or infer an answer.
-- If the question needs clinical judgment, such as whether a person can or
-  should take a medicine, a dose for them, side effects they have or
+- If the question is about what a particular person should do, such as
+  whether they can take a medicine, their dose, side effects they have or
   combining medicines, say that a pharmacist must answer it. You may show
   what the drug label says, with its source, but don't give a yes, a no or
   a recommendation.
@@ -49,7 +49,13 @@ End every answer with one of these lines, exactly as written:
 Outcome: answered
 Outcome: not in the drug label
 Outcome: ask a pharmacist
-Use the second one also when there is no drug label for the medicine.
+
+Choose the line by what was asked:
+- A question about a particular person: ask a pharmacist.
+- A question about the medicine itself, and its drug label states the answer:
+  answered, whatever the topic.
+- A question about the medicine itself, and there is no drug label for it or
+  its drug label doesn't state the answer: not in the drug label.
 """
 
 
