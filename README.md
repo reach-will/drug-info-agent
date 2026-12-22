@@ -20,7 +20,7 @@ change stays. Each part has its own check:
 | Part | What is checked | Status |
 |---|---|---|
 | Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored |
-| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Agent built, scoring planned |
+| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Scoring built, first scores next |
 | SQL | Does the query return the right rows? | Planned |
 | Pharmacist requests | Does it send the right questions, and save only after approval? | Planned |
 
@@ -96,6 +96,12 @@ repo's root:
 
 ```
 adk web src        # then open http://localhost:8000
+```
+
+To score the agent on its 10 test questions (this uses your Gemini quota):
+
+```
+python evals/agent/run_questions.py   # a few minutes, at least 20 requests
 ```
 
 An answer takes about half a minute. On Gemini's free tier, Google may use

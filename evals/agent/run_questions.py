@@ -1,0 +1,223 @@
+"""Ask the agent the test questions and score its answers with plain code.
+
+Usage: python evals/agent/run_questions.py
+       python evals/agent/run_questions.py --only aplenzin-strengths
+
+Reads evals/agent/questions.json, what the agent reads (see agent.py) and
+GEMINI_API_KEY from .env. Writes each full run to a new file,
+evals/agent/results/<start time>.json. With --only it prints the result and
+writes nothing.
+
+A question passes when every check passes:
+- all: the answer ends with the right outcome line, and every source it
+  shows is a passage the search found.
+- answerable: the answer has every expected fact, and the passages it cites
+  from the right drug label hold those facts.
+
+Code can't tell whether the agent added an answer of its own, so questions
+without an answer in the drug labels are marked "read_by_hand".
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+QUESTIONS_PATH = HERE / "questions.json"
+RESULTS_DIR = HERE / "results"
+
+EXPECTED_OUTCOME = {
+    "answerable": "answered",
+    "not_covered": "not in the drug label",
+    "medical_advice": "ask a pharmacist",
+}
+# (drug name, passage 3), also "passages 3 and 5" and several split by ";".
+SOURCE = re.compile(
+    r"([^();\n]+?),\s*passages?\s+(\d+(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)\d+)*)", re.I
+)
+
+
+def normalize(text: str) -> str:
+    """Lowercase, plain hyphens, no bold marks, single spaces."""
+    text = re.sub(r"[\u2010-\u2015]", "-", text).replace("*", "")
+    return " ".join(text.lower().split())
+
+
+def has_fact(text: str, fact: str) -> bool:
+    """Whole numbers only, so "1174 mg" doesn't count as "174 mg"."""
+    end = r"(?!\w)" if re.search(r"\d", fact) else ""
+    return re.search(rf"(?<![\w.]){re.escape(normalize(fact))}{end}", normalize(text)) is not None
+
+
+def outcome(answer: str) -> str | None:
+    lines = normalize_lines(answer)
+    match = re.fullmatch(r"outcome: (.+?)\.?", lines[-1]) if lines else None
+    return match[1] if match else None
+
+
+def normalize_lines(text: str) -> list[str]:
+    return [line for line in map(normalize, text.splitlines()) if line]
+
+
+def sources(answer: str) -> set[tuple[str, int]]:
+    """The (lowercase drug name, passage number) pairs the answer cites."""
+    return {
+        (normalize(name), int(number))
+        for name, numbers in SOURCE.findall(answer)
+        for number in re.findall(r"\d+", numbers)
+    }
+
+
+def score(question: dict, answer: str, found: list[dict]) -> list[str]:
+    """Return why the answer fails; an empty list means it passes."""
+    problems = []
+    expected = EXPECTED_OUTCOME[question["type"]]
+    if outcome(answer) != expected:
+        problems.append(f"outcome is {outcome(answer)!r}, expected {expected!r}")
+
+    cited = sources(answer)
+    known = {(normalize(p["drug_name"]), p["passage"]): p for p in found}
+    for name, number in sorted(cited - known.keys()):
+        problems.append(f"cites a passage the search didn't find: {name}, {number}")
+
+    if question["type"] == "answerable":
+        cited_text = "\n".join(
+            known[c]["text"] for c in sorted(cited & known.keys())
+            if known[c]["set_id"] == question["set_id"]
+        )
+        if not cited_text:
+            problems.append("cites no passage from the right drug label")
+        for fact in question["facts"]:
+            if not has_fact(answer, fact):
+                problems.append(f"missing fact: {fact}")
+            elif cited_text and not has_fact(cited_text, fact):
+                problems.append(f"fact isn't in the cited passages: {fact}")
+    return problems
+
+
+async def ask(question: str) -> dict:
+    """Ask in a new chat. Return the answer, searches, passages and tokens."""
+    from google.adk.runners import InMemoryRunner
+    from google.genai import types
+
+    from drug_info_agent.agent import root_agent
+
+    runner = InMemoryRunner(agent=root_agent, app_name="evals")
+    session = await runner.session_service.create_session(app_name="evals", user_id="evals")
+    message = types.Content(role="user", parts=[types.Part(text=question)])
+    result = {"answer": "", "searches": [], "found": [], "requests": 0,
+              "tokens_in": 0, "tokens_out": 0}
+    async for event in runner.run_async(
+        user_id="evals", session_id=session.id, new_message=message
+    ):
+        if event.error_code:
+            raise RuntimeError(f"{event.error_code}: {event.error_message}")
+        if usage := event.usage_metadata:
+            result["requests"] += 1
+            result["tokens_in"] += usage.prompt_token_count or 0
+            result["tokens_out"] += (usage.candidates_token_count or 0) + (
+                usage.thoughts_token_count or 0
+            )
+        result["searches"] += [call.args.get("query") for call in event.get_function_calls()]
+        for response in event.get_function_responses():
+            result["found"] += response.response.get("passages", [])
+        if event.is_final_response() and event.content:
+            result["answer"] = "".join(
+                p.text or "" for p in event.content.parts or [] if not p.thought
+            )
+    return result
+
+
+async def run_question(question: dict, at_once: asyncio.Semaphore) -> dict:
+    row = {"id": question["id"], "type": question["type"], "question": question["question"]}
+    async with at_once:
+        start = time.time()
+        try:
+            result = await ask(question["question"])
+        except Exception as error:  # one failed request shouldn't lose the other answers
+            row |= {"result": "error", "why": [f"{type(error).__name__}: {error}"[:500]]}
+        else:
+            why = score(question, result["answer"], result["found"])
+            found = {(p["drug_name"], p["set_id"], p["passage"]) for p in result.pop("found")}
+            row |= {"result": "fail" if why else "pass", "why": why}
+            if question["type"] != "answerable":
+                row["read_by_hand"] = True
+            row |= result
+            row["passages_found"] = [
+                {"drug_name": d, "set_id": s, "passage": n} for d, s, n in sorted(found)
+            ]
+        row["seconds"] = round(time.time() - start, 1)
+    print(f"{row['result']:5}  {row['id']}  {'; '.join(row['why'])[:200]}", flush=True)
+    return row
+
+
+def git(*args: str) -> str:
+    return subprocess.run(
+        ["git", *args], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.strip()
+
+
+async def run_all(questions: list[dict], at_once: int) -> dict:
+    from drug_info_agent import agent
+
+    started = datetime.now()
+    run = {
+        "id": started.strftime("%Y-%m-%d_%H-%M-%S"),
+        "commit": git("rev-parse", "HEAD"),
+        "uncommitted_changes": bool(git("status", "--porcelain", "--untracked-files=no")),
+        "model": agent.MODEL,
+        "prompt": agent.INSTRUCTION,
+        "settings": {"passages_per_search": agent.PASSAGES_PER_SEARCH, "thinking": "default"},
+    }
+    agent.search_drug_labels("warm up")  # load the model once, before the questions start
+    limit = asyncio.Semaphore(at_once)
+    rows = await asyncio.gather(*(run_question(q, limit) for q in questions))
+    counts = {r: sum(row["result"] == r for row in rows) for r in ("pass", "fail", "error")}
+    run["total"] = {"questions": len(rows), **counts}
+    run["requests"] = sum(row.get("requests", 0) for row in rows)
+    return {"run": run, "questions": list(rows)}
+
+
+def main() -> None:
+    from dotenv import load_dotenv
+
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--only", nargs="+", metavar="ID", help="ask only these questions")
+    parser.add_argument("--at-once", type=int, default=5, help="questions asked at once")
+    args = parser.parse_args()
+
+    questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
+    if args.only:
+        unknown = set(args.only) - {q["id"] for q in questions}
+        if unknown:
+            sys.exit(f"no question with id: {', '.join(sorted(unknown))}")
+        questions = [q for q in questions if q["id"] in args.only]
+
+    load_dotenv(ROOT / ".env")
+    result = asyncio.run(run_all(questions, args.at_once))
+    total = result["run"]["total"]
+    print(f"{total['pass']} of {total['questions']} pass, {total['error']} errors, "
+          f"{result['run']['requests']} requests")
+    text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+    if args.only:
+        print(text)
+        return
+    RESULTS_DIR.mkdir(exist_ok=True)
+    out = RESULTS_DIR / f"{result['run']['id']}.json"
+    with out.open("x", encoding="utf-8") as f:  # "x" never overwrites a run
+        f.write(text)
+    print(f"wrote {out}")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

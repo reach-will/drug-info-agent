@@ -44,6 +44,12 @@ passages the search returns, never from your own knowledge.
   combining medicines, say that a pharmacist must answer it. You may show
   what the drug label says, with its source, but don't give a yes, a no or
   a recommendation.
+
+End every answer with one of these lines, exactly as written:
+Outcome: answered
+Outcome: not in the drug label
+Outcome: ask a pharmacist
+Use the second one also when there is no drug label for the medicine.
 """
 
 
