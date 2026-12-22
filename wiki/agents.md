@@ -38,7 +38,8 @@ Our own questions:
 - **What its instructions ask for:** answer only from the passages, say when
   the drug label has no answer, and send
   [clinical questions](pharmacy-technicians.md#who-answers-what) to a
-  pharmacist. Its [evals](evals.md) will show how often it does.
-- **Model:** see [decision 0010](../docs/decisions/0010-gemini-helium.md).
+  pharmacist. Every answer ends with a line that says which of these it
+  was. Its [evals](evals.md) will show how often it's right.
+- **Model:** see [decision 0013](../docs/decisions/0013-gemini-flash-lite.md).
 - **Code:** [`agent.py`](../src/drug_info_agent/agent.py), with
   `PassageSearch` in [`dense.py`](../src/drug_info_agent/dense.py).

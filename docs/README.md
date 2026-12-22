@@ -28,6 +28,8 @@ considered.
 | [0009](decisions/0009-evals-beside-results.md) | Keep each eval's code beside its results |
 | [0010](decisions/0010-gemini-helium.md) | Start the agent on Gemini Helium |
 | [0011](decisions/0011-hit-rate-and-mrr.md) | Score search across all drug labels with hit rate and MRR |
+| [0012](decisions/0012-outcome-line.md) | End each answer with an outcome line |
+| [0013](decisions/0013-gemini-flash-lite.md) | Run the agent on Gemini 3.5 Flash-Lite, which replaces 0010 |
 
 ## Adding to the docs
 

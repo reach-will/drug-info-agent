@@ -1,6 +1,7 @@
 # 0010: Start the agent on Gemini Helium
 
-**Status:** accepted, 2026-12-21. The agent isn't scored yet.
+**Status:** replaced by [0013](0013-gemini-flash-lite.md), 2026-12-22.
+Accepted 2026-12-21.
 
 ## Context
 

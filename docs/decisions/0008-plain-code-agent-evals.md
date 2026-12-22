@@ -1,7 +1,8 @@
 # 0008: Score the agent with plain code checks
 
 **Status:** accepted, 2026-12-15; written down 2026-12-21. Replaces the
-evals part of [0005](0005-google-adk.md). The checks aren't built yet.
+evals part of [0005](0005-google-adk.md). The checks are in
+[`run_questions.py`](../../evals/agent/run_questions.py).
 
 ## Context
 

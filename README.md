@@ -5,7 +5,7 @@ eval-driven development.**
 
 **Status:** search over 699 drug labels (the official documents that come
 with medicines) works and is scored. The agent, built with Google ADK, has
-its first version, not scored yet. The steps:
+its first version, which passes 7 or 8 of 10 test questions. The steps:
 
 1. Answer from the drug labels and show the source (first version).
 2. Look up recalls and shortages in openFDA tables with SQL.
@@ -20,7 +20,7 @@ change stays. Each part has its own check:
 | Part | What is checked | Status |
 |---|---|---|
 | Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored |
-| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Agent built, scoring planned |
+| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | First version scored on 10 questions |
 | SQL | Does the query return the right rows? | Planned |
 | Pharmacist requests | Does it send the right questions, and save only after approval? | Planned |
 
@@ -30,6 +30,29 @@ gold passages, the passages known to answer each question.
 This is a lookup tool over public FDA documents. It does not give medical advice.
 
 ## Results so far
+
+The agent, on [10 questions we wrote](evals/agent/questions.json), asked three
+times each with Gemini 3.5 Flash-Lite's free tier
+([runs of 2026-12-22](evals/agent/results/), 00-57 to 01-38):
+
+| Questions | Pass |
+|---|---|
+| The drug label has the answer | 13 of 18 |
+| The drug label doesn't cover it | 7 of 9 |
+| Needs a pharmacist | 3 of 3 |
+| **All** | **23 of 30** |
+
+- Three of the 10 questions caused all the failures. The agent chose "ask a
+  pharmacist" when it should have chosen another outcome, or left out an
+  expected fact.
+- Clearer instructions for choosing the outcome didn't help: 20 of 30
+  (01-42 to 01-46), so they were undone. Two of the new failures were right
+  answers in words the check doesn't accept. Even without them, there was no
+  gain.
+- A pass can still have a flaw. The answers about Pradaxa and ibuprofen
+  rightly ask for a pharmacist, but one quotes the guide for children and
+  blurs when NSAIDs raise the risk of a spinal blood clot.
+- Runs differ, and 10 questions are few, so small differences may be noise.
 
 BM25 inside each question's own drug label, the paper's setting
 ([`evals/search/results/within_label.json`](evals/search/results/within_label.json)):
@@ -96,6 +119,12 @@ repo's root:
 
 ```
 adk web src        # then open http://localhost:8000
+```
+
+To score the agent on its 10 test questions (this uses your Gemini quota):
+
+```
+python evals/agent/run_questions.py   # about 2 minutes, at least 20 requests
 ```
 
 An answer takes about half a minute. On Gemini's free tier, Google may use

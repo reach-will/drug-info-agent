@@ -19,8 +19,8 @@ from google.genai import types
 from drug_info_agent.data import load_drug_labels
 from drug_info_agent.dense import Encoder, PassageSearch
 
-# The exact name, so a new model never changes our scores unnoticed (docs/decisions/0010).
-MODEL = "gemini-helium"
+# The exact name, so a new model never changes our scores unnoticed (docs/decisions/0013).
+MODEL = "gemini-3.5-flash-lite"
 PASSAGES_PER_SEARCH = 10
 
 INSTRUCTION = """\
@@ -44,6 +44,12 @@ passages the search returns, never from your own knowledge.
   combining medicines, say that a pharmacist must answer it. You may show
   what the drug label says, with its source, but don't give a yes, a no or
   a recommendation.
+
+End every answer with one of these lines, exactly as written:
+Outcome: answered
+Outcome: not in the drug label
+Outcome: ask a pharmacist
+Use the second one also when there is no drug label for the medicine.
 """
 
 

@@ -39,9 +39,12 @@ Our [gold passages](drug-labels-and-gold-passages.md#gold-passages) are one kind
 - **Search** is scored today with [hit rate and MRR](search-metrics.md). The scores are
   in the [README](../README.md#results-so-far), and the code is in
   [`across_labels.py`](../src/drug_info_agent/across_labels.py).
-- **The [agent](agents.md)** isn't scored yet. Its first 10 questions are in
+- **The [agent](agents.md)** has its first scores in the
+  [README](../README.md#results-so-far). Its 10 questions are in
   [`questions.json`](../evals/agent/questions.json): 6 the [drug labels](drug-labels-and-gold-passages.md#drug-label) answer, 3
   they don't cover, and 1 that asks for
   [medical advice](pharmacy-technicians.md#who-answers-what).
-  Plain code will score them:
-  [decision 0008](../docs/decisions/0008-plain-code-agent-evals.md).
+  [`run_questions.py`](../evals/agent/run_questions.py) asks them and scores
+  the answers with plain code: see
+  [decision 0008](../docs/decisions/0008-plain-code-agent-evals.md) and
+  [decision 0012](../docs/decisions/0012-outcome-line.md).
