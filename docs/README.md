@@ -25,6 +25,7 @@ considered.
 | [0006](decisions/0006-postgres-in-docker.md) | Run Postgres in Docker for the openFDA tables |
 | [0007](decisions/0007-local-embeddings.md) | Use a free local embedding model as the baseline |
 | [0008](decisions/0008-plain-code-agent-evals.md) | Score the agent with plain code checks |
+| [0010](decisions/0010-hit-rate-and-mrr.md) | Score search across all drug labels with hit rate and MRR |
 
 ## Adding to the docs
 
