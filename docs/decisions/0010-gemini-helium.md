@@ -1,6 +1,6 @@
 # 0010: Start the agent on Gemini Helium
 
-**Status:** accepted, 2026-12-21. The agent isn't built yet.
+**Status:** accepted, 2026-12-21. The agent isn't scored yet.
 
 ## Context
 
