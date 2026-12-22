@@ -78,7 +78,7 @@ Our own questions:
 - **The maintainer chose this user** (confirmed 2026-12-16).
 - **The test data wasn't made for them.** [FDARxBench](fdarxbench.md) was
   built for FDA reviewers, so the agent has its own [eval](evals.md) questions in
-  [`questions.json`](../evals/questions.json).
+  [`questions.json`](../evals/agent/questions.json).
 - **The maintainer decided** (2026-12-18): when the drug label has an
   answer but the question belongs with a pharmacist, such as an
   interaction, the agent shows the printed text with its source and
