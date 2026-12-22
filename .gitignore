@@ -1,5 +1,6 @@
 data/
 notes/
+.claude/worktrees/
 .venv/
 .env
 __pycache__/
