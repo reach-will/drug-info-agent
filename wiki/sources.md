@@ -17,6 +17,8 @@ it was last read. Add a source when it answers a question the project has.
 | Search | [Sentence Transformers: Retrieve & Re-Rank](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html) | Learning rerankers | 2026-12-16 |
 | Search | [Pinecone: Rerankers](https://www.pinecone.io/learn/series/rag/rerankers/) | Learning rerankers | 2026-12-16 |
 | Search | [Pinecone: Vector search filtering](https://www.pinecone.io/learn/vector-search-filtering/) | Learning filters | 2026-12-16 |
+| Search | [pgvector README](https://github.com/pgvector/pgvector#indexing) (read in part) | When its search is exact or approximate | 2026-12-21 |
+| Search | [PostgreSQL: Ranking search results](https://www.postgresql.org/docs/current/textsearch-controls.html#TEXTSEARCH-RANKING) (read in part) | How its built-in text search ranks | 2026-12-21 |
 | Search | [Reading Wikipedia to Answer Open-Domain Questions](https://arxiv.org/abs/1704.00051) | Finding the document, then the answer (abstract only) | 2026-12-16 |
 | Metrics | [Evidently AI: Precision and recall at K](https://www.evidentlyai.com/ranking-metrics/precision-recall-at-k) | Learning recall@k | 2026-12-16 |
 | Metrics | [Pinecone: Evaluation measures](https://www.pinecone.io/learn/offline-evaluation/) | Learning recall@k and other metrics | 2026-12-16 |
