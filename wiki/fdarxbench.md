@@ -1,6 +1,6 @@
 # FDARxBench
 
-**In short:** the benchmark behind this project's [search scores](recall-at-k.md). It has
+**In short:** the benchmark behind this project's [search scores](search-metrics.md). It has
 FDA [drug labels split into passages](drug-labels-and-gold-passages.md), and questions whose answers are known. It
 comes from Stanford, the University of Washington and the FDA.
 
@@ -51,7 +51,7 @@ things in different words.
   [BM25](bm25.md).
 - **Not every drug label is tested.** By our count, 450 of the 699 have an
   answerable question. The others still compete in
-  [search across all drug labels](within-vs-across-label-search.md).
+  [search across all drug labels](one-or-all-drug-labels.md).
 - **Some gold passages are debatable.** See the
   [two quirks](drug-labels-and-gold-passages.md#gold-passages) we found.
 

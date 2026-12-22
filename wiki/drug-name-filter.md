@@ -2,7 +2,7 @@
 
 **In short:** if a question names a drug, search only that drug's
 [drug label](drug-labels-and-gold-passages.md#drug-label). If it names none,
-[search all of them](within-vs-across-label-search.md).
+[search all of them](one-or-all-drug-labels.md).
 
 ## Learn it from
 

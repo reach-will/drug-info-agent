@@ -6,7 +6,7 @@ evals part of [0005](0005-google-adk.md). The checks aren't built yet.
 ## Context
 
 0005 chose Google ADK's own evaluation tools. The agent's first 10
-questions ([`questions.json`](../../evals/questions.json)) were then
+questions ([`questions.json`](../../evals/agent/questions.json)) were then
 written with facts that code can look for, such as "174 mg".
 
 ## Decision

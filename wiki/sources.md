@@ -35,6 +35,9 @@ it was last read. Add a source when it answers a question the project has.
 | Recalls | [openFDA recall data](https://open.fda.gov/apis/drug/enforcement/) | What the recall table covers, and its limits | 2026-12-15 |
 | Recalls | [FDA recall classes](https://www.fda.gov/safety/industry-guidance-recalls/recalls-background-and-definitions) | What Class I, II and III mean | 2026-12-15 |
 | Shortages | [openFDA shortage data](https://open.fda.gov/apis/drug/drugshortages/) | What the shortage table covers | 2026-12-15 |
+| Wikis | [Wikipedia: Wiki rabbit hole](https://en.wikipedia.org/wiki/Wiki_rabbit_hole) | Learning by following links | 2026-12-21 |
+| Wikis | [Wikipedia: Summary style](https://en.wikipedia.org/wiki/Wikipedia:Summary_style) (read in part) | When to group or split pages | 2026-12-21 |
+| Wikis | [Wikipedia: Linking](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Linking) (read in part) | Which links help a reader | 2026-12-21 |
 
 ## What they changed here
 
