@@ -1,8 +1,10 @@
-# Within-label vs across-label search
+# Searching one drug label or all of them
 
 **In short:** finding the right passage is easier when you already know
 which [drug label](drug-labels-and-gold-passages.md#drug-label) to look in. Real questions, like a
 [pharmacy technician's](pharmacy-technicians.md), don't tell you, so we test both.
+
+The code calls these within-label and across-label search.
 
 ## Learn it from
 
@@ -32,12 +34,12 @@ Our own questions:
 | Why we run it | To check our data and scoring against the paper | It's closer to real use |
 
 - **How they compare:** scores drop a lot across all drug labels. BM25's passage
-  [MRR](recall-at-k.md) goes from 0.70 to 0.57 on factual questions and from
+  [MRR](search-metrics.md) goes from 0.70 to 0.57 on factual questions and from
   0.82 to 0.69 on multi-hop ones
   ([within](../results/within_label_bm25.json),
   [across](../results/across_labels.json)).
 - **Two scores:** each question is scored on both
-  [label-finding and passage-finding](recall-at-k.md#two-levels-drug-label-and-passage).
+  [label-finding and passage-finding](search-metrics.md#two-levels-drug-label-and-passage).
 - **Still not real use:** the benchmark's questions had to name their drug.
   See [what this means for our scores](fdarxbench.md#what-this-means-for-our-scores).
 - **Code:** [`within_label.py`](../src/drug_info_agent/within_label.py) with

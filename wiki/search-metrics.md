@@ -1,4 +1,4 @@
-# Recall@k, hit rate and MRR
+# Search metrics
 
 **In short:** three ways to score a search against the
 [gold passages](drug-labels-and-gold-passages.md#gold-passages).
@@ -39,7 +39,7 @@ and one result can't hold both.)
 
 ## In this project
 
-- **[Search across all drug labels](within-vs-across-label-search.md) uses
+- **[Search across all drug labels](one-or-all-drug-labels.md) uses
   hit rate and MRR**, as in the
   course (since 2026-12-21). Recall@k has a hidden ceiling here: a question
   with 2 gold passages can't score more than 0.5 at k = 1, so a perfect
