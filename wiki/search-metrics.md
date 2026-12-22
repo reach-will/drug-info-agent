@@ -46,7 +46,7 @@ and one result can't hold both.)
   search would score only 0.834 at 1 on factual questions. Hit rate and MRR
   can reach 1.
   What the switch hides:
-  [decision 0010](../docs/decisions/0010-hit-rate-and-mrr.md).
+  [decision 0011](../docs/decisions/0011-hit-rate-and-mrr.md).
 - **Recall@k stays only for reproducing the [paper](fdarxbench.md)**, inside each question's
   own drug label, because that's what the paper reports.
 - We report k = 1, 5 and 10. At 1, only the very first result counts. At 10,

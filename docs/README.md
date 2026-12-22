@@ -26,7 +26,7 @@ considered.
 | [0007](decisions/0007-local-embeddings.md) | Use a free local embedding model as the baseline |
 | [0008](decisions/0008-plain-code-agent-evals.md) | Score the agent with plain code checks |
 | [0009](decisions/0009-evals-beside-results.md) | Keep each eval's code beside its results |
-| [0010](decisions/0010-hit-rate-and-mrr.md) | Score search across all drug labels with hit rate and MRR |
+| [0011](decisions/0011-hit-rate-and-mrr.md) | Score search across all drug labels with hit rate and MRR |
 
 ## Adding to the docs
 

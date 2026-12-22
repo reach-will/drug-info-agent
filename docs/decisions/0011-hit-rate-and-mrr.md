@@ -1,4 +1,4 @@
-# 0010: Score search across all drug labels with hit rate and MRR
+# 0011: Score search across all drug labels with hit rate and MRR
 
 **Status:** accepted, 2026-12-21
 
