@@ -5,7 +5,7 @@ eval-driven development.**
 
 **Status:** search over 699 drug labels (the official documents that come
 with medicines) works and is scored. The agent, built with Google ADK, has
-its first version, not scored yet. The steps:
+its first version, which passes 7 of 10 test questions. The steps:
 
 1. Answer from the drug labels and show the source (first version).
 2. Look up recalls and shortages in openFDA tables with SQL.
@@ -20,7 +20,7 @@ change stays. Each part has its own check:
 | Part | What is checked | Status |
 |---|---|---|
 | Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored |
-| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Scoring built, first scores next |
+| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | First version scored on 10 questions |
 | SQL | Does the query return the right rows? | Planned |
 | Pharmacist requests | Does it send the right questions, and save only after approval? | Planned |
 
@@ -30,6 +30,27 @@ gold passages, the passages known to answer each question.
 This is a lookup tool over public FDA documents. It does not give medical advice.
 
 ## Results so far
+
+The agent, on [10 questions we wrote](evals/agent/questions.json), with
+Gemini 3.5 Flash-Lite's free tier
+([run of 2026-12-22](evals/agent/results/2026-12-22_00-57-33.json)):
+
+| Questions | Pass |
+|---|---|
+| The drug label has the answer | 4 of 6 |
+| The drug label doesn't cover it | 2 of 3 |
+| Needs a pharmacist | 1 of 1 |
+
+- Two failures chose "ask a pharmacist" when they should have chosen another
+  outcome. The third left out an expected fact.
+- A pass can still have a flaw. Read by hand, nine answers match the drug
+  label. The one about Pradaxa and ibuprofen rightly asks for a pharmacist,
+  but quotes the guide for children and blurs when NSAIDs raise the risk of
+  a spinal blood clot.
+- Answers vary between runs: "Can Doptelet Sprinkle replace the tablets?"
+  passed in [an earlier run](evals/agent/results/2026-12-22_00-55-46.json),
+  where two other questions got no answer because of the free tier's limit.
+  Ten questions and one full run are a first look.
 
 BM25 inside each question's own drug label, the paper's setting
 ([`evals/search/results/within_label.json`](evals/search/results/within_label.json)):
