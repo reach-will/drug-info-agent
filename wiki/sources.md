@@ -38,6 +38,8 @@ it was last read. Add a source when it answers a question the project has.
 | Wikis | [Wikipedia: Wiki rabbit hole](https://en.wikipedia.org/wiki/Wiki_rabbit_hole) | Learning by following links | 2026-12-21 |
 | Wikis | [Wikipedia: Summary style](https://en.wikipedia.org/wiki/Wikipedia:Summary_style) (read in part) | When to group or split pages | 2026-12-21 |
 | Wikis | [Wikipedia: Linking](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Linking) (read in part) | Which links help a reader | 2026-12-21 |
+| Agents | [Google: Choosing a Gemini model](https://ai.google.dev/gemini-api/docs/choosing-a-model) (read in part) | Which model the agent uses | 2026-12-21 |
+| Agents | [Google: Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) (read in part) | What each model costs, and the free tier | 2026-12-21 |
 
 ## What they changed here
 
