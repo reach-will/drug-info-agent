@@ -61,6 +61,11 @@ source can: this project and its data.
   that searches only the drug labels a question names.
 - [Rerankers](rerankers.md): a second, more careful look at search results.
 
+### How the agent works
+
+- [Agents and tools](agents.md): a model that chooses its next step, and the
+  search it can call.
+
 ### How we test
 
 - [Search metrics](search-metrics.md): recall@k, hit rate and MRR, for

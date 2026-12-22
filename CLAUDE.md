@@ -23,6 +23,20 @@ the "Docs" section below says.
 - Work on a branch per step and keep it local: the maintainer reviews
   each branch, then merges and pushes it.
 
+## Parallel sessions
+
+A folder can only be on one branch at a time, so a branch switch changes
+the files under every session that shares the folder.
+
+- Let one session at a time edit files or switch branches in the main
+  folder. Work in a git worktree in every other session that edits, under
+  `.claude/worktrees/`. Sessions that only read can share a folder.
+- Before the first edit, run `git status` and `git worktree list`, and ask
+  the maintainer if the main folder has changes you didn't make.
+- Give each worktree its own `.venv`: the main one is installed from the
+  main folder's code. `data/`, `notes/` and `.env` stay in the main folder,
+  because git ignores them.
+
 ## Limits
 
 These protect things that are hard to undo.
