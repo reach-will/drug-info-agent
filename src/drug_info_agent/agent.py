@@ -58,19 +58,21 @@ def _search() -> PassageSearch:
     return PassageSearch(load_drug_labels(), Encoder())
 
 
-def search_drug_labels(query: str) -> dict:
-    """Search the passages of all FDA drug labels by meaning.
+def search_drug_labels(query: str, drug_name: str = "") -> dict:
+    """Search the passages of FDA drug labels by meaning.
 
     Returns the closest passages, best first, even when none of them answers
-    the question. They can come from different medicines, so check each
-    passage's drug_name.
+    the question. Pass drug_name whenever the question names a medicine so
+    only that medicine's drug label is searched.
 
     Args:
         query: What to look for, including the medicine's name, such as
             "Exampledrug storage temperature".
+        drug_name: Medicine name to filter by, such as "Exampledrug". Leave
+            empty only if the question names no medicine.
     """
-    hits = _search()(query, k=PASSAGES_PER_SEARCH)
-    return {
+    hits = _search()(query, k=PASSAGES_PER_SEARCH, drug_name=drug_name)
+    result: dict = {
         "passages": [
             {
                 "drug_name": label.drug_name,
@@ -81,6 +83,9 @@ def search_drug_labels(query: str) -> dict:
             for label, n in hits
         ]
     }
+    if drug_name.strip() and not hits:
+        result["note"] = f"No drug label found for {drug_name!r}."
+    return result
 
 
 root_agent = LlmAgent(

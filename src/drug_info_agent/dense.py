@@ -8,6 +8,7 @@ cosine similarity.
 from __future__ import annotations
 
 import hashlib
+import re
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -88,15 +89,43 @@ class PassageSearch:
 
     def __init__(self, drug_labels: dict[str, DrugLabel], encoder: Encoder):
         self._encoder = encoder
-        self._passages = [
-            (label, n) for label in drug_labels.values() for n in range(len(label.passages))
-        ]
+        self._drug_labels = drug_labels
+        self._passages: list[tuple[DrugLabel, int]] = []
+        self._rows: dict[str, np.ndarray] = {}
+        for set_id, label in drug_labels.items():
+            start = len(self._passages)
+            for n in range(len(label.passages)):
+                self._passages.append((label, n))
+            self._rows[set_id] = np.arange(start, len(self._passages))
         self._vectors = encoder.passages([label.passages[n] for label, n in self._passages])
 
-    def __call__(self, query: str, k: int) -> list[tuple[DrugLabel, int]]:
+    def _matching_rows(self, drug_name: str) -> np.ndarray | None:
+        target = drug_name.strip().lower()
+        if not target:
+            return None
+        matched = [
+            self._rows[set_id]
+            for set_id, label in self._drug_labels.items()
+            if len(self._rows[set_id])
+            and (
+                target in label.drug_name.lower()
+                or re.search(rf"(?<!\w){re.escape(label.drug_name.lower())}(?!\w)", target)
+            )
+        ]
+        return np.concatenate(matched) if matched else np.array([], dtype=np.intp)
+
+    def __call__(
+        self, query: str, k: int, drug_name: str = ""
+    ) -> list[tuple[DrugLabel, int]]:
         """The k closest (drug label, passage number) pairs, best first."""
-        [hits] = top_k(self._encoder.queries([query], cache=False), self._vectors, k)
-        return [self._passages[row] for row, _ in hits]
+        rows = self._matching_rows(drug_name)
+        if rows is not None and len(rows) == 0:
+            return []
+        vectors = self._vectors if rows is None else self._vectors[rows]
+        [hits] = top_k(self._encoder.queries([query], cache=False), vectors, k)
+        if rows is None:
+            return [self._passages[row] for row, _ in hits]
+        return [self._passages[int(rows[row])] for row, _ in hits]
 
 
 class DenseSearch:
