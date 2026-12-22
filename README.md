@@ -101,7 +101,7 @@ adk web src        # then open http://localhost:8000
 To score the agent on its 10 test questions (this uses your Gemini quota):
 
 ```
-python evals/agent/run_questions.py   # at least 20 requests
+python evals/agent/run_questions.py   # about 2 minutes, at least 20 requests
 ```
 
 An answer takes about half a minute. On Gemini's free tier, Google may use

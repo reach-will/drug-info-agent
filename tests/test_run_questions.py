@@ -65,7 +65,7 @@ def test_an_error_is_recorded_and_not_scored(monkeypatch):
 
     monkeypatch.setattr(run_questions, "ask", broken)
     question = {"id": "q", "type": "answerable", "question": "?"}
-    row = asyncio.run(run_questions.run_question(question, asyncio.Semaphore(1)))
+    row = asyncio.run(run_questions.run_question(question))
     assert row["result"] == "error"
     assert row["why"] == ["RuntimeError: busy"]
 

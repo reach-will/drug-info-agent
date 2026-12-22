@@ -25,6 +25,9 @@ causes the failures.
 - It passed the three test questions we tried, one of each type, in about 3
   seconds each. Three questions are a first look, not proof.
 
+The free tier allows 15 requests a minute (from an error message,
+2026-12-22), so `run_questions.py` spaces the questions out.
+
 The limit from 0010 still holds: on the free tier Google uses what is sent
 to improve its products, so never send a customer's details.
 

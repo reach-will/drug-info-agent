@@ -6,7 +6,8 @@ Usage: python evals/agent/run_questions.py
 Reads evals/agent/questions.json, what the agent reads (see agent.py) and
 GEMINI_API_KEY from .env. Writes each full run to a new file,
 evals/agent/results/<start time>.json. With --only it prints the result and
-writes nothing.
+writes nothing. A question starts every 12 seconds, to stay under the free
+tier's 15 requests a minute (seen 2026-12-22); change it with --every.
 
 A question passes when every check passes:
 - all: the answer ends with the right outcome line, and every source it
@@ -138,25 +139,25 @@ async def ask(question: str) -> dict:
     return result
 
 
-async def run_question(question: dict, at_once: asyncio.Semaphore) -> dict:
+async def run_question(question: dict, wait: float = 0) -> dict:
     row = {"id": question["id"], "type": question["type"], "question": question["question"]}
-    async with at_once:
-        start = time.time()
-        try:
-            result = await ask(question["question"])
-        except Exception as error:  # one failed request shouldn't lose the other answers
-            row |= {"result": "error", "why": [f"{type(error).__name__}: {error}"[:500]]}
-        else:
-            why = score(question, result["answer"], result["found"])
-            found = {(p["drug_name"], p["set_id"], p["passage"]) for p in result.pop("found")}
-            row |= {"result": "fail" if why else "pass", "why": why}
-            if question["type"] != "answerable":
-                row["read_by_hand"] = True
-            row |= result
-            row["passages_found"] = [
-                {"drug_name": d, "set_id": s, "passage": n} for d, s, n in sorted(found)
-            ]
-        row["seconds"] = round(time.time() - start, 1)
+    await asyncio.sleep(wait)
+    start = time.time()
+    try:
+        result = await ask(question["question"])
+    except Exception as error:  # one failed request shouldn't lose the other answers
+        row |= {"result": "error", "why": [f"{type(error).__name__}: {error}"[:500]]}
+    else:
+        why = score(question, result["answer"], result["found"])
+        found = {(p["drug_name"], p["set_id"], p["passage"]) for p in result.pop("found")}
+        row |= {"result": "fail" if why else "pass", "why": why}
+        if question["type"] != "answerable":
+            row["read_by_hand"] = True
+        row |= result
+        row["passages_found"] = [
+            {"drug_name": d, "set_id": s, "passage": n} for d, s, n in sorted(found)
+        ]
+    row["seconds"] = round(time.time() - start, 1)
     print(f"{row['result']:5}  {row['id']}  {'; '.join(row['why'])[:200]}", flush=True)
     return row
 
@@ -167,7 +168,7 @@ def git(*args: str) -> str:
     ).stdout.strip()
 
 
-async def run_all(questions: list[dict], at_once: int) -> dict:
+async def run_all(questions: list[dict], every: float) -> dict:
     from drug_info_agent import agent
 
     started = datetime.now()
@@ -180,8 +181,9 @@ async def run_all(questions: list[dict], at_once: int) -> dict:
         "settings": {"passages_per_search": agent.PASSAGES_PER_SEARCH, "thinking": "default"},
     }
     agent.search_drug_labels("warm up")  # load the model once, before the questions start
-    limit = asyncio.Semaphore(at_once)
-    rows = await asyncio.gather(*(run_question(q, limit) for q in questions))
+    rows = await asyncio.gather(
+        *(run_question(q, wait=i * every) for i, q in enumerate(questions))
+    )
     counts = {r: sum(row["result"] == r for row in rows) for r in ("pass", "fail", "error")}
     run["total"] = {"questions": len(rows), **counts}
     run["requests"] = sum(row.get("requests", 0) for row in rows)
@@ -193,7 +195,7 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--only", nargs="+", metavar="ID", help="ask only these questions")
-    parser.add_argument("--at-once", type=int, default=5, help="questions asked at once")
+    parser.add_argument("--every", type=float, default=12, help="seconds between questions")
     args = parser.parse_args()
 
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
@@ -204,7 +206,7 @@ def main() -> None:
         questions = [q for q in questions if q["id"] in args.only]
 
     load_dotenv(ROOT / ".env")
-    result = asyncio.run(run_all(questions, args.at_once))
+    result = asyncio.run(run_all(questions, args.every))
     total = result["run"]["total"]
     print(f"{total['pass']} of {total['questions']} pass, {total['error']} errors, "
           f"{result['run']['requests']} requests")
