@@ -3,7 +3,7 @@ import pytest
 
 from drug_info_agent.across_labels import search_all, search_named_drugs
 from drug_info_agent.data import DrugLabel, Question
-from drug_info_agent.dense import DenseSearch, Encoder, top_k
+from drug_info_agent.dense import DenseSearch, Encoder, PassageSearch, top_k
 
 DRUG_LABELS = {
     "a": DrugLabel("a", "Aspirin", ("bleeding", "storage")),
@@ -18,7 +18,8 @@ class FakeEncoder:
     def passages(self, texts):
         return np.array([[float(w in t) for w in WORDS] for t in texts])
 
-    queries = passages
+    def queries(self, texts, cache=True):
+        return self.passages(texts)
 
 
 def question(qid, set_id, text):
@@ -44,6 +45,11 @@ def test_dense_search_plugs_into_both_across_label_searches():
     assert set(run["q2"]) == {"a:0", "a:1", "b:0", "b:1"}  # no drug named
 
 
+def test_passage_search_returns_the_drug_label_and_passage_number():
+    search = PassageSearch(DRUG_LABELS, FakeEncoder())
+    assert search("food", k=1) == [(DRUG_LABELS["b"], 1)]
+
+
 def test_encoder_finds_the_matching_passage_and_caches(tmp_path):
     pytest.importorskip("sentence_transformers")
     encoder = Encoder(cache_dir=tmp_path)
@@ -53,6 +59,8 @@ def test_encoder_finds_the_matching_passage_and_caches(tmp_path):
     ])
     query = encoder.queries(["How much should someone with renal impairment take?"])
     assert top_k(query, passages, k=1)[0][0][0] == 1
+    assert len(list(tmp_path.glob("*.npy"))) == 2
+    encoder.queries(["A chat question"], cache=False)
     assert len(list(tmp_path.glob("*.npy"))) == 2
     assert np.array_equal(encoder.passages([
         "Store at room temperature away from light.",

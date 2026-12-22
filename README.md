@@ -4,10 +4,10 @@
 eval-driven development.**
 
 **Status:** search over 699 drug labels (the official documents that come
-with medicines) works and is scored. The agent is planned, built with
-Google ADK:
+with medicines) works and is scored. The agent, built with Google ADK, has
+its first version, not scored yet. The steps:
 
-1. Answer from the drug labels and show the source.
+1. Answer from the drug labels and show the source (first version).
 2. Look up recalls and shortages in openFDA tables with SQL.
 3. Draft a request to a pharmacist, and save it after the user approves.
 
@@ -20,7 +20,7 @@ change stays. Each part has its own check:
 | Part | What is checked | Status |
 |---|---|---|
 | Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored |
-| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Planned |
+| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | Agent built, scoring planned |
 | SQL | Does the query return the right rows? | Planned |
 | Pharmacist requests | Does it send the right questions, and save only after approval? | Planned |
 
@@ -90,9 +90,21 @@ python evals/search/across_labels.py   # about 2 minutes
 pytest                                 # about 1 minute
 ```
 
+To chat with the agent, put `GEMINI_API_KEY=your-key` in a `.env` file
+([get a key](https://aistudio.google.com/api-keys)) and run this from the
+repo's root:
+
+```
+adk web src        # then open http://localhost:8000
+```
+
+An answer takes about half a minute. On Gemini's free tier, Google may use
+what you type to improve its products, so don't enter a customer's details.
+
 Each script says what it reads and writes at its top. The first run of
 `evals/search/across_labels.py` also downloads the dense model (about 130 MB) and
-embeds every passage and question, about 4 more minutes on an RTX 2050
+embeds every passage and question (the agent's first search does this for
+passages if needed), about 4 more minutes on an RTX 2050
 (4 GB). It runs on CPU too, only slower. For an NVIDIA GPU, install the
 CUDA build of PyTorch first, as shown on
 [pytorch.org](https://pytorch.org/get-started/locally/). Tests that need

@@ -1,7 +1,7 @@
 """Dense (embedding) search with sentence-transformers and numpy.
 
-Passages and questions are embedded once and cached in data/cache/, so
-later runs skip the model. Vectors are normalized, so a dot product is
+Passages and test questions are embedded once and cached in data/cache/, so
+later runs skip the model. The agent's searches aren't cached. Vectors are normalized, so a dot product is
 cosine similarity.
 """
 
@@ -40,15 +40,15 @@ class Encoder:
     def passages(self, texts: Sequence[str]) -> np.ndarray:
         return self._encode(texts, prompt="")
 
-    def queries(self, texts: Sequence[str]) -> np.ndarray:
-        return self._encode(texts, prompt=self.query_prompt)
+    def queries(self, texts: Sequence[str], cache: bool = True) -> np.ndarray:
+        return self._encode(texts, prompt=self.query_prompt, cache=cache)
 
-    def _encode(self, texts: Sequence[str], prompt: str) -> np.ndarray:
+    def _encode(self, texts: Sequence[str], prompt: str, cache: bool = True) -> np.ndarray:
         digest = hashlib.sha256(
             "\0".join([self.model_name, prompt, *texts]).encode("utf-8")
         ).hexdigest()[:16]
         path = self.cache_dir / f"{self.model_name.replace('/', '__')}-{digest}.npy"
-        if path.exists():
+        if cache and path.exists():
             return np.load(path)
         if self._model is None:
             from sentence_transformers import SentenceTransformer
@@ -62,8 +62,9 @@ class Encoder:
             convert_to_numpy=True,
             show_progress_bar=len(texts) > 1000,
         ).astype(np.float32)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        np.save(path, vectors)
+        if cache:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            np.save(path, vectors)
         return vectors
 
 
@@ -80,6 +81,22 @@ def top_k(
             order = row_best[np.argsort(-row_scores[row_best])]
             results.append([(int(i), float(row_scores[i])) for i in order])
     return results
+
+
+class PassageSearch:
+    """Search every passage of the given drug labels with one new query."""
+
+    def __init__(self, drug_labels: dict[str, DrugLabel], encoder: Encoder):
+        self._encoder = encoder
+        self._passages = [
+            (label, n) for label in drug_labels.values() for n in range(len(label.passages))
+        ]
+        self._vectors = encoder.passages([label.passages[n] for label, n in self._passages])
+
+    def __call__(self, query: str, k: int) -> list[tuple[DrugLabel, int]]:
+        """The k closest (drug label, passage number) pairs, best first."""
+        [hits] = top_k(self._encoder.queries([query], cache=False), self._vectors, k)
+        return [self._passages[row] for row, _ in hits]
 
 
 class DenseSearch:

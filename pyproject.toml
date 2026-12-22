@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 license = "Apache-2.0"
 dependencies = [
     "bm25s>=0.3",
+    "google-adk>=2.17",
     "numpy>=1.26",
     "PyStemmer>=3.2",
     "ranx>=0.3.21",
