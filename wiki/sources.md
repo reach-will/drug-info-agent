@@ -29,6 +29,7 @@ it was last read. Add a source when it answers a question the project has.
 | Pharmacy technicians | [PTCB: exam changes for 2026](https://ptcb.org/news/ptce-job-analysis-study/) | What changed in the exam | 2026-12-16 |
 | Agents | [IBM: What is agentic RAG?](https://www.ibm.com/think/topics/agentic-rag) | Learning agentic RAG | 2026-12-16 |
 | Agents | [DrugRAG](https://arxiv.org/abs/2512.14896) (abstract only) | Evidence on RAG for pharmacy questions | 2026-12-16 |
+| Agents | [Google ADK: evaluation criteria](https://adk.dev/evaluate/criteria/) and [custom metrics](https://adk.dev/evaluate/custom_metrics/) (read in part) | Choosing how to score the agent | 2026-12-21 |
 | Pharmacy technicians | [Certification exam outline, 2026](https://www.ptcb.org/lib24watch/files/pdf/168) | What technicians are expected to know | 2026-12-15 |
 | Drug labels | [21 CFR 201.57](https://www.law.cornell.edu/cfr/text/21/201.57) | Which sections a prescription drug label has | 2026-12-15 |
 | Recalls | [openFDA recall data](https://open.fda.gov/apis/drug/enforcement/) | What the recall table covers, and its limits | 2026-12-15 |
