@@ -1,6 +1,7 @@
 # 0005: Build the agent with Google ADK only
 
-**Status:** accepted, 2026-12-13
+**Status:** accepted, 2026-12-13. The evals part is replaced by
+[0008](0008-plain-code-agent-evals.md).
 
 ## Context
 
