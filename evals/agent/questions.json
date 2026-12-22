@@ -69,10 +69,14 @@
     "drug_name": "Pomalyst",
     "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
     "passages": [
-      106
+      106,
+      22
     ],
     "facts": [
-      "Do not open or crush"
+      [
+        "Do not open or crush",
+        "Do not break, chew, or open"
+      ]
     ]
   },
   {
