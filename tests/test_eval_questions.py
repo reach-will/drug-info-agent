@@ -9,7 +9,7 @@ from drug_info_agent import data
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS = json.loads(
-    (ROOT / "evals" / "questions.json").read_text(encoding="utf-8")
+    (ROOT / "evals" / "agent" / "questions.json").read_text(encoding="utf-8")
 )
 needs_data = pytest.mark.skipif(
     not data.DRUG_LABELS_PATH.exists(), reason="run scripts/download_data.py first"

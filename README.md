@@ -32,7 +32,7 @@ This is a lookup tool over public FDA documents. It does not give medical advice
 ## Results so far
 
 BM25 inside each question's own drug label, the paper's setting
-([`results/within_label_bm25.json`](results/within_label_bm25.json)):
+([`evals/search/results/within_label.json`](evals/search/results/within_label.json)):
 
 | Questions | Recall@1 | Recall@5 | Recall@10 |
 |---|---|---|---|
@@ -44,7 +44,7 @@ match it. Recall is the share of a question's gold passages found in the
 top k.
 
 Search across all 699 drug labels
-([`results/across_labels.json`](results/across_labels.json)), scored with
+([`evals/search/results/across_labels.json`](evals/search/results/across_labels.json)), scored with
 hit rate and MRR, as in the
 [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp). Each cell is
 hit rate@1 / @10, then MRR:
@@ -84,14 +84,14 @@ Needs Python 3.12 or newer.
 python -m venv .venv
 .venv\Scripts\activate        # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
-python scripts/download_data.py       # about 160 MB into data/raw/
-python scripts/eval_within_label.py   # about 10 seconds
-python scripts/eval_across_labels.py  # about 2 minutes
-pytest                                # about 1 minute
+python scripts/download_data.py        # about 160 MB into data/raw/
+python evals/search/within_label.py    # about 10 seconds
+python evals/search/across_labels.py   # about 2 minutes
+pytest                                 # about 1 minute
 ```
 
 Each script says what it reads and writes at its top. The first run of
-`eval_across_labels.py` also downloads the dense model (about 130 MB) and
+`evals/search/across_labels.py` also downloads the dense model (about 130 MB) and
 embeds every passage and question, about 4 more minutes on an RTX 2050
 (4 GB). It runs on CPU too, only slower. For an NVIDIA GPU, install the
 CUDA build of PyTorch first, as shown on

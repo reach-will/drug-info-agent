@@ -3,8 +3,8 @@
 Recall@k is compared with the paper. Hit rate and MRR are added so this
 setting can be compared with the search across all drug labels.
 
-Usage: python scripts/eval_within_label.py
-Writes results/within_label_bm25.json.
+Usage: python evals/search/within_label.py
+Writes evals/search/results/within_label.json.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from drug_info_agent.within_label import (
     search_within_label,
 )
 
-OUT = Path(__file__).resolve().parents[1] / "results" / "within_label_bm25.json"
+OUT = Path(__file__).resolve().parent / "results" / "within_label.json"
 
 
 def main() -> None:
