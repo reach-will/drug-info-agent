@@ -26,5 +26,5 @@ def test_search_tool_returns_what_a_source_needs(monkeypatch):
 
 
 def test_agent_uses_the_chosen_model_and_only_the_search_tool():
-    assert agent.root_agent.model.model == "gemini-helium"
+    assert agent.root_agent.model.model == "gemini-3.5-flash-lite"
     assert agent.root_agent.tools == [agent.search_drug_labels]

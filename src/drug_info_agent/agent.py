@@ -19,8 +19,8 @@ from google.genai import types
 from drug_info_agent.data import load_drug_labels
 from drug_info_agent.dense import Encoder, PassageSearch
 
-# The exact name, so a new model never changes our scores unnoticed (docs/decisions/0010).
-MODEL = "gemini-helium"
+# The exact name, so a new model never changes our scores unnoticed (docs/decisions/0013).
+MODEL = "gemini-3.5-flash-lite"
 PASSAGES_PER_SEARCH = 10
 
 INSTRUCTION = """\
