@@ -52,7 +52,9 @@ These protect things that are hard to undo.
     open. When a decision changes, add a new page and keep the old one as
     a record;
   - new results in the README's "Results so far".
-- Keep the wiki useful with three habits:
+- Keep the wiki useful with four habits:
+  - follow `wiki/wiki-walks.md` when adding, changing, splitting or linking
+    wiki pages;
   - when the maintainer asks how something works and the answer is worth
     keeping, offer to save it as a wiki page;
   - link each outside claim to its source, date anything that can change,

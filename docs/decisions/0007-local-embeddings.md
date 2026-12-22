@@ -22,7 +22,7 @@ questions by enough to justify the cost and the dependency.
 - It is already measured: across all drug labels it finds 0.77 of factual
   and 0.74 of multi-hop gold passages in the top 10
   (recall@10, measured before the switch to
-  [hit rate and MRR](../../wiki/recall-at-k.md)).
+  [hit rate and MRR](../../wiki/search-metrics.md)).
 - It is fast for a single question: about 12 ms on the development laptop.
 
 ## Considered

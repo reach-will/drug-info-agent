@@ -2,7 +2,7 @@
 
 **In short:** a drug label is the FDA document that comes with a medicine.
 Gold passages are the parts of it that answer a test question, so we can
-[check whether search found them](recall-at-k.md).
+[check whether search found them](search-metrics.md).
 
 ## Learn it from
 
