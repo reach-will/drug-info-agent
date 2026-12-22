@@ -1,7 +1,7 @@
 """Score search over all drug labels, with and without a drug-name filter.
 
-Usage: python scripts/eval_across_labels.py
-Writes results/across_labels.json, and caches the embeddings in
+Usage: python evals/search/across_labels.py
+Writes evals/search/results/across_labels.json, and caches the embeddings in
 data/cache/embeddings/ so later runs skip the model.
 """
 
@@ -20,7 +20,7 @@ from drug_info_agent.across_labels import (
 )
 from drug_info_agent.dense import DenseSearch, Encoder
 
-OUT = Path(__file__).resolve().parents[1] / "results" / "across_labels.json"
+OUT = Path(__file__).resolve().parent / "results" / "across_labels.json"
 
 
 def main() -> None:

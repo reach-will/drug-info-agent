@@ -36,13 +36,13 @@ Our own questions:
 - **How they compare:** scores drop a lot across all drug labels. BM25's passage
   [MRR](search-metrics.md) goes from 0.70 to 0.57 on factual questions and from
   0.82 to 0.69 on multi-hop ones
-  ([within](../results/within_label_bm25.json),
-  [across](../results/across_labels.json)).
+  ([within](../evals/search/results/within_label.json),
+  [across](../evals/search/results/across_labels.json)).
 - **Two scores:** each question is scored on both
   [label-finding and passage-finding](search-metrics.md#two-levels-drug-label-and-passage).
 - **Still not real use:** the benchmark's questions had to name their drug.
   See [what this means for our scores](fdarxbench.md#what-this-means-for-our-scores).
 - **Code:** [`within_label.py`](../src/drug_info_agent/within_label.py) with
-  [`eval_within_label.py`](../scripts/eval_within_label.py), and
+  [`evals/search/within_label.py`](../evals/search/within_label.py), and
   [`across_labels.py`](../src/drug_info_agent/across_labels.py) with
-  [`eval_across_labels.py`](../scripts/eval_across_labels.py).
+  [`evals/search/across_labels.py`](../evals/search/across_labels.py).
