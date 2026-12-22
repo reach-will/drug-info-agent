@@ -45,6 +45,8 @@ source can: this project and its data.
 
 - [Pharmacy technicians](pharmacy-technicians.md): who this project is
   for, their exam, and where an agent could help.
+- [Pharmacy standards for drug requests](pharmacy-standards.md): ASHP,
+  OBRA '90, USP, ISMP, and communication rules that shape what we test.
 
 ### The data
 
