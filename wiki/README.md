@@ -69,6 +69,11 @@ source can: this project and its data.
   the paper's easier setting and one closer to real use.
 - [Evals](evals.md): how to test answers that can vary.
 
+### About this wiki
+
+- [Wiki walks](wiki-walks.md): learning by following links, and when to
+  group, split or link pages.
+
 ### Sources
 
 - [Sources](sources.md): the outside pages this project relies on.
