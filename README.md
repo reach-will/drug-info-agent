@@ -105,6 +105,8 @@ python -m venv .venv
 .venv\Scripts\activate        # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
 python scripts/download_data.py        # about 160 MB into data/raw/
+docker compose up -d                   # start Postgres in Docker
+python scripts/load_openfda.py         # load recalls and shortages, ~5 seconds
 python evals/search/within_label.py    # about 10 seconds
 python evals/search/across_labels.py   # about 2 minutes
 pytest                                 # about 1 minute
