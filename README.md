@@ -127,9 +127,10 @@ valid.
   `exact product` / `ingredient` match tag on shortage replies
   (`gastrocrom-shortage`).
 - **LLM judge limits:** `qwen3.8-flash` judged all 30 questions in ~6 min
-  (`qwen3.7-plus` takes ~45s/question due to reasoning tokens),
-  `human_scores.json` is drafted for maintainer review, and `Groundedness`
-  is currently skipped for SQL-only recall/shortage items.
+  (`qwen3.7-plus` takes ~45s/question due to reasoning tokens), and
+  `human_scores.json` is drafted for maintainer review. Existing saved runs
+  predate SQL context logging, so new runs will also score `Groundedness`
+  on recalls and shortages.
 - **Missing tables in source data:** Some FDARxBench labels drop tables
   (for example, Invokamet's strengths list).
 

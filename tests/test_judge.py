@@ -95,3 +95,52 @@ def test_compare_with_human_computes_agreement():
     assert comp["agreement_rate"] == 0.5
     assert len(comp["disagreements"]) == 1
     assert comp["disagreements"][0]["id"] == "q2"
+
+
+def test_judge_run_includes_sql_rows_in_retrieval_context(monkeypatch):
+    seen_contexts = []
+
+    class FakeMetric:
+        def __init__(self, name):
+            self.name = name
+            self.score = 1.0
+            self.reason = "ok"
+
+        def measure(self, tc):
+            if self.name == "Groundedness":
+                seen_contexts.append(tc.retrieval_context)
+
+    monkeypatch.setattr(
+        judge, "make_metrics", lambda j: (FakeMetric("ClinicalAccuracyAndSafety"), FakeMetric("Groundedness"))
+    )
+    saved_run = {
+        "run": {"id": "2026-12-23_00-00-01"},
+        "questions": [
+            {
+                "id": "r1",
+                "type": "recall",
+                "question": "Recalls for Niacin?",
+                "answer": "D-0587-2026 exact_product 2026-06-17.",
+                "result": "pass",
+                "passages_found": [
+                    {
+                        "source": "recall",
+                        "recall_number": "D-0587-2026",
+                        "status": "Ongoing",
+                        "report_date": "2026-06-17",
+                        "match_type": "exact_product",
+                    }
+                ],
+            }
+        ],
+    }
+    out = judge.judge_run(
+        saved_run,
+        {"r1": {"expected": "D-0587-2026"}},
+        {},
+        judge.OpenAICompatibleJudge("qwen3.8-flash", "k", "https://x"),
+    )
+    assert out["questions"][0]["groundedness_score"] == 1.0
+    assert len(seen_contexts) == 1
+    assert seen_contexts[0][0].startswith("[openFDA recall] ")
+    assert "D-0587-2026" in seen_contexts[0][0]

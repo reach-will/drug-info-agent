@@ -127,3 +127,24 @@ def test_rescore_run_hydrates_text_without_changing_saved_run():
          "old_why": ["RuntimeError: busy"], "new_why": ["RuntimeError: busy"]},
     ]
     assert saved["questions"][0]["result"] == "fail"
+
+
+def test_rescore_run_skips_sql_entries_in_passages_found():
+    labels = {"a": SimpleNamespace(passages={2: "Do not break or open."})}
+    questions = {"q1": {"id": "q1", "type": "answerable", "set_id": "a",
+                        "facts": [["open or crush", "break or open"]]}}
+    saved = {
+        "questions": [
+            {
+                "id": "q1",
+                "result": "pass",
+                "answer": "Do not break or open (P, passage 2).\nOutcome: answered",
+                "passages_found": [
+                    {"drug_name": "P", "set_id": "a", "passage": 2},
+                    {"source": "recall", "recall_number": "D-1"},
+                ],
+            }
+        ]
+    }
+    rows = rescore_run(saved, questions, labels)
+    assert rows[0]["new"] == "pass"

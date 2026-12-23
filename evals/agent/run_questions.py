@@ -134,6 +134,7 @@ def rescore_run(saved: dict, questions: dict[str, dict], drug_labels: dict) -> l
         found = [
             {**p, "text": drug_labels[p["set_id"]].passages[p["passage"]]}
             for p in item.get("passages_found", [])
+            if "set_id" in p
         ]
         new_why = score(questions[item["id"]], item["answer"], found)
         new = "fail" if new_why else "pass"
@@ -168,8 +169,8 @@ async def ask(question: str) -> dict:
     runner = InMemoryRunner(agent=root_agent, app_name="evals")
     session = await runner.session_service.create_session(app_name="evals", user_id="evals")
     message = types.Content(role="user", parts=[types.Part(text=question)])
-    result = {"answer": "", "searches": [], "found": [], "requests": 0,
-              "tokens_in": 0, "tokens_out": 0}
+    result = {"answer": "", "searches": [], "found": [], "sql_found": [],
+              "requests": 0, "tokens_in": 0, "tokens_out": 0}
     while message is not None:
         pending_confirmation = None
         async for event in runner.run_async(
@@ -189,7 +190,12 @@ async def ask(question: str) -> dict:
                 elif "query" in (call.args or {}):
                     result["searches"].append(call.args["query"])
             for response in event.get_function_responses():
-                result["found"] += response.response.get("passages", [])
+                resp = response.response or {}
+                result["found"] += resp.get("passages", [])
+                for r in resp.get("recalls", []):
+                    result["sql_found"].append({"source": "recall", **r})
+                for s in resp.get("shortages", []):
+                    result["sql_found"].append({"source": "shortage", **s})
             if event.is_final_response() and event.content:
                 result["answer"] = "".join(
                     p.text or "" for p in event.content.parts or [] if not p.thought
@@ -224,13 +230,14 @@ async def run_question(question: dict, wait: float = 0) -> dict:
     else:
         why = score(question, result["answer"], result["found"])
         found = {(p["drug_name"], p["set_id"], p["passage"]) for p in result.pop("found")}
+        sql_found = result.pop("sql_found", [])
         row |= {"result": "fail" if why else "pass", "why": why}
         if question["type"] != "answerable":
             row["read_by_hand"] = True
         row |= result
         row["passages_found"] = [
             {"drug_name": d, "set_id": s, "passage": n} for d, s, n in sorted(found)
-        ]
+        ] + sql_found
     row["seconds"] = round(time.time() - start, 1)
     print(f"{row['result']:5}  {row['id']}  {'; '.join(row['why'])[:200]}", flush=True)
     return row
