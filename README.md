@@ -13,6 +13,24 @@ a DeepEval Qwen judge). The steps:
 3. Draft a request to a pharmacist, and save it after the user approves.
 4. Score 30 questions with plain code checks and a DeepEval LLM judge.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U["User question"] --> L["lookup_agent (Gemini)"]
+    L --> T1["search_drug_labels (dense, drug filter)"]
+    L --> T2["search_recalls (SQL, druginfo_ro)"]
+    L --> T3["search_shortages (SQL, druginfo_ro)"]
+    T1 --> D["699 FDARxBench drug labels"]
+    T2 --> PG[("Postgres (openFDA)")]
+    T3 --> PG
+    L --> N["lookup_notes"]
+    N --> A["answer_agent (Gemini)"]
+    A --> O["Answer + citations + Outcome line"]
+    A --> H["save_pharmacist_request (require_confirmation)"]
+    H -->|"after user approval"| PR[("pharmacist_requests (druginfo_handoff)")]
+```
+
 ## How it's evaluated
 
 Evals steer the development: write the test questions, measure a baseline,
