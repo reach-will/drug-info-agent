@@ -204,11 +204,16 @@ def judge_run(
             })
             continue
 
-        context = [
-            f"[{p['drug_name']}, passage {p['passage']}] {drug_labels[p['set_id']].passages[p['passage']]}"
-            for p in item.get("passages_found", [])
-            if p.get("set_id") in drug_labels
-        ]
+        context = []
+        for p in item.get("passages_found", []):
+            if p.get("set_id") in drug_labels:
+                context.append(
+                    f"[{p['drug_name']}, passage {p['passage']}] "
+                    f"{drug_labels[p['set_id']].passages[p['passage']]}"
+                )
+            elif p.get("source") in ("recall", "shortage"):
+                row_data = {k: v for k, v in p.items() if k != "source" and v not in (None, "", [])}
+                context.append(f"[openFDA {p['source']}] {json.dumps(row_data, ensure_ascii=False)}")
         tc = LLMTestCase(
             input=item["question"],
             actual_output=item["answer"],
