@@ -4,10 +4,13 @@
 eval-driven development.**
 
 **Status:** search over 699 drug labels (the official documents that come
-with medicines) works and is scored. The agent, built with Google ADK, has
-its first version, which passes 28 of 30 across three test runs. The steps:
+with medicines) works and is scored. The agent, built with Google ADK,
+answers from drug labels, looks up openFDA recalls and shortages in
+Postgres, drafts pharmacist requests behind user confirmation, and is
+evaluated on 30 test questions (25 of 30 deterministic pass, plus a
+DeepEval LLM judge using Qwen). The steps:
 
-1. Answer from the drug labels and show the source (first version).
+1. Answer from the drug labels and show the source.
 2. Look up recalls and shortages in openFDA tables with SQL.
 3. Draft a request to a pharmacist, and save it after the user approves.
 
@@ -20,9 +23,9 @@ change stays. Each part has its own check:
 | Part | What is checked | Status |
 |---|---|---|
 | Search | Does it find the right drug label, and the right passage inside it? | BM25 and dense search scored |
-| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | First version scored on 10 questions |
-| SQL | Does the query return the right rows? | Planned |
-| Pharmacist requests | Does it send the right questions, and save only after approval? | Planned |
+| Answers | Are they right, with the right source? Does it say when the drug label has no answer? | 30 questions scored deterministically + DeepEval Qwen judge |
+| SQL | Do recall and shortage queries return the right rows and caveats? | 4 questions scored + read-only role tests |
+| Pharmacist requests | Does it trigger confirmation and save only after approval? | Confirmation flag & handoff role tested |
 
 Search is scored on [FDARxBench](https://github.com/xiongbetty/FDARxBench)'s
 gold passages, the passages known to answer each question.
@@ -46,10 +49,24 @@ times each with Gemini 3.5 Flash-Lite's free tier:
   including returning no passages when a drug label is missing (`Ozempic`).
 - Splitting fact lookup from outcome classification removed all outcome
   errors (`ask a pharmacist` bleed on factual and not-covered questions).
-- In the latest three runs (`10/10`, `8/10`, `10/10`), the two failures
-  were in one run: a combined citation `(RYBELSUS, passage 115, RYBELSUS,
-  passage 132)` and paraphrasing `"Do not..."` on Pomalyst.
-- Runs differ, and 10 questions are few, so small differences may be noise.
+- In the latest three 10-question runs (`10/10`, `8/10`, `10/10`), the two
+  failures were in one run: a combined citation `(RYBELSUS, passage 115,
+  RYBELSUS, passage 132)` and paraphrasing `"Do not..."` on Pomalyst.
+- On the expanded [30-question baseline](evals/agent/results/2026-12-23_03-37-53.json)
+  (0 errors, 99 Gemini requests), **25 of 30** pass deterministically.
+  The 5 fails: `ztalmy-side-effects` (`ask a pharmacist` outcome),
+  `aplenzin-clopidogrel` (omitted `CYP2B6`), `dipentum-open-capsule` and
+  `ztalmy-lactose` (`answered` outcome instead of `not in the drug label`),
+  and `gastrocrom-shortage` (omitted `exact product`).
+- On a 10-question validation sample scored by DeepEval with `qwen3.7-plus`
+  ([`evals/agent/judged/2026-12-23_03-37-53.json`](evals/agent/judged/2026-12-23_03-37-53.json)),
+  agreement with the draft human scores was **7 of 10** (0.70), using
+  56,956 tokens (20 calls). Disagreements: `ztalmy-side-effects` (judge
+  caught bogus `"patient clinical information"` wording),
+  `aplenzin-seizure-dose` (flagged borderline `acc=0.50` for review), and
+  `gastrocrom-shortage` (judge missed the omitted `exact product` label
+  that plain code caught).
+- Runs differ, and 10–30 questions are few, so small differences may be noise.
 
 BM25 inside each question's own drug label, the paper's setting
 ([`evals/search/results/within_label.json`](evals/search/results/within_label.json)):
@@ -120,11 +137,12 @@ repo's root:
 adk web src        # then open http://localhost:8000
 ```
 
-To score the agent on its 10 test questions (this uses your Gemini quota):
+To score the agent on its 30 test questions (this uses your Gemini quota):
 
 ```
-python evals/agent/run_questions.py           # about 2 minutes, at least 20 requests
-python evals/agent/run_questions.py --rescore # about 2 seconds, no Gemini calls
+python evals/agent/run_questions.py --every 15 # about 8 minutes, ~99 requests
+python evals/agent/run_questions.py --rescore  # about 2 seconds, no Gemini calls
+python evals/agent/judge.py evals/agent/results/<run>.json --human evals/agent/human_scores.json --limit 10  # ~7 min, Qwen judge
 ```
 
 An answer takes about half a minute. On Gemini's free tier, Google may use
