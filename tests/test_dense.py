@@ -50,6 +50,19 @@ def test_passage_search_returns_the_drug_label_and_passage_number():
     assert search("food", k=1) == [(DRUG_LABELS["b"], 1)]
 
 
+def test_passage_search_filters_by_drug_name():
+    search = PassageSearch(DRUG_LABELS, FakeEncoder())
+    assert search("food", k=5, drug_name="aspirin") == [
+        (DRUG_LABELS["a"], 0),
+        (DRUG_LABELS["a"], 1),
+    ]
+    assert search("food", k=5, drug_name="Aspirin 81 mg") == [
+        (DRUG_LABELS["a"], 0),
+        (DRUG_LABELS["a"], 1),
+    ]
+    assert search("food", k=5, drug_name="Ozempic") == []
+
+
 def test_encoder_finds_the_matching_passage_and_caches(tmp_path):
     pytest.importorskip("sentence_transformers")
     encoder = Encoder(cache_dir=tmp_path)
