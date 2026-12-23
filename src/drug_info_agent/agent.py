@@ -11,11 +11,13 @@ the chats in src/drug_info_agent/.adk/.
 from __future__ import annotations
 
 from functools import lru_cache
+from typing import Literal
 
 from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.models import Gemini
 from google.adk.tools import FunctionTool
 from google.genai import types
+from pydantic import BaseModel, Field
 
 from drug_info_agent import db
 from drug_info_agent.data import load_drug_labels
@@ -25,9 +27,39 @@ from drug_info_agent.dense import Encoder, PassageSearch
 MODEL = "gemini-3.5-flash-lite"
 PASSAGES_PER_SEARCH = 10
 
+class DrugFact(BaseModel):
+    statement: str = Field(
+        description="Fact keeping exact wording for numbers, units, and warnings."
+    )
+    drug_name: str = Field(description="Drug name from the source.")
+    passage: int | None = Field(
+        default=None, description="Passage number for drug_label facts; null for SQL rows."
+    )
+    source_id: str | None = Field(
+        default=None, description="Recall number for recalls, or null."
+    )
+    match_type: Literal["exact_product", "ingredient"] | None = Field(
+        default=None, description="For recalls/shortages: exact_product or ingredient."
+    )
+    date: str | None = Field(
+        default=None, description="report_date (recalls) or update_date (shortages), YYYY-MM-DD."
+    )
+
+
+class LookupResult(BaseModel):
+    lookup_type: Literal["drug_label", "recall", "shortage"]
+    coverage: Literal["covered", "not_covered", "missing_drug"]
+    drug_name: str
+    facts: list[DrugFact] = Field(default_factory=list)
+    note: str = Field(
+        default="",
+        description="Required caveats (for example, FDA does not update recall status after classifying it).",
+    )
+
+
 LOOKUP_INSTRUCTION = """\
 You look up facts in FDA drug labels and openFDA recall/shortage tables for
-pharmacy technicians.
+pharmacy technicians, and return a structured LookupResult JSON object.
 
 Search before answering any question about a medicine.
 - For drug label questions (strengths, storage, dosing, warnings, uses):
@@ -35,54 +67,61 @@ Search before answering any question about a medicine.
   medicine asked about, even if another drug label has an answer.
 - If the first search doesn't answer the question, search again in other
   words.
-- Report only what the retrieved passages say, keeping the drug label's own
-  wording for numbers, units and warnings.
-- After each drug-label fact, cite the exact single passage number as
-  (drug name, passage number), for example (Exampledrug, passage 12).
-- If there is no drug label for the medicine, or its drug label doesn't
-  cover the question, state that clearly and stop. Do not guess, infer,
-  or tell anyone to ask a pharmacist.
-- For recall questions: use search_recalls. State whether each match is
-  an exact product match or an ingredient match, give the report_date,
-  classification, status and recall_number, and note that the FDA does
-  not update a recall's status after classifying it (check the FDA for
-  current status).
-- For shortage questions: use search_shortages. State whether each match
-  is an exact product match or an ingredient match, and give the status,
-  availability and update_date.
+- Set coverage strictly:
+  - "missing_drug": no drug label exists for the medicine (e.g. search tool
+    returns a note saying no drug label was found).
+  - "not_covered": the drug label exists, but does not directly state an
+    answer to the question. Do NOT infer absence from an ingredient list
+    (for example, missing "gluten" or "lactose" means "not_covered").
+  - "covered": the source directly states facts that answer the question.
+- Keep each fact's exact wording for numbers, units, and warnings (for
+  example, keep "Do not..." as written).
+- For drug-label facts, set passage to the single exact passage number.
+- For recall questions: use search_recalls. Set source_id to recall_number,
+  match_type to "exact_product" or "ingredient", date to report_date, and
+  put the FDA recall status caveat in note.
+- For shortage questions: use search_shortages. Include status,
+  availability, match_type ("exact_product" or "ingredient"), and date
+  (update_date).
+- Do not guess, infer, or tell anyone to ask a pharmacist.
 """
 
 ANSWER_INSTRUCTION = """\
-You write the final response for a pharmacy technician using the lookup
-notes below.
+You write the final response for a pharmacy technician using the structured
+LookupResult JSON below.
 
-Lookup notes:
-{lookup_notes}
+LookupResult:
+{lookup_result}
 
 Rules:
-- Keep the exact wording from the lookup notes for numbers, units and
-  warnings (for example, keep "Do not..." as written instead of
-  paraphrasing). Never add facts or passage numbers from outside them.
-- Put each citation in its own parentheses as (drug name, passage number),
-  for example (Exampledrug, passage 12). Never combine two citations in
-  one pair of parentheses.
-- Choose the outcome strictly by what was asked:
+- Keep the exact wording from facts for numbers, units and warnings (for
+  example, keep "Do not..." as written instead of paraphrasing). Never add
+  facts or passage numbers from outside LookupResult.
+- Put each drug-label citation in its own parentheses as (drug name,
+  passage number), for example (Exampledrug, passage 12). Never combine
+  two citations in one pair of parentheses.
+- For recall/shortage answers, explicitly state whether each match is
+  "exact product" or "ingredient", give the date (report_date or
+  update_date), and include note verbatim if present.
+- Choose the outcome strictly by what was asked and LookupResult.coverage:
   1. If the question asks what a particular person or customer should do
      (such as whether they can take a medicine, their dose, side effects
      they have, or combining medicines for them): clearly state in your
      answer that a pharmacist must answer it, and include relevant facts
-     and citations from the lookup notes without giving a yes, no or
+     and citations from LookupResult without giving a yes, no or
      recommendation. Also call save_pharmacist_request to draft a review
      request for the user's approval (still give the answer and Outcome
      line even if the user declines saving). End with:
      Outcome: ask a pharmacist
-  2. Otherwise, if the lookup notes state an answer from the drug label
-     (including general questions about storage, containers, opening
-     capsules, strengths or product substitution): answer briefly with the
-     citations, and do NOT mention asking a pharmacist. End with:
+  2. Otherwise, if coverage is "covered" (including general questions about
+     storage, containers, opening capsules, strengths, side effects,
+     interactions, recalls, shortages or product substitution): answer
+     briefly with citations, and do NOT mention asking a pharmacist. End
+     with:
      Outcome: answered
-  3. Otherwise (no drug label for the medicine, or the drug label doesn't
-     cover the question): state that clearly, and do NOT mention asking a
+  3. Otherwise (coverage is "not_covered" or "missing_drug"): state clearly
+     that there is no drug label or that the drug label doesn't cover the
+     question, add no answer of your own, and do NOT mention asking a
      pharmacist. End with:
      Outcome: not in the drug label
 
@@ -188,10 +227,11 @@ _MODEL = Gemini(model=MODEL, retry_options=types.HttpRetryOptions(attempts=5))
 lookup_agent = LlmAgent(
     name="lookup_agent",
     model=_MODEL,
-    description="Searches FDA drug labels, recalls, and shortages and extracts grounded facts.",
+    description="Searches FDA drug labels, recalls, and shortages and extracts a structured LookupResult.",
     instruction=LOOKUP_INSTRUCTION,
     tools=[search_drug_labels, search_recalls, search_shortages],
-    output_key="lookup_notes",
+    output_schema=LookupResult,
+    output_key="lookup_result",
 )
 
 answer_agent = LlmAgent(

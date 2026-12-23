@@ -46,6 +46,29 @@ def test_agent_uses_the_chosen_model_and_only_the_search_tool():
     ]
     assert agent.answer_agent.tools == [agent.save_pharmacist_request_tool]
     assert agent.save_pharmacist_request_tool._require_confirmation is True
+    assert agent.lookup_agent.output_schema is agent.LookupResult
+    assert agent.lookup_agent.output_key == "lookup_result"
+
+
+def test_lookup_result_schema_validates_label_and_sql_facts():
+    res = agent.LookupResult(
+        lookup_type="recall",
+        coverage="covered",
+        drug_name="Niacin",
+        facts=[
+            agent.DrugFact(
+                statement="Class II ongoing recall.",
+                drug_name="Niacin",
+                source_id="D-0587-2026",
+                match_type="exact_product",
+                date="2026-06-17",
+            )
+        ],
+        note="FDA does not update recall status after classifying it.",
+    )
+    assert res.lookup_type == "recall"
+    assert res.facts[0].match_type == "exact_product"
+    assert res.facts[0].passage is None
 
 
 def test_recall_and_shortage_tools_call_db(monkeypatch):
