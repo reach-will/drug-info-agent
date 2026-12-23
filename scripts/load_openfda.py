@@ -69,6 +69,18 @@ CREATE TABLE IF NOT EXISTS enforcement (
 
 CREATE INDEX IF NOT EXISTS idx_shortages_set_ids ON shortages USING GIN (spl_set_ids);
 CREATE INDEX IF NOT EXISTS idx_enforcement_set_ids ON enforcement USING GIN (spl_set_ids);
+
+CREATE TABLE IF NOT EXISTS pharmacist_requests (
+    id SERIAL PRIMARY KEY,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    drug_name TEXT NOT NULL,
+    question TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    sources TEXT NOT NULL DEFAULT ''
+);
+
+GRANT SELECT, INSERT ON pharmacist_requests TO druginfo_handoff;
+GRANT USAGE, SELECT ON SEQUENCE pharmacist_requests_id_seq TO druginfo_handoff;
 """
 
 

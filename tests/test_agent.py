@@ -44,7 +44,8 @@ def test_agent_uses_the_chosen_model_and_only_the_search_tool():
         agent.search_recalls,
         agent.search_shortages,
     ]
-    assert agent.answer_agent.tools == []
+    assert agent.answer_agent.tools == [agent.save_pharmacist_request_tool]
+    assert agent.save_pharmacist_request_tool._require_confirmation is True
 
 
 def test_recall_and_shortage_tools_call_db(monkeypatch):
@@ -65,3 +66,25 @@ def test_recall_and_shortage_tools_call_db(monkeypatch):
 
     shortages = agent.search_shortages("Exampledrug")
     assert shortages == {"shortages": [{"status": "Current"}]}
+
+
+def test_save_pharmacist_request_uses_handoff_connection(monkeypatch):
+    class DummyConn:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(agent.db, "connect_handoff", lambda: DummyConn())
+    monkeypatch.setattr(
+        agent.db,
+        "insert_pharmacist_request",
+        lambda conn, **kw: 42 if kw["drug_name"] == "Pradaxa" else 0,
+    )
+    assert agent.save_pharmacist_request(
+        drug_name="Pradaxa",
+        question="Can they take ibuprofen?",
+        summary="NSAIDs increase bleeding risk.",
+        sources="(Pradaxa, passage 16)",
+    ) == {"saved": True, "request_id": 42, "drug_name": "Pradaxa"}

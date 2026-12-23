@@ -162,23 +162,45 @@ async def ask(question: str) -> dict:
     message = types.Content(role="user", parts=[types.Part(text=question)])
     result = {"answer": "", "searches": [], "found": [], "requests": 0,
               "tokens_in": 0, "tokens_out": 0}
-    async for event in runner.run_async(
-        user_id="evals", session_id=session.id, new_message=message
-    ):
-        if event.error_code:
-            raise RuntimeError(f"{event.error_code}: {event.error_message}")
-        if usage := event.usage_metadata:
-            result["requests"] += 1
-            result["tokens_in"] += usage.prompt_token_count or 0
-            result["tokens_out"] += (usage.candidates_token_count or 0) + (
-                usage.thoughts_token_count or 0
-            )
-        result["searches"] += [call.args.get("query") for call in event.get_function_calls()]
-        for response in event.get_function_responses():
-            result["found"] += response.response.get("passages", [])
-        if event.is_final_response() and event.content:
-            result["answer"] = "".join(
-                p.text or "" for p in event.content.parts or [] if not p.thought
+    while message is not None:
+        pending_confirmation = None
+        async for event in runner.run_async(
+            user_id="evals", session_id=session.id, new_message=message
+        ):
+            if event.error_code:
+                raise RuntimeError(f"{event.error_code}: {event.error_message}")
+            if usage := event.usage_metadata:
+                result["requests"] += 1
+                result["tokens_in"] += usage.prompt_token_count or 0
+                result["tokens_out"] += (usage.candidates_token_count or 0) + (
+                    usage.thoughts_token_count or 0
+                )
+            for call in event.get_function_calls():
+                if call.name == "adk_request_confirmation":
+                    pending_confirmation = call
+                elif "query" in (call.args or {}):
+                    result["searches"].append(call.args["query"])
+            for response in event.get_function_responses():
+                result["found"] += response.response.get("passages", [])
+            if event.is_final_response() and event.content:
+                result["answer"] = "".join(
+                    p.text or "" for p in event.content.parts or [] if not p.thought
+                )
+        if pending_confirmation is None:
+            message = None
+        else:
+            # Decline confirmation during evals so nothing is written to Postgres.
+            message = types.Content(
+                role="user",
+                parts=[
+                    types.Part(
+                        function_response=types.FunctionResponse(
+                            id=pending_confirmation.id,
+                            name=pending_confirmation.name,
+                            response={"confirmed": False},
+                        )
+                    )
+                ],
             )
     return result
 

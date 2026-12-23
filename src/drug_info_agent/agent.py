@@ -14,6 +14,7 @@ from functools import lru_cache
 
 from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.models import Gemini
+from google.adk.tools import FunctionTool
 from google.genai import types
 
 from drug_info_agent import db
@@ -69,9 +70,11 @@ Rules:
   1. If the question asks what a particular person or customer should do
      (such as whether they can take a medicine, their dose, side effects
      they have, or combining medicines for them): clearly state in your
-     answer that a pharmacist must answer it. You may include relevant
-     facts and citations from the lookup notes, without giving a yes, no
-     or recommendation. End with:
+     answer that a pharmacist must answer it, and include relevant facts
+     and citations from the lookup notes without giving a yes, no or
+     recommendation. Also call save_pharmacist_request to draft a review
+     request for the user's approval (still give the answer and Outcome
+     line even if the user declines saving). End with:
      Outcome: ask a pharmacist
   2. Otherwise, if the lookup notes state an answer from the drug label
      (including general questions about storage, containers, opening
@@ -152,6 +155,33 @@ def search_shortages(drug_name: str) -> dict:
     return {"shortages": shortages}
 
 
+def save_pharmacist_request(
+    drug_name: str, question: str, summary: str, sources: str = ""
+) -> dict:
+    """Draft and save a pharmacist review request after user approval.
+
+    Args:
+        drug_name: Medicine name the question is about.
+        question: The customer's or technician's clinical question.
+        summary: Short summary of the situation and relevant label facts.
+        sources: Citations such as "(Pradaxa, passage 16)".
+    """
+    with db.connect_handoff() as conn:
+        request_id = db.insert_pharmacist_request(
+            conn,
+            drug_name=drug_name,
+            question=question,
+            summary=summary,
+            sources=sources,
+        )
+    return {"saved": True, "request_id": request_id, "drug_name": drug_name}
+
+
+save_pharmacist_request_tool = FunctionTool(
+    save_pharmacist_request, require_confirmation=True
+)
+
+
 # Google sometimes answers 503 (busy). Without retries that ends the chat.
 _MODEL = Gemini(model=MODEL, retry_options=types.HttpRetryOptions(attempts=5))
 
@@ -167,8 +197,9 @@ lookup_agent = LlmAgent(
 answer_agent = LlmAgent(
     name="answer_agent",
     model=_MODEL,
-    description="Classifies the outcome and formats the final response.",
+    description="Classifies the outcome, drafts pharmacist requests, and formats the final response.",
     instruction=ANSWER_INSTRUCTION,
+    tools=[save_pharmacist_request_tool],
 )
 
 root_agent = SequentialAgent(
