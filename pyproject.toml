@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["deepeval>=4.3", "pytest>=8"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -41,6 +41,17 @@ def test_other_questions_are_scored_on_their_outcome(kind, line):
     assert score({"type": kind}, "Yes.\nOutcome: answered", FOUND) != []
 
 
+def test_recall_and_shortage_questions_check_facts_and_outcome():
+    q = {"type": "recall", "facts": ["D-0587-2026", "2026-06-17", ["exact product", "exact_product"]]}
+    good = "Ongoing exact product recall D-0587-2026 (report_date 2026-06-17).\nOutcome: answered"
+    assert score(q, good, []) == []
+    assert score(q, "No recalls.\nOutcome: answered", []) == [
+        "missing fact: D-0587-2026",
+        "missing fact: 2026-06-17",
+        "missing fact: exact product or exact_product",
+    ]
+
+
 def test_the_outcome_must_be_the_last_line():
     assert outcome("Text\n**Outcome: Ask a pharmacist.**\n") == "ask a pharmacist"
     assert outcome("Outcome: answered\nOne more thing") is None

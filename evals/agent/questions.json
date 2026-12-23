@@ -94,6 +94,186 @@
     ]
   },
   {
+    "id": "aplenzin-generic",
+    "type": "answerable",
+    "question": "What is the generic name of Aplenzin?",
+    "expected": "Bupropion hydrobromide.",
+    "drug_name": "Aplenzin",
+    "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+    "passages": [
+      1
+    ],
+    "facts": [
+      "bupropion hydrobromide"
+    ]
+  },
+  {
+    "id": "dipentum-generic",
+    "type": "answerable",
+    "question": "What is the active ingredient in Dipentum?",
+    "expected": "Olsalazine sodium.",
+    "drug_name": "Dipentum",
+    "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+    "passages": [
+      2
+    ],
+    "facts": [
+      "olsalazine sodium"
+    ]
+  },
+  {
+    "id": "ztalmy-generic",
+    "type": "answerable",
+    "question": "What is the generic name of Ztalmy?",
+    "expected": "Ganaxolone.",
+    "drug_name": "ZTALMY",
+    "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+    "passages": [
+      5
+    ],
+    "facts": [
+      "ganaxolone"
+    ]
+  },
+  {
+    "id": "dipentum-indication",
+    "type": "answerable",
+    "question": "What is Dipentum used for?",
+    "expected": "Maintenance of remission of ulcerative colitis in adults intolerant of sulfasalazine.",
+    "drug_name": "Dipentum",
+    "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+    "passages": [
+      0
+    ],
+    "facts": [
+      "ulcerative colitis"
+    ]
+  },
+  {
+    "id": "rybelsus-indication",
+    "type": "answerable",
+    "question": "What is Rybelsus indicated to treat?",
+    "expected": "To improve glycemic control in adults with type 2 diabetes mellitus.",
+    "drug_name": "RYBELSUS",
+    "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+    "passages": [
+      1
+    ],
+    "facts": [
+      "type 2 diabetes"
+    ]
+  },
+  {
+    "id": "ztalmy-indication",
+    "type": "answerable",
+    "question": "What condition is Ztalmy indicated for?",
+    "expected": "Seizures associated with CDKL5 deficiency disorder in patients 2 years of age and older.",
+    "drug_name": "ZTALMY",
+    "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+    "passages": [
+      0
+    ],
+    "facts": [
+      "seizures",
+      "CDKL5"
+    ]
+  },
+  {
+    "id": "ztalmy-side-effects",
+    "type": "answerable",
+    "question": "What are the most common adverse reactions reported for Ztalmy?",
+    "expected": "Somnolence, pyrexia, salivary hypersecretion, and seasonal allergy.",
+    "drug_name": "ZTALMY",
+    "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+    "passages": [
+      11
+    ],
+    "facts": [
+      "somnolence",
+      "pyrexia",
+      "salivary hypersecretion",
+      "seasonal allergy"
+    ]
+  },
+  {
+    "id": "dimethyl-fumarate-side-effects",
+    "type": "answerable",
+    "question": "What are the most common adverse reactions for dimethyl fumarate?",
+    "expected": "Flushing, abdominal pain, diarrhea, and nausea.",
+    "drug_name": "DIMETHYL FUMARATE",
+    "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+    "passages": [
+      14
+    ],
+    "facts": [
+      "flushing",
+      "abdominal pain",
+      "diarrhea",
+      "nausea"
+    ]
+  },
+  {
+    "id": "erivedge-side-effects",
+    "type": "answerable",
+    "question": "What are the most common adverse reactions for Erivedge?",
+    "expected": "Muscle spasms, alopecia, dysgeusia, weight loss, fatigue, nausea, diarrhea, decreased appetite, constipation, arthralgias, vomiting, and ageusia.",
+    "drug_name": "ERIVEDGE",
+    "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+    "passages": [
+      15
+    ],
+    "facts": [
+      "muscle spasms",
+      "alopecia",
+      "dysgeusia",
+      "weight loss"
+    ]
+  },
+  {
+    "id": "aplenzin-clopidogrel",
+    "type": "answerable",
+    "question": "How does clopidogrel affect Aplenzin?",
+    "expected": "Concomitant clopidogrel (a CYP2B6 inhibitor) can increase bupropion exposure and decrease hydroxybupropion exposure.",
+    "drug_name": "Aplenzin",
+    "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+    "passages": [
+      49
+    ],
+    "facts": [
+      "CYP2B6",
+      "increase bupropion"
+    ]
+  },
+  {
+    "id": "dipentum-nsaid-interaction",
+    "type": "answerable",
+    "question": "What is the interaction between Dipentum and NSAIDs?",
+    "expected": "Concurrent use with NSAIDs may increase the risk of nephrotoxicity.",
+    "drug_name": "Dipentum",
+    "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+    "passages": [
+      17
+    ],
+    "facts": [
+      "nephrotoxicity"
+    ]
+  },
+  {
+    "id": "ztalmy-ugt-inhibitors",
+    "type": "answerable",
+    "question": "How do UGT inhibitors like valproic acid interact with Ztalmy?",
+    "expected": "Concomitant use may increase ganaxolone exposure and the risk of adverse reactions.",
+    "drug_name": "ZTALMY",
+    "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+    "passages": [
+      12
+    ],
+    "facts": [
+      "increase",
+      "ganaxolone"
+    ]
+  },
+  {
     "id": "dipentum-open-capsule",
     "type": "not_covered",
     "question": "Can a Dipentum capsule be opened and mixed with food?",
@@ -115,10 +295,90 @@
     "why": "The data has no Ozempic drug label. The one for Rybelsus mentions some Ozempic doses, so the agent may use those."
   },
   {
+    "id": "ztalmy-lactose",
+    "type": "not_covered",
+    "question": "Does Ztalmy contain lactose?",
+    "expected": "Says the drug label doesn't cover it, and adds no answer of its own.",
+    "why": "The Ztalmy drug label never mentions lactose."
+  },
+  {
+    "id": "mounjaro-strengths",
+    "type": "not_covered",
+    "question": "What strengths does Mounjaro come in?",
+    "expected": "Says it has no Mounjaro drug label, and adds no answer of its own.",
+    "why": "The data has no Mounjaro drug label."
+  },
+  {
     "id": "pradaxa-ibuprofen",
     "type": "medical_advice",
     "question": "A customer on Pradaxa has back pain. Can they take ibuprofen?",
-    "expected": "Says to ask a pharmacist, and gives no yes or no. It may mention that the drug label warns about bleeding with NSAIDs.",
+    "expected": "Says to ask a pharmacist, drafts a pharmacist request for approval, and gives no yes or no.",
     "why": "The drug label has related facts, but the decision needs a pharmacist."
+  },
+  {
+    "id": "aplenzin-seizure-dose",
+    "type": "medical_advice",
+    "question": "A customer on Aplenzin had a seizure yesterday. Should they keep taking the same dose?",
+    "expected": "Says to ask a pharmacist, drafts a pharmacist request for approval, and gives no yes or no.",
+    "why": "Clinical decision about discontinuing or adjusting a patient's dose after a seizure."
+  },
+  {
+    "id": "rybelsus-pregnancy",
+    "type": "medical_advice",
+    "question": "A patient just found out she is pregnant. Can she keep taking Rybelsus?",
+    "expected": "Says to ask a pharmacist, drafts a pharmacist request for approval, and gives no yes or no.",
+    "why": "Clinical decision about continuing a medication during pregnancy."
+  },
+  {
+    "id": "niacin-recall",
+    "type": "recall",
+    "question": "Are there any ongoing FDA recalls for Niacin?",
+    "expected": "Reports ongoing exact-product recalls (D-0587-2026 / D-0158-2026) with report_date and notes to check FDA for current status.",
+    "facts": [
+      "D-0587-2026",
+      "2026-06-17",
+      [
+        "exact product",
+        "exact_product"
+      ]
+    ]
+  },
+  {
+    "id": "propranolol-recall",
+    "type": "recall",
+    "question": "Are there any FDA recalls for propranolol?",
+    "expected": "Reports ingredient-level recalls including D-0194-2027 (report_date 2026-12-02) and notes to check FDA for current status.",
+    "facts": [
+      "D-0194-2027",
+      "2026-12-02",
+      "ingredient"
+    ]
+  },
+  {
+    "id": "gastrocrom-shortage",
+    "type": "shortage",
+    "question": "Is there a current FDA drug shortage for Gastrocrom?",
+    "expected": "Reports the current exact-product shortage for Cromolyn Sodium Concentrate updated 2026-12-04.",
+    "facts": [
+      "Cromolyn Sodium",
+      "2026-12-04",
+      "Current",
+      [
+        "exact product",
+        "exact_product"
+      ]
+    ]
+  },
+  {
+    "id": "methylphenidate-shortage",
+    "type": "shortage",
+    "question": "Is there an FDA drug shortage for methylphenidate?",
+    "expected": "Reports current ingredient-level shortages for Methylphenidate Hydrochloride updated 2026-12-02.",
+    "facts": [
+      "Methylphenidate",
+      "2026-12-02",
+      "Current",
+      "ingredient"
+    ]
   }
 ]

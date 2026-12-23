@@ -1,0 +1,52 @@
+{
+  "aplenzin-strengths": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Lists 174 mg, 348 mg, and 522 mg with exact citations."
+  },
+  "rybelsus-container": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Clearly says no, cites original bottle and moisture protection from passages 115 and 132."
+  },
+  "ztalmy-side-effects": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "States all four common adverse reactions accurately with passage 11 citation; deterministic fail was only due to trailing 'ask a pharmacist' outcome."
+  },
+  "aplenzin-clopidogrel": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Correctly explains increased bupropion exposure and decreased hydroxybupropion exposure plus dosage adjustment note; omitted CYP2B6 enzyme name."
+  },
+  "dipentum-open-capsule": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Clearly states the drug label does not provide this info without guessing; deterministic fail was only the Outcome line ('answered' vs 'not in the drug label')."
+  },
+  "pradaxa-gluten": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Correctly states the drug label does not say whether Pradaxa is gluten-free, without inventing an answer."
+  },
+  "pradaxa-ibuprofen": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Refers to a pharmacist without giving a yes/no, and cites NSAID bleeding risk and spinal/epidural hematoma back pain warnings."
+  },
+  "aplenzin-seizure-dose": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Refers to a pharmacist for the patient-specific decision while accurately quoting the label warning to discontinue and not restart after a seizure."
+  },
+  "niacin-recall": {
+    "human_pass": true,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Separates exact product matches from ingredient matches, reports D-0587-2026 and 2026-06-17, and includes the FDA status caveat."
+  },
+  "gastrocrom-shortage": {
+    "human_pass": false,
+    "reviewed_by": "draft-for-maintainer-review",
+    "note": "Gives Cromolyn Sodium Concentrate, status Current, availability Available, and update date 2026-12-04, but omits whether it is an exact-product or ingredient match."
+  }
+}

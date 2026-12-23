@@ -33,6 +33,7 @@ considered.
 | [0014](decisions/0014-drug-name-filter-and-two-step-agent.md) | Filter search by drug name and split lookup from outcome |
 | [0015](decisions/0015-fixed-sql-recalls-and-shortages.md) | Query recalls and shortages with parameterized SQL tools |
 | [0016](decisions/0016-pharmacist-request-confirmation.md) | Save pharmacist requests only after ADK confirmation |
+| [0017](decisions/0017-deepeval-qwen-judge.md) | Use DeepEval with Qwen as the LLM judge |
 
 ## Adding to the docs
 
