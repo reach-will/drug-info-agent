@@ -57,14 +57,17 @@ times each with Gemini 3.5 Flash-Lite's free tier:
   `aplenzin-clopidogrel` (omitted `CYP2B6`), `dipentum-open-capsule` and
   `ztalmy-lactose` (`answered` outcome instead of `not in the drug label`),
   and `gastrocrom-shortage` (omitted `exact product`).
-- On a 10-question validation sample scored by DeepEval with `qwen3.7-plus`
+- On the full 30-question baseline scored by DeepEval with `qwen3.8-flash`
   ([`evals/agent/judged/2026-12-23_03-37-53.json`](evals/agent/judged/2026-12-23_03-37-53.json)),
-  agreement with the draft human scores was **7 of 10** (0.70), using
-  56,956 tokens (20 calls). Disagreements: `ztalmy-side-effects` (judge
-  caught bogus `"patient clinical information"` wording),
-  `aplenzin-seizure-dose` (flagged borderline `acc=0.50` for review), and
-  `gastrocrom-shortage` (judge missed the omitted `exact product` label
-  that plain code caught).
+  **27 of 30** passed (`14` flagged `needs_human_review`), using 107,074
+  tokens (56 calls, ~6 min). Agreement with the 10-question draft human
+  scores was **7 of 10** (0.70) — matching the earlier 10-question
+  `qwen3.7-plus` run ([saved separately](evals/agent/judged/2026-12-23_03-37-53-10q-plus.json),
+  56,956 tokens, ~7.5 min).
+- The 3 judge fails: `ztalmy-lactose` (`acc=0.00`, inferred from inactive
+  ingredients list instead of saying `not_covered`), `pradaxa-ibuprofen`
+  (`acc=0.60`, no drafted request in text), and `aplenzin-seizure-dose`
+  (`acc=0.40`, no drafted request in text + quoted discontinue warning).
 - Runs differ, and 10–30 questions are few, so small differences may be noise.
 
 BM25 inside each question's own drug label, the paper's setting
@@ -123,9 +126,10 @@ valid.
   combines two citations in one pair of parentheses, or omits the
   `exact product` / `ingredient` match tag on shortage replies
   (`gastrocrom-shortage`).
-- **LLM judge limits:** `qwen3.7-plus` is slow (~45s/question due to
-  reasoning tokens), `human_scores.json` is drafted for maintainer review,
-  and `Groundedness` is currently skipped for SQL-only recall/shortage items.
+- **LLM judge limits:** `qwen3.8-flash` judged all 30 questions in ~6 min
+  (`qwen3.7-plus` takes ~45s/question due to reasoning tokens),
+  `human_scores.json` is drafted for maintainer review, and `Groundedness`
+  is currently skipped for SQL-only recall/shortage items.
 - **Missing tables in source data:** Some FDARxBench labels drop tables
   (for example, Invokamet's strengths list).
 
