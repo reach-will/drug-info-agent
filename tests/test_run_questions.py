@@ -1,9 +1,10 @@
 import asyncio
+from types import SimpleNamespace
 
 import pytest
 
 import run_questions
-from run_questions import has_fact, outcome, score, sources
+from run_questions import has_fact, outcome, rescore_run, score, sources
 
 FOUND = [
     {"drug_name": "Exampledrug", "set_id": "a", "passage": 12, "text": "Tablets: 174 mg\nand 348 mg."},
@@ -75,3 +76,43 @@ def test_the_agent_is_told_every_outcome_line():
 
     for line in run_questions.EXPECTED_OUTCOME.values():
         assert f"Outcome: {line}\n" in INSTRUCTION
+
+
+def test_alternative_fact_wordings_match_the_cited_passage():
+    question = {"type": "answerable", "set_id": "a", "facts": [["open or crush", "break or open"]]}
+    found = [
+        {"drug_name": "P", "set_id": "a", "passage": 10, "text": "Do not open or crush."},
+        {"drug_name": "P", "set_id": "a", "passage": 2, "text": "Do not break or open."},
+    ]
+    assert score(question, "Do not break or open (P, passage 2).\nOutcome: answered", found) == []
+    assert score(question, "Do not open or crush (P, passage 10).\nOutcome: answered", found) == []
+    assert score(question, "Keep dry (P, passage 2).\nOutcome: answered", found) == [
+        "missing fact: open or crush or break or open"
+    ]
+    assert score(question, "Do not open or crush (P, passage 2).\nOutcome: answered", found) == [
+        "fact isn't in the cited passages: open or crush or break or open"
+    ]
+
+
+def test_rescore_run_hydrates_text_without_changing_saved_run():
+    labels = {"a": SimpleNamespace(passages={2: "Do not break or open."})}
+    questions = {"q1": {"id": "q1", "type": "answerable", "set_id": "a",
+                        "facts": [["open or crush", "break or open"]]}}
+    saved = {
+        "questions": [
+            {
+                "id": "q1", "result": "fail", "why": ["missing fact: open or crush"],
+                "answer": "Do not break or open (P, passage 2).\nOutcome: answered",
+                "passages_found": [{"drug_name": "P", "set_id": "a", "passage": 2}],
+            },
+            {"id": "q2", "result": "error", "why": ["RuntimeError: busy"]},
+        ]
+    }
+    rows = rescore_run(saved, questions, labels)
+    assert rows == [
+        {"id": "q1", "old": "fail", "new": "pass",
+         "old_why": ["missing fact: open or crush"], "new_why": []},
+        {"id": "q2", "old": "error", "new": "error",
+         "old_why": ["RuntimeError: busy"], "new_why": ["RuntimeError: busy"]},
+    ]
+    assert saved["questions"][0]["result"] == "fail"

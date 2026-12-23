@@ -33,6 +33,10 @@ it was last read. Add a source when it answers a question the project has.
 | Agents | [DrugRAG](https://arxiv.org/abs/2512.14896) (abstract only) | Evidence on RAG for pharmacy questions | 2026-12-16 |
 | Agents | [Google ADK: evaluation criteria](https://adk.dev/evaluate/criteria/) and [custom metrics](https://adk.dev/evaluate/custom_metrics/) (read in part) | Choosing how to score the agent | 2026-12-21 |
 | Pharmacy technicians | [Certification exam outline, 2026](https://www.ptcb.org/lib24watch/files/pdf/168) | What technicians are expected to know | 2026-12-15 |
+| Pharmacy standards | [ASHP Guidelines on Providing Drug Information](https://academic.oup.com/ajhp/article/72/7/573/5111538) (summary only) | Systematic approach to drug info requests | 2026-12-22 |
+| Pharmacy standards | [ISMP High-Alert Medications (Community/Ambulatory)](https://www.ismp.org/recommendations/high-alert-medications-community-ambulatory-list) (summary only) | High-risk drug classes and extra checks | 2026-12-22 |
+| Pharmacy standards | [AHRQ Health Literacy Toolkit: Tool 5 (Teach-Back)](https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html) (summary only) | Plain-language verification | 2026-12-22 |
+| Pharmacy standards | [USP](https://www.usp.org) (`<659>`, `<1136>`, `<1178>`, `<17>`; summary only) | Storage, repackaging, and container labeling rules | 2026-12-22 |
 | Drug labels | [21 CFR 201.57](https://www.law.cornell.edu/cfr/text/21/201.57) | Which sections a prescription drug label has | 2026-12-15 |
 | Recalls | [openFDA recall data](https://open.fda.gov/apis/drug/enforcement/) | What the recall table covers, and its limits | 2026-12-15 |
 | Recalls | [FDA recall classes](https://www.fda.gov/safety/industry-guidance-recalls/recalls-background-and-definitions) | What Class I, II and III mean | 2026-12-15 |

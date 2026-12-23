@@ -83,3 +83,7 @@ Our own questions:
   answer but the question belongs with a pharmacist, such as an
   interaction, the agent shows the printed text with its source and
   says a pharmacist must handle it. It doesn't answer it as advice.
+- **Professional standards:** see
+  [pharmacy standards for drug requests](pharmacy-standards.md) for the
+  wider ASHP, OBRA '90, USP, ISMP, and counseling rules that inform our
+  tests.

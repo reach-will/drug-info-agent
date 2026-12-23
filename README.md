@@ -46,9 +46,8 @@ times each with Gemini 3.5 Flash-Lite's free tier
   pharmacist" when it should have chosen another outcome, or left out an
   expected fact.
 - Clearer instructions for choosing the outcome didn't help: 20 of 30
-  (01-42 to 01-46), so they were undone. Two of the new failures were right
-  answers in words the check doesn't accept. Even without them, there was no
-  gain.
+  (01-42 to 01-46), so they were undone. After allowing Pomalyst passage
+  22's wording, rescoring gives 22 of 30 (still no gain over 23 of 30).
 - A pass can still have a flaw. The answers about Pradaxa and ibuprofen
   rightly ask for a pharmacist, but one quotes the guide for children and
   blurs when NSAIDs raise the risk of a spinal blood clot.
@@ -124,7 +123,8 @@ adk web src        # then open http://localhost:8000
 To score the agent on its 10 test questions (this uses your Gemini quota):
 
 ```
-python evals/agent/run_questions.py   # about 2 minutes, at least 20 requests
+python evals/agent/run_questions.py           # about 2 minutes, at least 20 requests
+python evals/agent/run_questions.py --rescore # about 2 seconds, no Gemini calls
 ```
 
 An answer takes about half a minute. On Gemini's free tier, Google may use

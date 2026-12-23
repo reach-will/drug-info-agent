@@ -31,10 +31,19 @@ def test_each_passage_holds_its_expected_facts():
             continue
         drug_label = drug_labels[q["set_id"]]
         assert drug_label.drug_name == q["drug_name"]
-        for number in q["passages"]:
-            passage = " ".join(drug_label.passages[number].split()).lower()
-            missing = [f for f in q["facts"] if f.lower() not in passage]
-            assert missing == [], f"{q['id']}, passage {number}"
+        passages = [
+            " ".join(drug_label.passages[number].split()).lower()
+            for number in q["passages"]
+        ]
+        for fact in q["facts"]:
+            if isinstance(fact, str):
+                for number, passage in zip(q["passages"], passages):
+                    assert fact.lower() in passage, f"{q['id']}, passage {number}: {fact}"
+            else:
+                for option in fact:
+                    assert any(option.lower() in passage for passage in passages), (
+                        f"{q['id']}: {option}"
+                    )
 
 
 @needs_data

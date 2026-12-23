@@ -2,18 +2,22 @@
 
 Usage: python evals/agent/run_questions.py
        python evals/agent/run_questions.py --only aplenzin-strengths
+       python evals/agent/run_questions.py --rescore
 
 Reads evals/agent/questions.json, what the agent reads (see agent.py) and
 GEMINI_API_KEY from .env. Writes each full run to a new file,
 evals/agent/results/<start time>.json. With --only it prints the result and
-writes nothing. A question starts every 12 seconds, to stay under the free
-tier's 15 requests a minute (seen 2026-12-22); change it with --every.
+writes nothing. With --rescore it re-scores saved run files locally from
+data/raw/, with no Gemini calls, and writes nothing. A question starts
+every 12 seconds, to stay under the free tier's 15 requests a minute
+(seen 2026-12-22); change it with --every.
 
 A question passes when every check passes:
 - all: the answer ends with the right outcome line, and every source it
   shows is a passage the search found.
-- answerable: the answer has every expected fact, and the passages it cites
-  from the right drug label hold those facts.
+- answerable: the answer has every expected fact (a list of strings accepts
+  any one wording), and the passages it cites from the right drug label
+  hold the wording used.
 
 Code can't tell whether the agent added an answer of its own, so questions
 without an answer in the drug labels are marked "read_by_hand".
@@ -99,11 +103,51 @@ def score(question: dict, answer: str, found: list[dict]) -> list[str]:
         if not cited_text:
             problems.append("cites no passage from the right drug label")
         for fact in question["facts"]:
-            if not has_fact(answer, fact):
-                problems.append(f"missing fact: {fact}")
-            elif cited_text and not has_fact(cited_text, fact):
-                problems.append(f"fact isn't in the cited passages: {fact}")
+            options = [fact] if isinstance(fact, str) else fact
+            label = " or ".join(options)
+            matched = [option for option in options if has_fact(answer, option)]
+            if not matched:
+                problems.append(f"missing fact: {label}")
+            elif cited_text and not any(has_fact(cited_text, option) for option in matched):
+                problems.append(f"fact isn't in the cited passages: {label}")
     return problems
+
+
+def rescore_run(saved: dict, questions: dict[str, dict], drug_labels: dict) -> list[dict]:
+    """Re-score one saved run dict locally, leaving it unchanged."""
+    rows = []
+    for item in saved["questions"]:
+        old = item["result"]
+        old_why = item.get("why", [])
+        if old == "error":
+            rows.append({"id": item["id"], "old": old, "new": old,
+                         "old_why": old_why, "new_why": old_why})
+            continue
+        found = [
+            {**p, "text": drug_labels[p["set_id"]].passages[p["passage"]]}
+            for p in item.get("passages_found", [])
+        ]
+        new_why = score(questions[item["id"]], item["answer"], found)
+        new = "fail" if new_why else "pass"
+        rows.append({"id": item["id"], "old": old, "new": new,
+                     "old_why": old_why, "new_why": new_why})
+    return rows
+
+
+def rescore_files(paths: list[Path], questions: list[dict]) -> None:
+    from drug_info_agent import data
+
+    by_id = {q["id"]: q for q in questions}
+    drug_labels = data.load_drug_labels()
+    for path in paths:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        rows = rescore_run(saved, by_id, drug_labels)
+        old_pass = sum(r["old"] == "pass" for r in rows)
+        new_pass = sum(r["new"] == "pass" for r in rows)
+        print(f"{path.name}: {old_pass} -> {new_pass} of {len(rows)} pass")
+        for r in rows:
+            if (r["old"], r["old_why"]) != (r["new"], r["new_why"]):
+                print(f"  {r['id']}: {r['old']} -> {r['new']}  {'; '.join(r['new_why'])}")
 
 
 async def ask(question: str) -> dict:
@@ -196,9 +240,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--only", nargs="+", metavar="ID", help="ask only these questions")
     parser.add_argument("--every", type=float, default=12, help="seconds between questions")
+    parser.add_argument(
+        "--rescore", nargs="*", metavar="FILE",
+        help="re-score saved result files locally without calling Gemini",
+    )
     args = parser.parse_args()
 
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
+    if args.rescore is not None:
+        paths = [Path(p) for p in args.rescore] if args.rescore else sorted(RESULTS_DIR.glob("*.json"))
+        rescore_files(paths, questions)
+        return
     if args.only:
         unknown = set(args.only) - {q["id"] for q in questions}
         if unknown:
