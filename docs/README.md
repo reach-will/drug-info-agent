@@ -34,6 +34,7 @@ considered.
 | [0015](decisions/0015-fixed-sql-recalls-and-shortages.md) | Query recalls and shortages with parameterized SQL tools |
 | [0016](decisions/0016-pharmacist-request-confirmation.md) | Save pharmacist requests only after ADK confirmation |
 | [0017](decisions/0017-deepeval-qwen-judge.md) | Use DeepEval with Qwen as the LLM judge |
+| [0018](decisions/0018-structured-lookup-result.md) | Use a structured LookupResult schema between agents |
 
 ## Adding to the docs
 
