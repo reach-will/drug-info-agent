@@ -30,6 +30,7 @@ considered.
 | [0011](decisions/0011-hit-rate-and-mrr.md) | Score search across all drug labels with hit rate and MRR |
 | [0012](decisions/0012-outcome-line.md) | End each answer with an outcome line |
 | [0013](decisions/0013-gemini-flash-lite.md) | Run the agent on Gemini 3.5 Flash-Lite, which replaces 0010 |
+| [0014](decisions/0014-drug-name-filter-and-two-step-agent.md) | Filter search by drug name and split lookup from outcome |
 
 ## Adding to the docs
 

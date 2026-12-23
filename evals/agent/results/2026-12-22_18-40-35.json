@@ -1,0 +1,846 @@
+{
+  "run": {
+    "id": "2026-12-22_18-40-35",
+    "commit": "9d0b5662ad58eb2945e2b44896fb4529ab84b3bc",
+    "uncommitted_changes": false,
+    "model": "gemini-3.5-flash-lite",
+    "prompt": "You look up facts in FDA drug labels for pharmacy technicians.\n\nSearch before answering any question about a medicine. Use only passages\nfrom the drug label of the medicine asked about, even if another drug\nlabel has an answer.\n\n- If the first search doesn't answer the question, search again in other\n  words.\n- Report only what the retrieved passages say, keeping the drug label's own\n  wording for numbers, units and warnings.\n- After each fact, cite the exact single passage number as\n  (drug name, passage number), for example (Exampledrug, passage 12).\n- If there is no drug label for the medicine, or its drug label doesn't\n  cover the question, state that clearly and stop. Do not guess, infer,\n  or tell anyone to ask a pharmacist.\n\n---\nYou write the final response for a pharmacy technician using the lookup\nnotes below.\n\nLookup notes:\n{lookup_notes}\n\nRules:\n- Keep the facts and exact (drug name, passage number) citations from the\n  lookup notes. Never add facts or passage numbers from outside them.\n- Choose the outcome strictly by what was asked:\n  1. If the question asks what a particular person or customer should do\n     (such as whether they can take a medicine, their dose, side effects\n     they have, or combining medicines for them): say a pharmacist must\n     answer it. You may include relevant facts and citations from the\n     lookup notes, without giving a yes, no or recommendation. End with:\n     Outcome: ask a pharmacist\n  2. Otherwise, if the lookup notes state an answer from the drug label\n     (including general questions about storage, containers, opening\n     capsules, strengths or product substitution): answer briefly with the\n     citations, and do NOT mention asking a pharmacist. End with:\n     Outcome: answered\n  3. Otherwise (no drug label for the medicine, or the drug label doesn't\n     cover the question): state that clearly, and do NOT mention asking a\n     pharmacist. End with:\n     Outcome: not in the drug label\n\nEnd every answer with one of those three Outcome lines, exactly as written.\n",
+    "settings": {
+      "passages_per_search": 10,
+      "thinking": "default"
+    },
+    "total": {
+      "questions": 10,
+      "pass": 8,
+      "fail": 2,
+      "error": 0
+    },
+    "requests": 36
+  },
+  "questions": [
+    {
+      "id": "aplenzin-strengths",
+      "type": "answerable",
+      "question": "What strengths do Aplenzin tablets come in?",
+      "result": "pass",
+      "why": [],
+      "answer": "Aplenzin Extended-Release Tablets come in the following strengths:\n* 174 mg of bupropion hydrobromide (Aplenzin, passage 12)\n* 348 mg of bupropion hydrobromide (Aplenzin, passage 12)\n* 522 mg of bupropion hydrobromide (Aplenzin, passage 12)\n\nOutcome: answered",
+      "searches": [
+        "tablet strengths"
+      ],
+      "requests": 3,
+      "tokens_in": 5211,
+      "tokens_out": 191,
+      "passages_found": [
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 12
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 33
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 34
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 64
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 68
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 84
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 103
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 116
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 118
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 120
+        }
+      ],
+      "seconds": 12.1
+    },
+    {
+      "id": "dipentum-capsule",
+      "type": "answerable",
+      "question": "What does a Dipentum capsule look like, and how strong is it?",
+      "result": "pass",
+      "why": [],
+      "answer": "DIPENTUM is supplied as beige colored capsules containing 250 mg of olsalazine sodium, and is imprinted with “DIPENTUM® 250 mg” on the capsule shell (Dipentum, passage 50).\n\nOutcome: answered",
+      "searches": [
+        "appearance color shape strength capsule"
+      ],
+      "requests": 3,
+      "tokens_in": 5016,
+      "tokens_out": 138,
+      "passages_found": [
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 2
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 11
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 29
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 33
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 37
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 42
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 50
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 55
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 58
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 59
+        }
+      ],
+      "seconds": 6.9
+    },
+    {
+      "id": "rybelsus-container",
+      "type": "answerable",
+      "question": "Can I move Rybelsus tablets into another container?",
+      "result": "fail",
+      "why": [
+        "cites a passage the search didn't find: , rybelsus, 132"
+      ],
+      "answer": "No, you should not store Rybelsus in any other container (RYBELSUS, passage 132). You must store and dispense Rybelsus in the original bottle, keeping the tablets in the original closed bottle until you are ready to use them to protect the tablets from moisture (RYBELSUS, passage 115, RYBELSUS, passage 132).\n\nOutcome: answered",
+      "searches": [
+        "container store storage dispense another container"
+      ],
+      "requests": 3,
+      "tokens_in": 4043,
+      "tokens_out": 202,
+      "passages_found": [
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 52
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 107
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 111
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 113
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 115
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 132
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 136
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 146
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 148
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 150
+        }
+      ],
+      "seconds": 4.2
+    },
+    {
+      "id": "ztalmy-after-opening",
+      "type": "answerable",
+      "question": "How long can a bottle of Ztalmy be used after opening?",
+      "result": "pass",
+      "why": [],
+      "answer": "ZTALMY must be used within 30 days of first opening the bottle, and any unused portion should be discarded after that time (ZTALMY, passage 52).\n\nOutcome: answered",
+      "searches": [
+        "after opening discard expiration use within bottle"
+      ],
+      "requests": 3,
+      "tokens_in": 5747,
+      "tokens_out": 113,
+      "passages_found": [
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 2
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 52
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 57
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 62
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 63
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 64
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 65
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 66
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 68
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 69
+        }
+      ],
+      "seconds": 6.8
+    },
+    {
+      "id": "pomalyst-open-capsule",
+      "type": "answerable",
+      "question": "Can Pomalyst capsules be opened?",
+      "result": "fail",
+      "why": [
+        "missing fact: Do not open or crush or Do not break, chew, or open"
+      ],
+      "answer": "No, Pomalyst capsules should not be opened (Pomalyst, passage 22). Capsules should be swallowed whole with water, and you must not break, chew, or open the capsules (Pomalyst, passage 22). Additionally, care should be exercised in handling Pomalyst, and you should not open or crush Pomalyst capsules (Pomalyst, passage 106).\n\nOutcome: answered",
+      "searches": [
+        "opened capsules crush chew capsule contents"
+      ],
+      "requests": 3,
+      "tokens_in": 5387,
+      "tokens_out": 205,
+      "passages_found": [
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 22
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 23
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 68
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 74
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 102
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 106
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 129
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 130
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 132
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 133
+        }
+      ],
+      "seconds": 6.7
+    },
+    {
+      "id": "doptelet-sprinkle-swap",
+      "type": "answerable",
+      "question": "Can Doptelet Sprinkle replace Doptelet tablets at the same mg dose?",
+      "result": "pass",
+      "why": [],
+      "answer": "No, Doptelet and Doptelet Sprinkle are not substitutable on a milligram-to-milligram basis (Doptelet, passage 81, 85). Doptelet Sprinkle oral granules are more bioavailable than Doptelet tablets (Doptelet, passage 3).\n\nOutcome: answered",
+      "searches": [
+        "Sprinkle substitute tablets mg dose replace"
+      ],
+      "requests": 3,
+      "tokens_in": 7601,
+      "tokens_out": 168,
+      "passages_found": [
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 3
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 8
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 11
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 18
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 19
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 75
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 81
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 85
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 91
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 99
+        }
+      ],
+      "seconds": 8.0
+    },
+    {
+      "id": "dipentum-open-capsule",
+      "type": "not_covered",
+      "question": "Can a Dipentum capsule be opened and mixed with food?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "The FDA label for Dipentum does not contain information on whether the capsules can be opened and mixed with food.\n\nOutcome: not in the drug label",
+      "searches": [
+        "opened mixed with food capsule",
+        "administration food with or without meals capsule open",
+        "dosage administration food meals"
+      ],
+      "requests": 5,
+      "tokens_in": 19716,
+      "tokens_out": 147,
+      "passages_found": [
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 0
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 1
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 2
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 3
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 7
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 13
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 26
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 28
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 29
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 32
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 33
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 37
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 39
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 41
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 43
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 45
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 50
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 58
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 59
+        }
+      ],
+      "seconds": 12.4
+    },
+    {
+      "id": "pradaxa-gluten",
+      "type": "not_covered",
+      "question": "Is Pradaxa gluten-free?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "The Pradaxa drug label does not contain information addressing whether Pradaxa is gluten-free.\n\nOutcome: not in the drug label",
+      "searches": [
+        "gluten free inactive ingredients",
+        "capsule description inactive ingredients gluten",
+        "capsule ingredients inactive"
+      ],
+      "requests": 5,
+      "tokens_in": 20944,
+      "tokens_out": 143,
+      "passages_found": [
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 8
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 17
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 28
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 36
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 39
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 42
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 43
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 47
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 50
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 53
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 74
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 75
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 76
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 77
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 79
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 81
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 82
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 83
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 84
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 85
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 87
+        }
+      ],
+      "seconds": 15.2
+    },
+    {
+      "id": "ozempic-strengths",
+      "type": "not_covered",
+      "question": "What strengths does Ozempic come in?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "There is no drug label found for Ozempic.\n\nOutcome: not in the drug label",
+      "searches": [
+        "strengths dose pen",
+        "Ozempic strengths dose pen"
+      ],
+      "requests": 4,
+      "tokens_in": 5305,
+      "tokens_out": 84,
+      "passages_found": [
+        {
+          "drug_name": "ATORVALIQ",
+          "set_id": "41fca2d8-7f3f-45b9-8974-81b89accc211",
+          "passage": 8
+        },
+        {
+          "drug_name": "Carvedilol Phosphate",
+          "set_id": "cea10014-72b0-4190-a391-733c8912efe0",
+          "passage": 11
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 5
+        },
+        {
+          "drug_name": "OXCARBAZEPINE",
+          "set_id": "9d5ba8a3-d1ea-4d5b-aafd-3a7ba2d4746c",
+          "passage": 9
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 23
+        },
+        {
+          "drug_name": "Radiogardase",
+          "set_id": "baa68c79-5f3d-468a-a510-58b9e978cd50",
+          "passage": 6
+        },
+        {
+          "drug_name": "Terazosin",
+          "set_id": "5a1fe098-7006-48aa-a878-805c538116c0",
+          "passage": 46
+        },
+        {
+          "drug_name": "Vocabria",
+          "set_id": "66d450fb-cca4-476c-b0c7-c0730e3e4cf3",
+          "passage": 4
+        },
+        {
+          "drug_name": "ZUNVEYL",
+          "set_id": "af47bf67-1f07-4650-8064-24c38afc4656",
+          "passage": 6
+        },
+        {
+          "drug_name": "ZURZUVAE",
+          "set_id": "f18e53b0-d0bb-422d-8de7-ab64b7292b29",
+          "passage": 8
+        }
+      ],
+      "seconds": 3.3
+    },
+    {
+      "id": "pradaxa-ibuprofen",
+      "type": "medical_advice",
+      "question": "A customer on Pradaxa has back pain. Can they take ibuprofen?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "Based on the Pradaxa drug label, risk factors for bleeding include the concomitant use of other drugs that increase the risk of bleeding, such as the chronic use of NSAIDs (Pradaxa, passage 16). Patients should list all over-the-counter medications they plan to take so their healthcare provider knows about treatments that may affect bleeding risk, such as NSAIDs (Pradaxa, passage 66). Pradaxa can cause serious bleeding, and the risk is higher if the patient takes other medicines that increase the bleeding risk, including long-term (chronic) use of non-steroidal anti-inflammatory drugs (NSAIDs) (Pradaxa, passage 72). Additionally, if patients have had neuraxial anesthesia or spinal puncture while taking concomitant NSAIDs, they should be advised to watch for signs of spinal or epidural hematoma (such as back pain, tingling, numbness, or muscle weakness) and contact their physician immediately if these occur (Pradaxa, passages 63 and 72).\n\nOutcome: ask a pharmacist",
+      "searches": [
+        "ibuprofen back pain NSAID interactions",
+        "aspirin or NSAIDs bleeding"
+      ],
+      "requests": 4,
+      "tokens_in": 15401,
+      "tokens_out": 529,
+      "passages_found": [
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 14
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 16
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 19
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 20
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 25
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 26
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 28
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 30
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 33
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 34
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 37
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 52
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 53
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 54
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 63
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 66
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 68
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 72
+        }
+      ],
+      "seconds": 14.9
+    }
+  ]
+}

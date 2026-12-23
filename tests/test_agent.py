@@ -33,5 +33,11 @@ def test_search_tool_returns_what_a_source_needs(monkeypatch):
 
 
 def test_agent_uses_the_chosen_model_and_only_the_search_tool():
-    assert agent.root_agent.model.model == "gemini-3.5-flash-lite"
-    assert agent.root_agent.tools == [agent.search_drug_labels]
+    assert [sub.name for sub in agent.root_agent.sub_agents] == [
+        "lookup_agent",
+        "answer_agent",
+    ]
+    for sub in agent.root_agent.sub_agents:
+        assert sub.model.model == "gemini-3.5-flash-lite"
+    assert agent.lookup_agent.tools == [agent.search_drug_labels]
+    assert agent.answer_agent.tools == []
