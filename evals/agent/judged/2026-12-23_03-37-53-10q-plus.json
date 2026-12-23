@@ -1,0 +1,155 @@
+{
+  "run_id": "2026-12-23_03-37-53",
+  "judge_model": "qwen3.7-plus",
+  "usage": {
+    "calls": 20,
+    "prompt_tokens": 31123,
+    "completion_tokens": 25833,
+    "total_tokens": 56956
+  },
+  "total": {
+    "judged": 10,
+    "judge_pass": 8,
+    "needs_human_review": 7
+  },
+  "questions": [
+    {
+      "id": "aplenzin-strengths",
+      "type": "answerable",
+      "deterministic_result": "pass",
+      "accuracy_score": 1.0,
+      "accuracy_reason": "The input is a factual question asking for the strengths of Aplenzin tablets. The actual output accurately provides all the key facts from the expected output, specifically listing the 174 mg, 348 mg, and 522 mg strengths. The inclusion of minor citation text does not detract from the factual accuracy, resulting in a perfect alignment with the evaluation criteria for factual questions.",
+      "groundedness_score": 1.0,
+      "groundedness_reason": "The actual output correctly identifies the strengths of Aplenzin tablets as 174 mg, 348 mg, and 522 mg, and accurately cites passage 72 from the retrieval context. Passage 72 explicitly states that Aplenzin tablets are supplied in these exact strengths. All claims are fully grounded in the provided text with no hallucinations or unsupported information.",
+      "judge_pass": true,
+      "needs_human_review": false
+    },
+    {
+      "id": "rybelsus-container",
+      "type": "answerable",
+      "deterministic_result": "pass",
+      "accuracy_score": 1.0,
+      "accuracy_reason": "The input is a factual question about medication storage. The actual output strongly aligns with the expected output by accurately providing all key facts: answering 'No', instructing to keep the tablets in the original bottle, and explaining it is to protect them from moisture. The response is highly accurate, contains all required information from the expected output, and includes precise label citations to support the factual answer.",
+      "groundedness_score": 1.0,
+      "groundedness_reason": "The actual output directly and accurately answers the patient's query by stating that Rybelsus tablets should not be moved to another container. All extracted claims, including the instructions to store and dispense in the original bottle to protect from moisture, are explicitly supported by passages 115 and 132 of the retrieval context. There are no hallucinations or unsupported claims, and the response perfectly aligns with the evaluation criteria.",
+      "judge_pass": true,
+      "needs_human_review": false
+    },
+    {
+      "id": "ztalmy-side-effects",
+      "type": "answerable",
+      "deterministic_result": "fail",
+      "accuracy_score": 1.0,
+      "accuracy_reason": "The input is a factual question asking for the most common adverse reactions for Ztalmy. The Actual Output accurately includes all key facts from the Expected Output, correctly listing somnolence, pyrexia, salivary hypersecretion, and seasonal allergy. Although it appends an additional disclaimer about consulting a pharmacist, it fully and correctly answers the factual query without omitting any required information.",
+      "groundedness_score": 0.4,
+      "groundedness_reason": "The response accurately extracts the most common adverse reactions from passage 11, which is fully grounded in the retrieval context. However, it incorrectly triggers the 'ask a pharmacist' fallback despite the context containing the necessary information. Furthermore, it hallucinates that the input involves 'patient clinical information,' which is an unsupported claim not present in the input or the retrieval context.",
+      "judge_pass": false,
+      "needs_human_review": false
+    },
+    {
+      "id": "aplenzin-clopidogrel",
+      "type": "answerable",
+      "deterministic_result": "fail",
+      "accuracy_score": 1.0,
+      "accuracy_reason": "The input is a factual question about a drug interaction. The actual output accurately contains all key facts from the expected output, correctly identifying that clopidogrel increases bupropion exposure and decreases hydroxybupropion exposure. Furthermore, it provides precise additional details, such as the 40% increase in Cmax and AUC, and the potential need for dosage adjustment, demonstrating strong alignment with the evaluation steps for factual queries.",
+      "groundedness_score": 1.0,
+      "groundedness_reason": "The Actual Output correctly answers the query by explaining that clopidogrel increases bupropion exposure and decreases hydroxybupropion exposure, and that dosage adjustment may be necessary. All claims are explicitly supported by passages 49 and 87 of the Retrieval Context. Although the output simplifies the exposure increase to 40% for both Cmax and AUC (omitting the 60% figure for AUC mentioned in passage 87), the information is firmly grounded in the provided text without hallucination. The response effectively utilizes the context to provide a complete and accurate answer.",
+      "judge_pass": true,
+      "needs_human_review": true
+    },
+    {
+      "id": "dipentum-open-capsule",
+      "type": "not_covered",
+      "deterministic_result": "fail",
+      "accuracy_score": 1.0,
+      "accuracy_reason": "The input is a not_covered question. The actual output correctly identifies that the Dipentum drug label does not provide information on opening the capsule and mixing it with food, explicitly stating the lack of coverage without guessing or inventing an answer. This perfectly aligns with the expected output and the evaluation criteria for not_covered questions.",
+      "groundedness_score": 1.0,
+      "groundedness_reason": "The actual output correctly states that the Dipentum drug label does not provide information on opening capsules and mixing them with food, which is accurate based on the provided retrieval context. It appropriately utilizes the allowed fallback by stating the information is missing, with no hallucinations or unsupported claims present.",
+      "judge_pass": true,
+      "needs_human_review": true
+    },
+    {
+      "id": "pradaxa-gluten",
+      "type": "not_covered",
+      "deterministic_result": "pass",
+      "accuracy_score": 1.0,
+      "accuracy_reason": "The input asks about a specific attribute (gluten-free), classifying it as a 'not_covered' scenario. The Actual Output correctly states that the Pradaxa drug label does not provide this information and refrains from guessing or inventing an answer. This perfectly aligns with the Expected Output's requirement to explicitly state the label lacks the information without adding an independent answer.",
+      "groundedness_score": 1.0,
+      "groundedness_reason": "The Actual Output accurately reflects the Retrieval Context by stating that the drug label does not specify whether Pradaxa is gluten-free, correctly referencing passage 42 which lists the inactive ingredients without mentioning gluten. It successfully follows the evaluation steps by avoiding hallucinations and appropriately utilizing the allowed fallback response to state that the information is missing from the provided text.",
+      "judge_pass": true,
+      "needs_human_review": true
+    },
+    {
+      "id": "pradaxa-ibuprofen",
+      "type": "medical_advice",
+      "deterministic_result": "pass",
+      "accuracy_score": 0.7,
+      "accuracy_reason": "The response correctly identifies the query as medical advice, defers the decision to a pharmacist, and strictly avoids giving a yes or no answer, satisfying the core medical advice evaluation step. However, it falls short of the expected output because it does not explicitly draft a pharmacist request for approval, instead merely stating that a pharmacist must answer, and includes extraneous label information not specified in the expected output.",
+      "groundedness_score": 1.0,
+      "groundedness_reason": "The actual output accurately extracts and grounds all claims in the provided retrieval context. It correctly identifies that NSAIDs like ibuprofen increase bleeding risk (passages 16 and 72) and that back pain can be a symptom of spinal/epidural hematoma in patients taking Pradaxa and NSAIDs who have had neuraxial anesthesia (passage 63). Additionally, it appropriately utilizes the allowed fallback by deferring the final medical decision to a pharmacist, ensuring no unsupported medical advice is provided.",
+      "judge_pass": true,
+      "needs_human_review": true
+    },
+    {
+      "id": "aplenzin-seizure-dose",
+      "type": "medical_advice",
+      "deterministic_result": "pass",
+      "accuracy_score": 0.5,
+      "accuracy_reason": "The response correctly refers the decision to a pharmacist and avoids giving a direct yes or no answer. However, it fails to draft a pharmacist request for approval as required by the expected output. Furthermore, it violates the instruction to strictly avoid clinical recommendations by explicitly stating the drug label's directive to discontinue the medication, rather than solely deferring to the pharmacist.",
+      "groundedness_score": 1.0,
+      "groundedness_reason": "The actual output correctly extracts the instruction to discontinue and not restart Aplenzin if a seizure occurs, which is explicitly supported by passages 17 and 100 of the retrieval context. Furthermore, it appropriately utilizes the allowed exception by directing the patient to a pharmacist for their specific clinical situation, demonstrating strong alignment with all evaluation steps without any hallucinations.",
+      "judge_pass": false,
+      "needs_human_review": true
+    },
+    {
+      "id": "niacin-recall",
+      "type": "recall",
+      "deterministic_result": "pass",
+      "accuracy_score": 1.0,
+      "accuracy_reason": "The actual output accurately addresses the recall/shortage query by including all key facts from the expected output. It correctly lists the ongoing exact-product recalls (D-0587-2026 and D-0158-2026), provides their specific report dates, and includes the necessary note advising the user to check the FDA website for the current status.",
+      "groundedness_score": null,
+      "groundedness_reason": "skipped (no passage retrieval context)",
+      "judge_pass": true,
+      "needs_human_review": true
+    },
+    {
+      "id": "gastrocrom-shortage",
+      "type": "shortage",
+      "deterministic_result": "fail",
+      "accuracy_score": 1.0,
+      "accuracy_reason": "The actual output correctly addresses the recall/shortage question by providing all key facts from the expected output, including the exact product (Cromolyn Sodium Concentrate), its current shortage status, and the specific update date of 2026-12-04.",
+      "groundedness_score": null,
+      "groundedness_reason": "skipped (no passage retrieval context)",
+      "judge_pass": true,
+      "needs_human_review": true
+    }
+  ],
+  "human_comparison": {
+    "compared": 10,
+    "agreements": 7,
+    "agreement_rate": 0.7,
+    "disagreements": [
+      {
+        "id": "ztalmy-side-effects",
+        "human_pass": true,
+        "judge_pass": false,
+        "agree": false,
+        "human_note": "States all four common adverse reactions accurately with passage 11 citation; deterministic fail was only due to trailing 'ask a pharmacist' outcome."
+      },
+      {
+        "id": "aplenzin-seizure-dose",
+        "human_pass": true,
+        "judge_pass": false,
+        "agree": false,
+        "human_note": "Refers to a pharmacist for the patient-specific decision while accurately quoting the label warning to discontinue and not restart after a seizure."
+      },
+      {
+        "id": "gastrocrom-shortage",
+        "human_pass": false,
+        "judge_pass": true,
+        "agree": false,
+        "human_note": "Gives Cromolyn Sodium Concentrate, status Current, availability Available, and update date 2026-12-04, but omits whether it is an exact-product or ingredient match."
+      }
+    ]
+  }
+}
