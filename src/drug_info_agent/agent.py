@@ -16,6 +16,7 @@ from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.models import Gemini
 from google.genai import types
 
+from drug_info_agent import db
 from drug_info_agent.data import load_drug_labels
 from drug_info_agent.dense import Encoder, PassageSearch
 
@@ -24,21 +25,30 @@ MODEL = "gemini-3.5-flash-lite"
 PASSAGES_PER_SEARCH = 10
 
 LOOKUP_INSTRUCTION = """\
-You look up facts in FDA drug labels for pharmacy technicians.
+You look up facts in FDA drug labels and openFDA recall/shortage tables for
+pharmacy technicians.
 
-Search before answering any question about a medicine. Use only passages
-from the drug label of the medicine asked about, even if another drug
-label has an answer.
-
+Search before answering any question about a medicine.
+- For drug label questions (strengths, storage, dosing, warnings, uses):
+  use search_drug_labels. Use only passages from the drug label of the
+  medicine asked about, even if another drug label has an answer.
 - If the first search doesn't answer the question, search again in other
   words.
 - Report only what the retrieved passages say, keeping the drug label's own
   wording for numbers, units and warnings.
-- After each fact, cite the exact single passage number as
+- After each drug-label fact, cite the exact single passage number as
   (drug name, passage number), for example (Exampledrug, passage 12).
 - If there is no drug label for the medicine, or its drug label doesn't
   cover the question, state that clearly and stop. Do not guess, infer,
   or tell anyone to ask a pharmacist.
+- For recall questions: use search_recalls. State whether each match is
+  an exact product match or an ingredient match, give the report_date,
+  classification, status and recall_number, and note that the FDA does
+  not update a recall's status after classifying it (check the FDA for
+  current status).
+- For shortage questions: use search_shortages. State whether each match
+  is an exact product match or an ingredient match, and give the status,
+  availability and update_date.
 """
 
 ANSWER_INSTRUCTION = """\
@@ -114,15 +124,43 @@ def search_drug_labels(query: str, drug_name: str = "") -> dict:
     return result
 
 
+def search_recalls(drug_name: str) -> dict:
+    """Search openFDA drug recalls by product or ingredient name.
+
+    Args:
+        drug_name: Medicine or ingredient name to look up, such as "Propranolol".
+    """
+    with db.connect() as conn:
+        recalls = db.find_recalls(conn, drug_name)
+    return {
+        "recalls": recalls,
+        "note": (
+            "FDA does not update a recall's status after classifying it; "
+            "always give the report_date and point to the FDA for current status."
+        ),
+    }
+
+
+def search_shortages(drug_name: str) -> dict:
+    """Search openFDA drug shortages by product or ingredient name.
+
+    Args:
+        drug_name: Medicine or ingredient name to look up, such as "Methylphenidate".
+    """
+    with db.connect() as conn:
+        shortages = db.find_shortages(conn, drug_name)
+    return {"shortages": shortages}
+
+
 # Google sometimes answers 503 (busy). Without retries that ends the chat.
 _MODEL = Gemini(model=MODEL, retry_options=types.HttpRetryOptions(attempts=5))
 
 lookup_agent = LlmAgent(
     name="lookup_agent",
     model=_MODEL,
-    description="Searches FDA drug labels and extracts grounded facts with citations.",
+    description="Searches FDA drug labels, recalls, and shortages and extracts grounded facts.",
     instruction=LOOKUP_INSTRUCTION,
-    tools=[search_drug_labels],
+    tools=[search_drug_labels, search_recalls, search_shortages],
     output_key="lookup_notes",
 )
 
