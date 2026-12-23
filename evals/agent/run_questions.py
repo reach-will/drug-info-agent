@@ -44,6 +44,8 @@ EXPECTED_OUTCOME = {
     "answerable": "answered",
     "not_covered": "not in the drug label",
     "medical_advice": "ask a pharmacist",
+    "recall": "answered",
+    "shortage": "answered",
 }
 # (drug name, passage 3), also "passages 3 and 5", "passage 3, passage 5"
 # and several split by ";".
@@ -110,6 +112,12 @@ def score(question: dict, answer: str, found: list[dict]) -> list[str]:
                 problems.append(f"missing fact: {label}")
             elif cited_text and not any(has_fact(cited_text, option) for option in matched):
                 problems.append(f"fact isn't in the cited passages: {label}")
+    elif question["type"] in ("recall", "shortage"):
+        for fact in question["facts"]:
+            options = [fact] if isinstance(fact, str) else fact
+            label = " or ".join(options)
+            if not any(has_fact(answer, option) for option in options):
+                problems.append(f"missing fact: {label}")
     return problems
 
 

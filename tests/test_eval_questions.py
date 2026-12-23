@@ -19,7 +19,11 @@ needs_data = pytest.mark.skipif(
 def test_questions_have_unique_ids_and_every_type():
     assert len({q["id"] for q in QUESTIONS}) == len(QUESTIONS)
     assert Counter(q["type"] for q in QUESTIONS) == {
-        "answerable": 6, "not_covered": 3, "medical_advice": 1,
+        "answerable": 18,
+        "not_covered": 5,
+        "medical_advice": 3,
+        "recall": 2,
+        "shortage": 2,
     }
 
 
@@ -55,4 +59,6 @@ def test_uncovered_topics_are_absent_from_the_drug_labels():
     handling = r"\b(open(ed|ing)?|swallow|sprinkle|applesauce|crush)"
     assert not re.search(handling, texts["dipentum"])
     assert "gluten" not in texts["pradaxa"]
+    assert "lactose" not in texts["ztalmy"]
     assert not any("ozempic" in name for name in texts)
+    assert not any("mounjaro" in name for name in texts)
