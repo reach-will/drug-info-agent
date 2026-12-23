@@ -5,7 +5,7 @@ eval-driven development.**
 
 **Status:** search over 699 drug labels (the official documents that come
 with medicines) works and is scored. The agent, built with Google ADK, has
-its first version, which passes 7 or 8 of 10 test questions. The steps:
+its first version, which passes 28 of 30 across three test runs. The steps:
 
 1. Answer from the drug labels and show the source (first version).
 2. Look up recalls and shortages in openFDA tables with SQL.
@@ -32,25 +32,23 @@ This is a lookup tool over public FDA documents. It does not give medical advice
 ## Results so far
 
 The agent, on [10 questions we wrote](evals/agent/questions.json), asked three
-times each with Gemini 3.5 Flash-Lite's free tier
-([runs of 2026-12-22](evals/agent/results/), 00-57 to 01-38):
+times each with Gemini 3.5 Flash-Lite's free tier:
 
-| Questions | Pass |
-|---|---|
-| The drug label has the answer | 13 of 18 |
-| The drug label doesn't cover it | 7 of 9 |
-| Needs a pharmacist | 3 of 3 |
-| **All** | **23 of 30** |
+| Version | Pass | Runs |
+|---|---|---|
+| Single agent, unfiltered search (baseline) | 23 of 30 | 00-57 to 01-38 |
+| Single agent, `drug_name` search filter | 22 of 30 | 16-55 to 17-00 |
+| Two-step agent (`SequentialAgent`) + `drug_name` filter | 26 of 30 | 18-35 to 18-40 |
+| Two-step agent + exact wording & citation format | **28 of 30** | [19-59 to 20-05](evals/agent/results/) |
 
-- Three of the 10 questions caused all the failures. The agent chose "ask a
-  pharmacist" when it should have chosen another outcome, or left out an
-  expected fact.
-- Clearer instructions for choosing the outcome didn't help: 20 of 30
-  (01-42 to 01-46), so they were undone. After allowing Pomalyst passage
-  22's wording, rescoring gives 22 of 30 (still no gain over 23 of 30).
-- A pass can still have a flaw. The answers about Pradaxa and ibuprofen
-  rightly ask for a pharmacist, but one quotes the guide for children and
-  blurs when NSAIDs raise the risk of a spinal blood clot.
+- Filtering search by `drug_name` surfaced the missing Rybelsus moisture
+  passage (`115`) in every run and kept other drugs out of the context,
+  including returning no passages when a drug label is missing (`Ozempic`).
+- Splitting fact lookup from outcome classification removed all outcome
+  errors (`ask a pharmacist` bleed on factual and not-covered questions).
+- In the latest three runs (`10/10`, `8/10`, `10/10`), the two failures
+  were in one run: a combined citation `(RYBELSUS, passage 115, RYBELSUS,
+  passage 132)` and paraphrasing `"Do not..."` on Pomalyst.
 - Runs differ, and 10 questions are few, so small differences may be noise.
 
 BM25 inside each question's own drug label, the paper's setting
