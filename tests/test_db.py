@@ -80,3 +80,37 @@ def test_empty_drug_name_returns_empty_without_querying():
     assert db.find_recalls(conn, "   ") == []
     assert db.find_shortages(conn, "") == []
     assert conn.calls == []
+
+
+def test_insert_pharmacist_request_commits_and_returns_id():
+    class CommitConn(FakeConn):
+        def __init__(self, responses):
+            super().__init__(responses)
+            self.committed = False
+
+        def fetchone(self):
+            return self._responses.pop(0)
+
+        def execute(self, sql, params=None):
+            self.calls.append((sql, params))
+            return self
+
+        def commit(self):
+            self.committed = True
+
+    conn = CommitConn([{"id": 7}])
+    req_id = db.insert_pharmacist_request(
+        conn,
+        drug_name=" Pradaxa ",
+        question=" Can they take ibuprofen? ",
+        summary=" NSAIDs increase bleeding risk. ",
+        sources=" (Pradaxa, passage 16) ",
+    )
+    assert req_id == 7
+    assert conn.committed is True
+    assert conn.calls[0][1] == {
+        "drug_name": "Pradaxa",
+        "question": "Can they take ibuprofen?",
+        "summary": "NSAIDs increase bleeding risk.",
+        "sources": "(Pradaxa, passage 16)",
+    }

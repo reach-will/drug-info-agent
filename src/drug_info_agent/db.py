@@ -10,6 +10,7 @@ from psycopg.rows import dict_row
 
 DEFAULT_RO_DSN = "postgresql://druginfo_ro:druginfo_ro@localhost:5432/drug_info"
 DEFAULT_ADMIN_DSN = "postgresql://druginfo:druginfo@localhost:5432/drug_info"
+DEFAULT_HANDOFF_DSN = "postgresql://druginfo_handoff:druginfo_handoff@localhost:5432/drug_info"
 
 
 def connect(dsn: str | None = None, *, readonly: bool = True) -> psycopg.Connection:
@@ -20,6 +21,13 @@ def connect(dsn: str | None = None, *, readonly: bool = True) -> psycopg.Connect
             if readonly
             else os.environ.get("DATABASE_URL", DEFAULT_ADMIN_DSN)
         )
+    return psycopg.connect(dsn, row_factory=dict_row)
+
+
+def connect_handoff(dsn: str | None = None) -> psycopg.Connection:
+    """Open a Postgres connection as the handoff role (pharmacist_requests only)."""
+    if dsn is None:
+        dsn = os.environ.get("DATABASE_URL_HANDOFF", DEFAULT_HANDOFF_DSN)
     return psycopg.connect(dsn, row_factory=dict_row)
 
 
@@ -144,3 +152,29 @@ def find_shortages(
         for k in ("initial_posting_date", "update_date"):
             r[k] = _iso(r[k])
     return rows
+
+
+def insert_pharmacist_request(
+    conn: psycopg.Connection,
+    *,
+    drug_name: str,
+    question: str,
+    summary: str,
+    sources: str = "",
+) -> int:
+    """Insert an approved pharmacist review request and return its id."""
+    row = conn.execute(
+        """
+        INSERT INTO pharmacist_requests (drug_name, question, summary, sources)
+        VALUES (%(drug_name)s, %(question)s, %(summary)s, %(sources)s)
+        RETURNING id
+        """,
+        {
+            "drug_name": drug_name.strip(),
+            "question": question.strip(),
+            "summary": summary.strip(),
+            "sources": sources.strip(),
+        },
+    ).fetchone()
+    conn.commit()
+    return int(row["id"])
