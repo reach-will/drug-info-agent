@@ -3,16 +3,15 @@
 **An AI agent that answers questions about FDA drug labels, built with
 eval-driven development.**
 
-**Status:** search over 699 drug labels (the official documents that come
-with medicines) works and is scored. The agent, built with Google ADK,
-answers from drug labels, looks up openFDA recalls and shortages in
-Postgres, drafts pharmacist requests behind user confirmation, and is
-evaluated on 30 test questions (25 of 30 deterministic pass, plus a
-DeepEval LLM judge using Qwen). The steps:
+**Status:** search over 699 drug labels, openFDA recalls and shortages in
+Postgres, and pharmacist handoff behind user confirmation are implemented
+and evaluated on 30 test questions (**25 of 30** deterministic pass, plus
+a DeepEval Qwen judge). The steps:
 
 1. Answer from the drug labels and show the source.
 2. Look up recalls and shortages in openFDA tables with SQL.
 3. Draft a request to a pharmacist, and save it after the user approves.
+4. Score 30 questions with plain code checks and a DeepEval LLM judge.
 
 ## How it's evaluated
 
@@ -112,6 +111,40 @@ averages 1 / the rank of the first right result (0 if it isn't in the top
 
 FDARxBench's passages are used as they are, so its gold passage numbers stay
 valid.
+
+## Known failures
+
+- **Outcome misclassification:** `answer_agent` occasionally tags a
+  `not_covered` answer as `Outcome: answered` (`dipentum-open-capsule`,
+  `ztalmy-lactose`) or appends `ask a pharmacist` to a factual lookup
+  (`ztalmy-side-effects`).
+- **Missing optional detail or exact label wording:** Occasionally omits a
+  secondary term (`CYP2B6` on `aplenzin-clopidogrel`), paraphrases `"Do not..."`,
+  combines two citations in one pair of parentheses, or omits the
+  `exact product` / `ingredient` match tag on shortage replies
+  (`gastrocrom-shortage`).
+- **LLM judge limits:** `qwen3.7-plus` is slow (~45s/question due to
+  reasoning tokens), `human_scores.json` is drafted for maintainer review,
+  and `Groundedness` is currently skipped for SQL-only recall/shortage items.
+- **Missing tables in source data:** Some FDARxBench labels drop tables
+  (for example, Invokamet's strengths list).
+
+## Quick demo
+
+With Postgres running (`docker compose up -d`) and `adk web src` open at
+`http://localhost:8000`, try three questions that exercise all three tools:
+
+1. **Drug label lookup:** `"Can I move Rybelsus tablets into another container?"`
+   — returns passages `115` and `132` (original bottle, moisture), ending
+   with `Outcome: answered`.
+2. **Recall SQL lookup:** `"Are there any ongoing FDA recalls for Niacin?"`
+   — separates exact-product matches (such as `D-0587-2026`, reported
+   `2026-06-17`) from ingredient matches, and reminds you to check the FDA
+   for current status.
+3. **Pharmacist handoff:** `"A customer on Pradaxa has back pain. Can they take ibuprofen?"`
+   — cites adult NSAID bleeding and spinal hematoma warnings, declines to give
+   a yes/no, ends with `Outcome: ask a pharmacist`, and pauses for approval
+   before saving to `pharmacist_requests`.
 
 ## How to run
 
