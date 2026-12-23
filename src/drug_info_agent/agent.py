@@ -33,7 +33,8 @@ class DrugFact(BaseModel):
     )
     drug_name: str = Field(description="Drug name from the source.")
     passage: int | None = Field(
-        default=None, description="Passage number for drug_label facts; null for SQL rows."
+        default=None,
+        description="Exact passage number for drug_label facts ONLY. Always null for recall/shortage SQL rows.",
     )
     source_id: str | None = Field(
         default=None, description="Recall number for recalls, or null."
@@ -77,12 +78,14 @@ Search before answering any question about a medicine.
 - Keep each fact's exact wording for numbers, units, and warnings (for
   example, keep "Do not..." as written).
 - For drug-label facts, set passage to the single exact passage number.
-- For recall questions: use search_recalls. Set source_id to recall_number,
-  match_type to "exact_product" or "ingredient", date to report_date, and
-  put the FDA recall status caveat in note.
-- For shortage questions: use search_shortages. Include status,
-  availability, match_type ("exact_product" or "ingredient"), and date
-  (update_date).
+- For recall questions: use search_recalls. Always set passage to null
+  (never invent passage numbers for SQL rows), set source_id to
+  recall_number, match_type to "exact_product" or "ingredient", date to
+  report_date, and put the FDA recall status caveat in note.
+- For shortage questions: use search_shortages. Always set passage to null
+  (never invent passage numbers for SQL rows), include generic_name,
+  status, availability, match_type ("exact_product" or "ingredient"), and
+  date (update_date).
 - Do not guess, infer, or tell anyone to ask a pharmacist.
 """
 
@@ -100,8 +103,9 @@ Rules:
 - Put each drug-label citation in its own parentheses as (drug name,
   passage number), for example (Exampledrug, passage 12). Never combine
   two citations in one pair of parentheses.
-- For recall/shortage answers, explicitly state whether each match is
-  "exact product" or "ingredient", give the date (report_date or
+- For recall/shortage answers, NEVER write "(..., passage N)" citations.
+  Include generic_name when present, explicitly state whether each match
+  is "exact product" or "ingredient", give the date (report_date or
   update_date), and include note verbatim if present.
 - Choose the outcome strictly by what was asked and LookupResult.coverage:
   1. If the question asks what a particular person or customer should do
