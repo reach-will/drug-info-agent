@@ -129,7 +129,11 @@ def test_judge_run_includes_sql_rows_in_retrieval_context(monkeypatch):
                         "status": "Ongoing",
                         "report_date": "2026-06-17",
                         "match_type": "exact_product",
-                    }
+                    },
+                    {
+                        "source": "tool_note",
+                        "note": "FDA does not update a recall's status after classifying it.",
+                    },
                 ],
             }
         ],
@@ -144,3 +148,4 @@ def test_judge_run_includes_sql_rows_in_retrieval_context(monkeypatch):
     assert len(seen_contexts) == 1
     assert seen_contexts[0][0].startswith("[openFDA recall] ")
     assert "D-0587-2026" in seen_contexts[0][0]
+    assert seen_contexts[0][1] == "[tool note] FDA does not update a recall's status after classifying it."
