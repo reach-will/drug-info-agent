@@ -21,7 +21,8 @@ from pydantic import BaseModel, Field
 
 from drug_info_agent import db
 from drug_info_agent.data import load_drug_labels
-from drug_info_agent.dense import Encoder, PassageSearch
+from drug_info_agent.dense import Encoder
+from drug_info_agent.hybrid import HybridPassageSearch
 
 # The exact name, so a new model never changes our scores unnoticed (docs/decisions/0013).
 MODEL = "gemini-3.5-flash-lite"
@@ -136,12 +137,12 @@ INSTRUCTION = f"{LOOKUP_INSTRUCTION}\n---\n{ANSWER_INSTRUCTION}"
 
 
 @lru_cache(maxsize=1)
-def _search() -> PassageSearch:
-    return PassageSearch(load_drug_labels(), Encoder())
+def _search() -> HybridPassageSearch:
+    return HybridPassageSearch(load_drug_labels(), Encoder())
 
 
 def search_drug_labels(query: str, drug_name: str = "") -> dict:
-    """Search the passages of FDA drug labels by meaning.
+    """Search the passages of FDA drug labels using hybrid BM25 + dense search.
 
     Returns the closest passages, best first, even when none of them answers
     the question. Pass drug_name whenever the question names a medicine so

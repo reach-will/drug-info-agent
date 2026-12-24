@@ -18,7 +18,7 @@ a DeepEval Qwen judge). The steps:
 ```mermaid
 flowchart LR
     U["User question"] --> L["lookup_agent (Gemini)"]
-    L --> T1["search_drug_labels (dense, drug filter)"]
+    L --> T1["search_drug_labels (hybrid RRF, drug filter)"]
     L --> T2["search_recalls (SQL, druginfo_ro)"]
     L --> T3["search_shortages (SQL, druginfo_ro)"]
     T1 --> D["699 FDARxBench drug labels"]
@@ -109,9 +109,11 @@ hit rate@1 / @10, then MRR:
 | Search | Finds the drug label | Finds a gold passage, factual | Finds a gold passage, multi-hop |
 |---|---|---|---|
 | BM25, all drug labels | 0.86 / 0.99, 0.91 | 0.46 / 0.79, 0.57 | 0.56 / 0.92, 0.69 |
-| BM25, drug labels named in the question first | 0.93 / 0.96, 0.94 | **0.55** / 0.85, **0.65** | **0.65** / 0.93, **0.75** |
-| Dense, all drug labels | 0.91 / **1.00**, 0.94 | 0.51 / **0.87**, 0.63 | 0.55 / **0.95**, 0.69 |
+| BM25, drug labels named in the question first | 0.93 / 0.96, 0.94 | **0.55** / 0.85, 0.65 | **0.65** / 0.93, **0.75** |
+| Dense, all drug labels | 0.91 / **1.00**, 0.94 | 0.51 / **0.87**, 0.63 | 0.55 / 0.95, 0.69 |
 | Dense, drug labels named in the question first | **0.94** / 0.96, **0.95** | 0.52 / 0.86, 0.63 | 0.56 / 0.92, 0.70 |
+| Hybrid (RRF), all drug labels | 0.90 / **1.00**, 0.94 | 0.52 / 0.86, 0.63 | 0.59 / **0.96**, 0.73 |
+| Hybrid (RRF), drug labels named in the question first | **0.94** / 0.96, **0.95** | **0.55** / **0.87**, **0.66** | 0.64 / 0.94, **0.75** |
 
 Drug-label scores combine factual and multi-hop questions. Dense search
 uses [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5).
@@ -126,8 +128,10 @@ averages 1 / the rank of the first right result (0 if it isn't in the top
   hides the right one.
 - For finding the drug label, dense search alone gets most of that gain at
   the top without the loss at 10.
-- For finding a gold passage, BM25 with the filter is best at 1 and on MRR.
-  Dense search alone is best at 10.
+- For finding a gold passage, hybrid RRF with the drug-name filter is best
+  overall on factual questions (`0.55 / 0.87, 0.66`) and strongly beats
+  dense alone on multi-hop (`0.64 / 0.94, 0.75` vs `0.56 / 0.92, 0.70`).
+  The agent now uses hybrid RRF.
 - Small differences may be noise.
 
 FDARxBench's passages are used as they are, so its gold passage numbers stay
