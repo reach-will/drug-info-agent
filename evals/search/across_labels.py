@@ -19,6 +19,7 @@ from drug_info_agent.across_labels import (
     search_named_drugs,
 )
 from drug_info_agent.dense import DenseSearch, Encoder
+from drug_info_agent.hybrid import fuse_runs
 
 OUT = Path(__file__).resolve().parent / "results" / "across_labels.json"
 
@@ -37,18 +38,22 @@ def main() -> None:
     encoder = Encoder()
     dense_model = encoder.model_name
     dense = DenseSearch(drug_labels, questions, encoder)
+    bm25_all = search_all(drug_labels, questions)
+    bm25_named = search_named_drugs(drug_labels, questions)
+    dense_all = search_all(drug_labels, questions, search=dense)
+    dense_named = search_named_drugs(drug_labels, questions, search=dense)
+
     runs = {
-        "bm25_all_labels": lambda: search_all(drug_labels, questions),
-        "bm25_named_drugs_first": lambda: search_named_drugs(drug_labels, questions),
-        "dense_all_labels": lambda: search_all(drug_labels, questions, search=dense),
-        "dense_named_drugs_first": lambda: search_named_drugs(
-            drug_labels, questions, search=dense
-        ),
+        "bm25_all_labels": bm25_all,
+        "bm25_named_drugs_first": bm25_named,
+        "dense_all_labels": dense_all,
+        "dense_named_drugs_first": dense_named,
+        "hybrid_all_labels": fuse_runs([bm25_all, dense_all]),
+        "hybrid_named_drugs_first": fuse_runs([bm25_named, dense_named]),
     }
 
     results = {}
-    for name, make_run in runs.items():
-        run = make_run()
+    for name, run in runs.items():
         results[name] = {
             subset: score_both(qs, run) for subset, qs in subsets.items()
         }

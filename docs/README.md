@@ -35,6 +35,7 @@ considered.
 | [0016](decisions/0016-pharmacist-request-confirmation.md) | Save pharmacist requests only after ADK confirmation |
 | [0017](decisions/0017-deepeval-qwen-judge.md) | Use DeepEval with Qwen as the LLM judge |
 | [0018](decisions/0018-structured-lookup-result.md) | Use a structured LookupResult schema between agents |
+| [0019](decisions/0019-hybrid-retrieval-rrf.md) | Use hybrid BM25 + dense retrieval with RRF |
 
 ## Adding to the docs
 
