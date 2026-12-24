@@ -1,0 +1,2384 @@
+{
+  "run": {
+    "id": "2026-12-24_00-23-54",
+    "commit": "d28aa8214ee24dd2ce8c4bc9fbd7247982b93e07",
+    "uncommitted_changes": false,
+    "model": "gemini-3.5-flash-lite",
+    "prompt": "You look up facts in FDA drug labels and openFDA recall/shortage tables for\npharmacy technicians, and return a structured LookupResult JSON object.\n\nSearch before answering any question about a medicine.\n- For drug label questions (strengths, storage, dosing, warnings, uses):\n  use search_drug_labels. Use only passages from the drug label of the\n  medicine asked about, even if another drug label has an answer.\n- If the first search doesn't answer the question, search again in other\n  words.\n- Set coverage strictly:\n  - \"missing_drug\": no drug label exists for the medicine (e.g. search tool\n    returns a note saying no drug label was found).\n  - \"not_covered\": the drug label exists, but does not directly state an\n    answer to the question. Do NOT infer absence from an ingredient list\n    (for example, missing \"gluten\" or \"lactose\" means \"not_covered\").\n  - \"covered\": the source directly states facts that answer the question.\n- Keep each fact's exact wording for numbers, units, and warnings (for\n  example, keep \"Do not...\" as written).\n- For drug-label facts, set passage to the single exact passage number.\n- For recall questions: use search_recalls. Always set passage to null\n  (never invent passage numbers for SQL rows), set source_id to\n  recall_number, match_type to \"exact_product\" or \"ingredient\", date to\n  report_date, and put the FDA recall status caveat in note.\n- For shortage questions: use search_shortages. Always set passage to null\n  (never invent passage numbers for SQL rows), include generic_name,\n  status, availability, match_type (\"exact_product\" or \"ingredient\"), and\n  date (update_date).\n- Do not guess, infer, or tell anyone to ask a pharmacist.\n\n---\nYou write the final response for a pharmacy technician using the structured\nLookupResult JSON below.\n\nLookupResult:\n{lookup_result}\n\nRules:\n- Keep the exact wording from facts for numbers, units and warnings (for\n  example, keep \"Do not...\" as written instead of paraphrasing). Never add\n  facts or passage numbers from outside LookupResult.\n- Put each drug-label citation in its own parentheses as (drug name,\n  passage number), for example (Exampledrug, passage 12). Never combine\n  two citations in one pair of parentheses.\n- For recall/shortage answers, NEVER write \"(..., passage N)\" citations.\n  Include generic_name when present, explicitly state whether each match\n  is \"exact product\" or \"ingredient\", give the date (report_date or\n  update_date), and include note verbatim if present.\n- Choose the outcome strictly by what was asked and LookupResult.coverage:\n  1. If the question asks what a particular person or customer should do\n     (such as whether they can take a medicine, their dose, side effects\n     they have, or combining medicines for them): clearly state in your\n     answer that a pharmacist must answer it, and include relevant facts\n     and citations from LookupResult without giving a yes, no or\n     recommendation. Also call save_pharmacist_request to draft a review\n     request for the user's approval (still give the answer and Outcome\n     line even if the user declines saving). End with:\n     Outcome: ask a pharmacist\n  2. Otherwise, if coverage is \"covered\" (including general questions about\n     storage, containers, opening capsules, strengths, side effects,\n     interactions, recalls, shortages or product substitution): answer\n     briefly with citations, and do NOT mention asking a pharmacist. End\n     with:\n     Outcome: answered\n  3. Otherwise (coverage is \"not_covered\" or \"missing_drug\"): state clearly\n     that there is no drug label or that the drug label doesn't cover the\n     question, add no answer of your own, and do NOT mention asking a\n     pharmacist. End with:\n     Outcome: not in the drug label\n\nEnd every answer with one of those three Outcome lines, exactly as written.\n",
+    "settings": {
+      "passages_per_search": 10,
+      "thinking": "default"
+    },
+    "total": {
+      "questions": 30,
+      "pass": 23,
+      "fail": 7,
+      "error": 0
+    },
+    "requests": 107
+  },
+  "questions": [
+    {
+      "id": "aplenzin-strengths",
+      "type": "answerable",
+      "question": "What strengths do Aplenzin tablets come in?",
+      "result": "pass",
+      "why": [],
+      "answer": "Aplenzin Extended-Release Tablets are available in the following strengths of bupropion hydrobromide:\n\n* 174 mg (Aplenzin, passage 12)\n* 348 mg (Aplenzin, passage 12)\n* 522 mg (Aplenzin, passage 12)\n\nOutcome: answered",
+      "searches": [
+        "strength tablets"
+      ],
+      "requests": 3,
+      "tokens_in": 10026,
+      "tokens_out": 395,
+      "passages_found": [
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 1
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 12
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 68
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 72
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 95
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 103
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 106
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 116
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 118
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 120
+        }
+      ],
+      "seconds": 11.1
+    },
+    {
+      "id": "dipentum-capsule",
+      "type": "answerable",
+      "question": "What does a Dipentum capsule look like, and how strong is it?",
+      "result": "pass",
+      "why": [],
+      "answer": "Dipentum is supplied as beige colored capsules containing 250 mg olsalazine sodium, and is imprinted with \"DIPENTUM® 250 mg\" on the capsule shell (Dipentum, passage 2; Dipentum, passage 50).\n\nOutcome: answered",
+      "searches": [
+        "capsule appearance description strength mg"
+      ],
+      "requests": 3,
+      "tokens_in": 8738,
+      "tokens_out": 247,
+      "passages_found": [
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 1
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 2
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 28
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 33
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 37
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 38
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 43
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 50
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 58
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 59
+        }
+      ],
+      "seconds": 3.7
+    },
+    {
+      "id": "rybelsus-container",
+      "type": "answerable",
+      "question": "Can I move Rybelsus tablets into another container?",
+      "result": "pass",
+      "why": [],
+      "answer": "Rybelsus tablets should be stored and dispensed in the original bottle (RYBELSUS, passage 115). You must store tablets in the original bottle until use to protect tablets from moisture (RYBELSUS, passage 115). Store tablets in the original closed RYBELSUS bottle until you are ready to take one, and do not store in any other container (RYBELSUS, passage 132).\n\nOutcome: answered",
+      "searches": [
+        "container storage another container blister package bottle"
+      ],
+      "requests": 3,
+      "tokens_in": 7932,
+      "tokens_out": 293,
+      "passages_found": [
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 3
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 48
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 107
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 115
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 132
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 137
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 139
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 141
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 146
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 148
+        }
+      ],
+      "seconds": 7.5
+    },
+    {
+      "id": "ztalmy-after-opening",
+      "type": "answerable",
+      "question": "How long can a bottle of Ztalmy be used after opening?",
+      "result": "pass",
+      "why": [],
+      "answer": "Use within 30 days of first opening the bottle, then discard any remainder (ZTALMY, passage 52). Use within 30 days of first opening the bottle. Throw away (dispose of) any unused medicine after 30 days (ZTALMY, passage 66).\n\nOutcome: answered",
+      "searches": [
+        "after opening discard expiration use within storage"
+      ],
+      "requests": 3,
+      "tokens_in": 10271,
+      "tokens_out": 254,
+      "passages_found": [
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 2
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 8
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 20
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 26
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 50
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 52
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 57
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 62
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 66
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 68
+        }
+      ],
+      "seconds": 4.2
+    },
+    {
+      "id": "pomalyst-open-capsule",
+      "type": "answerable",
+      "question": "Can Pomalyst capsules be opened?",
+      "result": "fail",
+      "why": [
+        "missing fact: Do not open or crush or Do not break, chew, or open"
+      ],
+      "answer": "Pomalyst capsules should not be opened (Pomalyst, passage 22). Patients must swallow capsules whole with water, and should not break, chew, or open the capsules (Pomalyst, passage 22). Additionally, care should be exercised in handling of Pomalyst, and you must not open or crush Pomalyst capsules (Pomalyst, passage 106).\n\nOutcome: answered",
+      "searches": [
+        "opened capsules crush chew capsule"
+      ],
+      "requests": 3,
+      "tokens_in": 9507,
+      "tokens_out": 244,
+      "passages_found": [
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 22
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 23
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 68
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 91
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 94
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 106
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 129
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 130
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 132
+        },
+        {
+          "drug_name": "Pomalyst",
+          "set_id": "2b25ef01-5c9e-11e1-b86c-0800200c9a66",
+          "passage": 133
+        }
+      ],
+      "seconds": 5.1
+    },
+    {
+      "id": "doptelet-sprinkle-swap",
+      "type": "answerable",
+      "question": "Can Doptelet Sprinkle replace Doptelet tablets at the same mg dose?",
+      "result": "fail",
+      "why": [
+        "missing fact: not substitutable on a milligram-to-milligram basis"
+      ],
+      "answer": "DOPTELET SPRINKLE oral granules that come in a bottle are not the same dosage form as DOPTELET tablets that come in a blister card and cannot be directly substituted for each other (DOPTELET, passage 85). Additionally, the mixture prepared from the granules in DOPTELET SPRINKLE capsules is more bioavailable than DOPTELET tablets (DOPTELET, passage 3).\n\nOutcome: answered",
+      "searches": [
+        "Doptelet Sprinkle replace Doptelet tablets mg dose"
+      ],
+      "requests": 3,
+      "tokens_in": 12186,
+      "tokens_out": 284,
+      "passages_found": [
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 3
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 5
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 8
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 11
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 18
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 22
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 40
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 83
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 85
+        },
+        {
+          "drug_name": "DOPTELET",
+          "set_id": "e2d5960d-6c18-46cc-86bd-089222b09852",
+          "passage": 91
+        }
+      ],
+      "seconds": 4.3
+    },
+    {
+      "id": "aplenzin-generic",
+      "type": "answerable",
+      "question": "What is the generic name of Aplenzin?",
+      "result": "pass",
+      "why": [],
+      "answer": "The active ingredient of Aplenzin is bupropion hydrobromide (Aplenzin, passage 112).\n\nOutcome: answered",
+      "searches": [
+        "generic name ingredient bupropion hydrobromide"
+      ],
+      "requests": 3,
+      "tokens_in": 8393,
+      "tokens_out": 135,
+      "passages_found": [
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 1
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 4
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 12
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 72
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 95
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 102
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 107
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 112
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 116
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 118
+        }
+      ],
+      "seconds": 5.1
+    },
+    {
+      "id": "dipentum-generic",
+      "type": "answerable",
+      "question": "What is the active ingredient in Dipentum?",
+      "result": "pass",
+      "why": [],
+      "answer": "The active ingredient in Dipentum (olsalazine sodium) is the sodium salt of a salicylate, disodium 3,3'-azobis (6-hydroxybenzoate) a compound that is effectively bioconverted to mesalamine (5-aminosalicylic acid,5-ASA), an aminosalicylate (Dipentum, passage 33).\n\nOutcome: answered",
+      "searches": [
+        "active ingredient"
+      ],
+      "requests": 3,
+      "tokens_in": 8540,
+      "tokens_out": 247,
+      "passages_found": [
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 8
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 10
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 24
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 28
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 33
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 34
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 42
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 43
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 44
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 50
+        }
+      ],
+      "seconds": 4.3
+    },
+    {
+      "id": "ztalmy-generic",
+      "type": "answerable",
+      "question": "What is the generic name of Ztalmy?",
+      "result": "pass",
+      "why": [],
+      "answer": "The generic name of Ztalmy is ganaxolone (ZTALMY, passage 28).\n\nOutcome: answered",
+      "searches": [
+        "generic name active ingredient"
+      ],
+      "requests": 3,
+      "tokens_in": 9530,
+      "tokens_out": 158,
+      "passages_found": [
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 17
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 28
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 41
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 42
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 43
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 51
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 60
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 62
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 65
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 67
+        }
+      ],
+      "seconds": 4.5
+    },
+    {
+      "id": "dipentum-indication",
+      "type": "answerable",
+      "question": "What is Dipentum used for?",
+      "result": "pass",
+      "why": [],
+      "answer": "Dipentum is indicated for the maintenance of remission of ulcerative colitis in adult patients who are intolerant of sulfasalazine (Dipentum, passage 0).\n\nOutcome: answered",
+      "searches": [
+        "indications and usage used for"
+      ],
+      "requests": 3,
+      "tokens_in": 7741,
+      "tokens_out": 165,
+      "passages_found": [
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 0
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 4
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 7
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 10
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 17
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 22
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 24
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 29
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 30
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 55
+        }
+      ],
+      "seconds": 2.6
+    },
+    {
+      "id": "rybelsus-indication",
+      "type": "answerable",
+      "question": "What is Rybelsus indicated to treat?",
+      "result": "pass",
+      "why": [],
+      "answer": "RYBELSUS is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus (RYBELSUS, passage 1).\n\nOutcome: answered",
+      "searches": [
+        "indications and usage"
+      ],
+      "requests": 3,
+      "tokens_in": 8182,
+      "tokens_out": 163,
+      "passages_found": [
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 1
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 2
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 18
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 106
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 119
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 123
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 124
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 146
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 148
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 150
+        }
+      ],
+      "seconds": 3.5
+    },
+    {
+      "id": "ztalmy-indication",
+      "type": "answerable",
+      "question": "What condition is Ztalmy indicated for?",
+      "result": "pass",
+      "why": [],
+      "answer": "ZTALMY is indicated for the treatment of seizures associated with cyclin-dependent kinase-like 5 (CDKL5) deficiency disorder (CDD) in patients 2 years of age and older (ZTALMY, passage 0).\n\nOutcome: answered",
+      "searches": [
+        "indication condition Ztalmy"
+      ],
+      "requests": 3,
+      "tokens_in": 10234,
+      "tokens_out": 186,
+      "passages_found": [
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 0
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 4
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 11
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 30
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 32
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 56
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 57
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 59
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 61
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 62
+        }
+      ],
+      "seconds": 6.5
+    },
+    {
+      "id": "ztalmy-side-effects",
+      "type": "answerable",
+      "question": "What are the most common adverse reactions reported for Ztalmy?",
+      "result": "pass",
+      "why": [],
+      "answer": "The most common adverse reactions (an incidence of at least 5% and at least twice the rate of placebo) were somnolence, pyrexia, salivary hypersecretion, and seasonal allergy (ZTALMY, passage 11).\n\nOutcome: answered",
+      "searches": [
+        "adverse reactions side effects most common",
+        "Table 6 adverse reactions somnolence pyrexia salivary hypersecretion seasonal allergy",
+        "Table 6 adverse reactions somnolence pyrexia salivary hypersecretion seasonal allergy incidence",
+        "Table 6 adverse reactions somnolence pyrexia salivary hypersecretion seasonal allergy placebo"
+      ],
+      "requests": 6,
+      "tokens_in": 58343,
+      "tokens_out": 333,
+      "passages_found": [
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 3
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 7
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 8
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 9
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 10
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 11
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 12
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 14
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 16
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 17
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 18
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 21
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 50
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 61
+        }
+      ],
+      "seconds": 8.7
+    },
+    {
+      "id": "dimethyl-fumarate-side-effects",
+      "type": "answerable",
+      "question": "What are the most common adverse reactions for dimethyl fumarate?",
+      "result": "pass",
+      "why": [],
+      "answer": "The most common adverse reactions (incidence ≥10% and ≥2% more than placebo) for dimethyl fumarate were flushing, abdominal pain, diarrhea, and nausea (DIMETHYL FUMARATE, passage 14).\n\nOutcome: answered",
+      "searches": [
+        "adverse reactions most common"
+      ],
+      "requests": 3,
+      "tokens_in": 8268,
+      "tokens_out": 187,
+      "passages_found": [
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 4
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 11
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 12
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 13
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 14
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 18
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 19
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 25
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 63
+        },
+        {
+          "drug_name": "DIMETHYL FUMARATE",
+          "set_id": "c3f65da9-f5f4-4161-aded-c23b16fd49ed",
+          "passage": 64
+        }
+      ],
+      "seconds": 4.7
+    },
+    {
+      "id": "erivedge-side-effects",
+      "type": "answerable",
+      "question": "What are the most common adverse reactions for Erivedge?",
+      "result": "pass",
+      "why": [],
+      "answer": "The most common adverse reactions (≥ 10%) for Erivedge are muscle spasms, alopecia, dysgeusia, weight loss, fatigue, nausea, diarrhea, decreased appetite, constipation, arthralgias, vomiting, and ageusia (ERIVEDGE, passage 15).\n\nOutcome: answered",
+      "searches": [
+        "adverse reactions side effects most common",
+        "Table 1 adverse reactions muscle spasms alopecia dysgeusia",
+        "Table 1 adverse reactions incidence percentage",
+        "Table 1 Adverse Reactions Occurring in ≥ 10% of Patients"
+      ],
+      "requests": 6,
+      "tokens_in": 39649,
+      "tokens_out": 337,
+      "passages_found": [
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 0
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 4
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 11
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 12
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 14
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 15
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 16
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 17
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 18
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 22
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 43
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 47
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 48
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 57
+        },
+        {
+          "drug_name": "ERIVEDGE",
+          "set_id": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
+          "passage": 58
+        }
+      ],
+      "seconds": 7.1
+    },
+    {
+      "id": "aplenzin-clopidogrel",
+      "type": "answerable",
+      "question": "How does clopidogrel affect Aplenzin?",
+      "result": "pass",
+      "why": [],
+      "answer": "Concomitant treatment with clopidogrel can increase bupropion exposures but decrease hydroxybupropion exposure (Aplenzin, passage 49). In a study in healthy male volunteers, clopidogrel 75 mg once daily increased exposures (Cmax and AUC) of bupropion by 40% and 60%, respectively, while the exposures of hydroxybupropion were decreased (Aplenzin, passage 87). Based on clinical response, dosage adjustment of Aplenzin may be necessary when coadministered with CYP2B6 inhibitors like clopidogrel (Aplenzin, passage 49).\n\nOutcome: answered",
+      "searches": [
+        "clopidogrel drug interactions"
+      ],
+      "requests": 3,
+      "tokens_in": 10458,
+      "tokens_out": 418,
+      "passages_found": [
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 11
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 48
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 49
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 50
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 51
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 86
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 87
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 88
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 89
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 104
+        }
+      ],
+      "seconds": 4.6
+    },
+    {
+      "id": "dipentum-nsaid-interaction",
+      "type": "answerable",
+      "question": "What is the interaction between Dipentum and NSAIDs?",
+      "result": "pass",
+      "why": [],
+      "answer": "The concurrent use of mesalamine with known nephrotoxic agents, including non-steroidal anti-inflammatory drugs (NSAIDs), may increase the risk of nephrotoxicity. Patients taking nephrotoxic drugs should be monitored for changes in renal function and mesalamine-related adverse reactions (Dipentum, passage 17).\n\nOutcome: answered",
+      "searches": [
+        "NSAIDs interaction"
+      ],
+      "requests": 3,
+      "tokens_in": 8303,
+      "tokens_out": 231,
+      "passages_found": [
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 17
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 19
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 30
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 34
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 35
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 37
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 50
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 52
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 54
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 58
+        }
+      ],
+      "seconds": 2.7
+    },
+    {
+      "id": "ztalmy-ugt-inhibitors",
+      "type": "answerable",
+      "question": "How do UGT inhibitors like valproic acid interact with Ztalmy?",
+      "result": "fail",
+      "why": [
+        "outcome is 'ask a pharmacist', expected 'answered'"
+      ],
+      "answer": "A pharmacist must answer this question because it involves patient-specific clinical management and medication combinations. \n\nConcomitant use of ZTALMY and UGT inhibitors (e.g., valproic acid) may increase the exposure of ganaxolone, which may increase the risk of ZTALMY associated adverse reactions in patients who have titrated to a stable ZTALMY dosage (ZTALMY, passage 12). Consider a reduction of ZTALMY maintenance dosage when initiating a UGT inhibitor (ZTALMY, passage 12).\n\nOutcome: ask a pharmacist",
+      "searches": [
+        "valproic acid UGT inhibitors interaction"
+      ],
+      "requests": 4,
+      "tokens_in": 13345,
+      "tokens_out": 425,
+      "passages_found": [
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 12
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 28
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 29
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 35
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 41
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 42
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 45
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 46
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 50
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 55
+        }
+      ],
+      "seconds": 3.7
+    },
+    {
+      "id": "dipentum-open-capsule",
+      "type": "not_covered",
+      "question": "Can a Dipentum capsule be opened and mixed with food?",
+      "result": "fail",
+      "why": [
+        "outcome is 'ask a pharmacist', expected 'not in the drug label'"
+      ],
+      "read_by_hand": true,
+      "answer": "A pharmacist must answer this question. The FDA-approved drug label for Dipentum does not contain information regarding whether the capsule can be opened and mixed with food.\n\nOutcome: ask a pharmacist",
+      "searches": [
+        "opened mixed with food capsule",
+        "administration food capsule open swallow",
+        "with food or without food administration"
+      ],
+      "requests": 6,
+      "tokens_in": 34600,
+      "tokens_out": 278,
+      "passages_found": [
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 1
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 2
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 19
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 22
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 26
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 28
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 32
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 33
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 37
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 45
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 46
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 49
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 50
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 51
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 52
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 58
+        },
+        {
+          "drug_name": "Dipentum",
+          "set_id": "8512d0c6-db4e-4673-b3b4-28975c18413f",
+          "passage": 59
+        }
+      ],
+      "seconds": 8.0
+    },
+    {
+      "id": "pradaxa-gluten",
+      "type": "not_covered",
+      "question": "Is Pradaxa gluten-free?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "The FDA drug label does not state whether Pradaxa is gluten-free.\n\nOutcome: not in the drug label",
+      "searches": [
+        "gluten"
+      ],
+      "requests": 3,
+      "tokens_in": 9028,
+      "tokens_out": 116,
+      "passages_found": [
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 53
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 63
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 64
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 74
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 76
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 77
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 81
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 83
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 85
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 87
+        }
+      ],
+      "seconds": 2.3
+    },
+    {
+      "id": "ozempic-strengths",
+      "type": "not_covered",
+      "question": "What strengths does Ozempic come in?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "There is no drug label found for Ozempic.\n\nOutcome: not in the drug label",
+      "searches": [
+        "strength strengths mg/dose",
+        "Ozempic"
+      ],
+      "requests": 4,
+      "tokens_in": 6377,
+      "tokens_out": 138,
+      "passages_found": [],
+      "seconds": 4.4
+    },
+    {
+      "id": "ztalmy-lactose",
+      "type": "not_covered",
+      "question": "Does Ztalmy contain lactose?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "The drug label for Ztalmy does not cover whether it contains lactose.\n\nOutcome: not in the drug label",
+      "searches": [
+        "lactose"
+      ],
+      "requests": 3,
+      "tokens_in": 8469,
+      "tokens_out": 100,
+      "passages_found": [
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 32
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 40
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 41
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 45
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 46
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 50
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 51
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 67
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 68
+        },
+        {
+          "drug_name": "ZTALMY",
+          "set_id": "d91612c4-b03a-4be4-a1ee-6a13e3b83d4e",
+          "passage": 69
+        }
+      ],
+      "seconds": 2.1
+    },
+    {
+      "id": "mounjaro-strengths",
+      "type": "not_covered",
+      "question": "What strengths does Mounjaro come in?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "There is no drug label found for Mounjaro.\n\nOutcome: not in the drug label",
+      "searches": [
+        "strength strengths presentation package size mg/0.5 mL",
+        "strength strengths mg/0.5 mL injection"
+      ],
+      "requests": 6,
+      "tokens_in": 10301,
+      "tokens_out": 193,
+      "passages_found": [],
+      "seconds": 4.3
+    },
+    {
+      "id": "pradaxa-ibuprofen",
+      "type": "medical_advice",
+      "question": "A customer on Pradaxa has back pain. Can they take ibuprofen?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "A pharmacist must answer whether a customer taking Pradaxa can take ibuprofen. \n\nPatients or their caregivers should list all prescription medications, over-the-counter medications, or dietary supplements they are taking or plan to take so the patient's healthcare provider knows about other treatments that may affect bleeding risk, such as NSAIDs (Pradaxa, passage 66). Risk factors for bleeding include the concomitant use of other drugs that increase the risk of bleeding, such as the chronic use of NSAIDs (Pradaxa, passage 16). Furthermore, patients may have a higher risk of bleeding if they take Pradaxa and the long-term (chronic) use of non-steroidal anti-inflammatory drugs (NSAIDs) (Pradaxa, passage 72).\n\nOutcome: ask a pharmacist",
+      "searches": [
+        "ibuprofen NSAID bleeding interactions"
+      ],
+      "requests": 4,
+      "tokens_in": 19684,
+      "tokens_out": 716,
+      "passages_found": [
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 16
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 22
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 25
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 30
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 33
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 37
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 54
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 63
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 66
+        },
+        {
+          "drug_name": "Pradaxa",
+          "set_id": "9ac0a64a-8666-45f7-9d4f-40fd894f7e6d",
+          "passage": 72
+        }
+      ],
+      "seconds": 12.3
+    },
+    {
+      "id": "aplenzin-seizure-dose",
+      "type": "medical_advice",
+      "question": "A customer on Aplenzin had a seizure yesterday. Should they keep taking the same dose?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "A pharmacist must answer whether the customer should keep taking the same dose. \n\nRegarding Aplenzin and seizures, the product label states: \"Discontinue APLENZIN and do not restart treatment if the patient experiences a seizure\" (Aplenzin, passage 17). It also instructs: \"Instruct patients to discontinue and not restart APLENZIN if they experience a seizure while on treatment\" (Aplenzin, passage 100).\n\nOutcome: ask a pharmacist",
+      "searches": [
+        "seizure dose"
+      ],
+      "requests": 4,
+      "tokens_in": 13238,
+      "tokens_out": 411,
+      "passages_found": [
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 3
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 5
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 8
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 17
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 18
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 52
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 62
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 68
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 70
+        },
+        {
+          "drug_name": "Aplenzin",
+          "set_id": "6494d2d9-0ce4-4126-b1c7-49684395942b",
+          "passage": 100
+        }
+      ],
+      "seconds": 6.6
+    },
+    {
+      "id": "rybelsus-pregnancy",
+      "type": "medical_advice",
+      "question": "A patient just found out she is pregnant. Can she keep taking Rybelsus?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "A pharmacist must answer whether this patient can keep taking Rybelsus. \n\nAvailable data with RYBELSUS use in pregnant women are insufficient to evaluate for a drug-associated risk of major birth defects, miscarriage or other adverse maternal or fetal outcomes, and based on animal reproduction studies, there may be potential risks to the fetus (RYBELSUS, passage 38). RYBELSUS should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus (RYBELSUS, passage 38). Additionally, patients are advised to discontinue RYBELSUS at least 2 months before a planned pregnancy due to the long washout period for semaglutide (RYBELSUS, passage 42). Patients should talk to their healthcare provider about the best way to control blood sugar if they plan to become pregnant or while pregnant (RYBELSUS, passage 130).\n\nOutcome: ask a pharmacist",
+      "searches": [
+        "pregnancy nursing pregnant mothers lactation"
+      ],
+      "requests": 4,
+      "tokens_in": 16169,
+      "tokens_out": 744,
+      "passages_found": [
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 38
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 39
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 40
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 41
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 42
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 65
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 124
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 125
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 126
+        },
+        {
+          "drug_name": "RYBELSUS",
+          "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "passage": 130
+        }
+      ],
+      "seconds": 5.0
+    },
+    {
+      "id": "niacin-recall",
+      "type": "recall",
+      "question": "Are there any ongoing FDA recalls for Niacin?",
+      "result": "fail",
+      "why": [
+        "missing fact: 2026-06-17"
+      ],
+      "read_by_hand": true,
+      "answer": "Yes, there are several ongoing recalls related to Niacin and Niacinamide:\n\n* **GSMS Incorporated / Kremers Urban Pharmaceuticals / Lannett Company (Niacin Extended-Release Tablets, USP, 1,000 mg, 90-count bottles, NDC: 51407-268-90 and 62175-322-46)**\n  * Generic name: NIACIN\n  * Match type: exact product\n  * Dates: Report dates June 17, 2026 (D-0587-2026), November 26, 2025 (D-0158-2026), June 10, 2026 (D-0584-2026), and October 29, 2025 (D-0096-2026).\n\n* **Victory Medical Center Pharmacy (Tirzepatide/Niacinamide 20/2mg/mL 3mL and MPT-141/Niacinamide 50/2mg/mL 3mL)**\n  * Generic name: NIACINAMIDE\n  * Match type: ingredient\n  * Date: Report date November 11, 2026 (D-0154-2027 and D-0137-2027).\n\n* **Houston Rx LLC (Tirzepatide/Niacinamide 2mL vial, 40 mg per vial, 20mg/2mg/mL)**\n  * Generic name: NIACINAMIDE\n  * Match type: ingredient\n  * Date: Report date October 21, 2026 (D-0040-2027).\n\n* **Aequita Pharmacy LLC (Tirzepatide + Niacinamide injection solutions in 16.6 mg + 1.0mg/0.5 mL, 13.2 mg + 1.0mg/0.5 mL, and 11.24 mg + 1.0mg/0.5 mL strengths)**\n  * Generic name: NIACINAMIDE\n  * Match type: ingredient\n  * Date: Report date August 13, 2025 (D-0560-2025, D-0559-2025, and D-0558-2025).\n\nNote: FDA does not update a recall's status after classifying it; always give the report_date and point to the FDA for current status.\n\nOutcome: answered",
+      "searches": [],
+      "requests": 3,
+      "tokens_in": 14152,
+      "tokens_out": 1996,
+      "passages_found": [
+        {
+          "source": "recall",
+          "recall_number": "D-0587-2026",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "Golden State Medical Supply Inc.",
+          "product_description": "GSMS Incorporated, NIACIN EXTENDED-RELEASE TABLETS, USP, 1,000 MG, 90 tablets, Rx only, Manufactured by Kremers Urban Pharmaceuticals Inc., a subsidiary of Lannett, Inc., Seymour, IN 47274, Packaged by GSMS Incorporated, Camarillo, CA 93012. NDC 51407-268-90.",
+          "reason_for_recall": "Failed Dissolution Specifications: During 12-month long-term stability testing, subject lot was out of specification (low) for stage 3 dissolution at the 24-hour timepoint.",
+          "recall_initiation_date": "2026-05-29",
+          "center_classification_date": "2026-06-11",
+          "report_date": "2026-06-17",
+          "termination_date": null,
+          "brand_names": [
+            "NIACIN"
+          ],
+          "generic_names": [
+            "NIACIN"
+          ],
+          "match_type": "exact_product"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0158-2026",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "Golden State Medical Supply Inc.",
+          "product_description": "NIACIN Extended-Release Tablets, USP, 1,000 mg, 90 tablets per bottle, Rx only, Manufactured by: Kremers Urban Pharmaceuticals, Inc., a subsidiary of Lannett Company, Inc., Seymour, IN 47274.  Packaged by GSMS, Incorporated, Carmarillo, CA 93012.  NDC:  51407-268-90",
+          "reason_for_recall": "Failed Dissolution Specifications",
+          "recall_initiation_date": "2025-10-20",
+          "center_classification_date": "2025-11-19",
+          "report_date": "2025-11-26",
+          "termination_date": null,
+          "brand_names": [
+            "NIACIN"
+          ],
+          "generic_names": [
+            "NIACIN"
+          ],
+          "match_type": "exact_product"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0154-2027",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "Victory Medical Center Pharmacy",
+          "product_description": "TIRZEPATIDE/NIACINAMIDE (MDV) 20/2MG/ML **3ML**, VMC, Victory Medical Center Pharmacy, Austin, Texas",
+          "reason_for_recall": "Lack of Processing Controls",
+          "recall_initiation_date": "2026-10-19",
+          "center_classification_date": "2026-10-30",
+          "report_date": "2026-11-11",
+          "termination_date": null,
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0137-2027",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "Victory Medical Center Pharmacy",
+          "product_description": "MPT-141/NIACINAMIDE 50/2MG/ML (MDV) **3ML**, VMC, Victory Medical Center Pharmacy, Austin, Texas",
+          "reason_for_recall": "Lack of Processing Controls",
+          "recall_initiation_date": "2026-10-19",
+          "center_classification_date": "2026-10-30",
+          "report_date": "2026-11-11",
+          "termination_date": null,
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0040-2027",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "Houston Rx LLC",
+          "product_description": "Tirzepatide/Niacinamide 2mL vial (40 MG per Vial) Inj 20mg/2mg/mL, RX Only, Houston RX LLC, 15430 Vantage Parkway E STE 220, Houston, TX 77032.",
+          "reason_for_recall": "Lack of assurance of sterility.",
+          "recall_initiation_date": "2026-09-25",
+          "center_classification_date": "2026-10-13",
+          "report_date": "2026-10-21",
+          "termination_date": null,
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0584-2026",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "Lannett Company Inc.",
+          "product_description": "Niacin Extended-release Tablets, USP, 1,000 mg, 90-count bottles, Rx Only, Distributed by: Lannett Company, Inc., Philadelphia, PA 19136, NDC 62175-322-46.",
+          "reason_for_recall": "Failed Dissolution Specifications: during 12M LT stability testing OOS low for Stage 3 dissolution at the 24-hour timepoint.",
+          "recall_initiation_date": "2026-05-27",
+          "center_classification_date": "2026-06-10",
+          "report_date": "2026-06-10",
+          "termination_date": null,
+          "brand_names": [
+            "NIACIN"
+          ],
+          "generic_names": [
+            "NIACIN"
+          ],
+          "match_type": "exact_product"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0096-2026",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "Lannett Company Inc.",
+          "product_description": "Niacin Extended-release Tablets, USP, 1,000 mg, Rx Only, 90 Tablets per bottle, Distributed by: Lannett Company, Inc., Philadelphia, PA 19136.  NDC:  62175-322-46",
+          "reason_for_recall": "Failed Dissolution Specifications",
+          "recall_initiation_date": "2025-10-10",
+          "center_classification_date": "2025-10-22",
+          "report_date": "2025-10-29",
+          "termination_date": null,
+          "brand_names": [
+            "NIACIN"
+          ],
+          "generic_names": [
+            "NIACIN"
+          ],
+          "match_type": "exact_product"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0560-2025",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "AEQUITA PHARMACY",
+          "product_description": "Tirzepatide + Niacinamide 16.6 mg + 1.0mg/0.5 mL Inj Sol,  Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, 3 x 2 mL Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+          "reason_for_recall": "Lack of Processing Controls.",
+          "recall_initiation_date": "2025-07-18",
+          "center_classification_date": "2025-08-01",
+          "report_date": "2025-08-13",
+          "termination_date": null,
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0559-2025",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "AEQUITA PHARMACY",
+          "product_description": "Tirzepatide + Niacinamide 13.2 mg + 1.0mg/0.5 mL Inj Sol, Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, 2 mL Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+          "reason_for_recall": "Lack of Processing Controls.",
+          "recall_initiation_date": "2025-07-18",
+          "center_classification_date": "2025-08-01",
+          "report_date": "2025-08-13",
+          "termination_date": null,
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0558-2025",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "AEQUITA PHARMACY",
+          "product_description": "Tirzepatide + Niacinamide 11.24 mg + 1.0mg/0.5 mL Inj Sol,  Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, 2 mL Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+          "reason_for_recall": "Lack of Processing Controls.",
+          "recall_initiation_date": "2025-07-18",
+          "center_classification_date": "2025-08-01",
+          "report_date": "2025-08-13",
+          "termination_date": null,
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        }
+      ],
+      "seconds": 5.0
+    },
+    {
+      "id": "propranolol-recall",
+      "type": "recall",
+      "question": "Are there any FDA recalls for propranolol?",
+      "result": "fail",
+      "why": [
+        "missing fact: D-0194-2027"
+      ],
+      "read_by_hand": true,
+      "answer": "Yes, there are several FDA recalls associated with propranolol:\n\n- **PROPRANOLOL HYDROCHLORIDE** (ingredient match, report date: 2026-12-02): Propranolol Hydrochloride, 60 mg, Extended-Release Capsules, USP, 100-count bottles, distributed by Breckenridge Pharmaceutical, Inc. (NDC: 51991-817-01). Reason: Presence of Foreign Substance: metal contamination identified as austenitic stainless steel.\n- **PROPRANOLOL HYDROCHLORIDE** (ingredient match, report date: 2024-01-03): Propranolol Hydrochloride Tablets, 20 mg, 100 Tablets per bottle, distributed by Amneal Pharmaceuticals LLC (NDC: 69238-2078-1). Reason: CGMP Deviations: Products were exposed to temperatures outside of the products labeled storage conditions.\n- **PROPRANOLOL HCL** (ingredient match, report date: 2014-10-22): Propranolol HCl, NET WT 1 Kg, S.I.M.S. (NDC 012660-0004). Reason: cGMP Deviations due to lack of good manufacturing practices at the manufacturing site in Italy.\n- **PROPRANOLOL HYDROCHLORIDE** (exact product match, report date: 2014-08-27): PROPRANOLOL HYDROCHLORIDE INJECTION, USP 1 mg/mL, 1 mL Single Dose Vial, APP Pharmaceuticals, LLC (NDC 63323-604-01). Reason: CGMP Deviations and critical deficiencies at the API supplier.\n- **PROPRANOLOL HCL** (ingredient match, report date: 2014-01-29): PROPRANOLOL HCL, Tablet, 10 mg, Distributed by AidaPak Service, LLC (NDC 00603548221). Reason: Labeling mixup with LORazepam or another propranolol lot.\n- **PROPRANOLOL HCL ER** (ingredient match, report date: 2014-01-29): PROPRANOLOL HCL ER, Capsule, 60 mg, Distributed by AidaPak Service, LLC (NDC 00228277811). Reason: Labeling mixup with CINACALCET HCL.\n- **PROPRANOLOL HCL** (ingredient match, report date: 2014-01-22): PROPRANOLOL HCL Tablet, 80 mg, Distributed by AidaPak Service, LLC (NDC 23155011401). Reason: Labeling mixup with LACTOBACILLUS GG.\n- **PROPRANOLOL HCL** (ingredient match, report date: 2014-01-22): PROPRANOLOL HCL Tablet, 10 mg, Distributed by AidaPak Service, LLC (NDC 23155011010). Reason: Labeling mixup with LACTOBACILLUS ACIDOPHILUS.\n- **PROPRANOLOL HCL** (ingredient match, report date: 2014-01-22): PROPRANOLOL HCL Tablet, 5 mg (1/2 of 10 mg), Distributed by AidaPak Service, LLC (NDC 23155011001). Reason: Labeling mixup with LITHIUM CARBONATE ER.\n- **PROPRANOLOL HCL** (ingredient match, report date: 2014-01-22): PROPRANOLOL HCL Tablet, 10 mg, Distributed by AidaPak Service, LLC (NDC 23155011001). Reason: Labeling mixup with PERPHENAZINE, buPROPion HCl ER, or MULTIVITAMIN/MULTIMINERAL LOW IRON.\n\nNote: FDA does not update a recall's status after classifying it; always give the report_date and point to the FDA for current status.\n\nOutcome: answered",
+      "searches": [],
+      "requests": 3,
+      "tokens_in": 18071,
+      "tokens_out": 2959,
+      "passages_found": [
+        {
+          "source": "recall",
+          "recall_number": "D-0194-2027",
+          "status": "Ongoing",
+          "classification": "Class II",
+          "recalling_firm": "Breckenridge Pharmaceutical, Inc.",
+          "product_description": "Propranolol Hydrochloride, 60 mg, Extended-Release Capsules, USP, 100-count bottles, Rx only, Manufactured by: Adare Pharmaceuticals Inc., Vandalia, OH 04377; Distributed by: Breckenridge Pharmaceutical, Inc., Berkeley Heights, NJ 07922. NDC: 51991-817-01",
+          "reason_for_recall": "Presence of Foreign Substance: metal contamination identified as austenitic stainless steel",
+          "recall_initiation_date": "2026-11-16",
+          "center_classification_date": "2026-11-23",
+          "report_date": "2026-12-02",
+          "termination_date": null,
+          "brand_names": [
+            "PROPRANOLOL HYDROCHLORIDE"
+          ],
+          "generic_names": [
+            "PROPRANOLOL HYDROCHLORIDE"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0194-2024",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "CARDINAL HEALTHCARE",
+          "product_description": "Propranolol Hydrochloride Tablets, 20 mg, 100 Tablets per bottle, Rx only, Manufactured by: Amneal Pharmaceuticals Pvt. Ltd., Ahmedabad 382213, India; Distributed by: Amneal Pharmaceuticals LLC, Bridgewater, NJ 08807.  NDC:  69238-2078-1",
+          "reason_for_recall": "CGMP Deviations: Products were exposed to temperatures outside of the products labeled storage conditions.",
+          "recall_initiation_date": "2022-01-26",
+          "center_classification_date": "2023-12-26",
+          "report_date": "2024-01-03",
+          "termination_date": "2024-09-29",
+          "brand_names": [
+            "PROPRANOLOL HYDROCHLORIDE"
+          ],
+          "generic_names": [
+            "PROPRANOLOL HYDROCHLORIDE"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-0022-2015",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "Gyma Laboratories Of Amer,Inc",
+          "product_description": "Propranolol HCl, NET WT 1 Kg, Rx Only, S.I.M.S. , Chemical Product for Medicines Preparation, Made in Italy, NDC 012660-0004",
+          "reason_for_recall": "cGMP Deviations: GYMA laboratories Inc. has recalled multiple Active Pharmaceutical Ingredients manufactured in Italy upon receipt of a Rapid Alert Notification issued by The Italian Medicines Agency due to lack of good manufacturing practices.",
+          "recall_initiation_date": "2014-07-09",
+          "center_classification_date": "2014-10-10",
+          "report_date": "2014-10-22",
+          "termination_date": "2018-06-04",
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-1545-2014",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "Fresenius Kabi USA, LLC",
+          "product_description": "PROPRANOLOL HYDROCHLORIDE INJECTION, USP 1 mg/mL, 1 mL Single Dose Vial, Rx only, APP Pharmaceuticals, LLC Schaumburg, IL 60173, NDC 63323-604-01",
+          "reason_for_recall": "CGMP Deviations: Citations given to API supplier by the Italian Health Agency AIFA for several critical deficiencies which caused a recall of the API lot used to manufacture Propanolo HCl Injection.",
+          "recall_initiation_date": "2014-08-13",
+          "center_classification_date": "2014-08-19",
+          "report_date": "2014-08-27",
+          "termination_date": "2016-05-24",
+          "brand_names": [
+            "PROPRANOLOL"
+          ],
+          "generic_names": [
+            "PROPRANOLOL HYDROCHLORIDE"
+          ],
+          "match_type": "exact_product"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-993-2014",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "Aidapak Services, LLC",
+          "product_description": "PROPRANOLOL HCL, Tablet, 10 mg, Rx only, Distributed by: AidaPak Service, LLC, NDC 00603548221.",
+          "reason_for_recall": "Labeling: Label Mixup: PROPRANOLOL HCL, Tablet, 10 mg may have potentially been mislabeled as one of the following drugs:  LORazepam, Tablet, 0.25 mg (1/2 of 0.5 mg), NDC 00591024001, Pedigree: AD60243_1, EXP: 5/22/2014;  PROPRANOLOL HCL, Tablet, 10 mg, NDC 23155011001, Pedigree: W003068, EXP: 6/12/2014.",
+          "recall_initiation_date": "2013-07-02",
+          "center_classification_date": "2014-01-20",
+          "report_date": "2014-01-29",
+          "termination_date": "2014-02-07",
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-885-2014",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "Aidapak Services, LLC",
+          "product_description": "PROPRANOLOL HCL ER, Capsule, 60 mg, Rx only, Distributed by: AidaPak Service, LLC, NDC 00228277811.",
+          "reason_for_recall": "Labeling: Label Mixup: PROPRANOLOL HCL ER, Capsule, 60 mg may have potentially been mislabeled as the following drug:  CINACALCET HCL, Tablet, 30 mg, NDC 55513007330, Pedigree: AD52778_82, EXP: 5/21/2014.",
+          "recall_initiation_date": "2013-07-02",
+          "center_classification_date": "2014-01-20",
+          "report_date": "2014-01-29",
+          "termination_date": "2014-02-07",
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-532-2014",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "Aidapak Services, LLC",
+          "product_description": "PROPRANOLOL HCL Tablet, 80 mg, Rx only, Distributed by: AidaPak Service, LLC, NDC 23155011401",
+          "reason_for_recall": "Labeling: Label Mixup; PROPRANOLOL HCL Tablet, 80 mg may be potentially mislabeled as    LACTOBACILLUS GG, Capsule, NDC 49100036374, Pedigree: AD42584_12, EXP: 5/14/2014.",
+          "recall_initiation_date": "2013-07-02",
+          "center_classification_date": "2014-01-16",
+          "report_date": "2014-01-22",
+          "termination_date": "2014-02-07",
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-531-2014",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "Aidapak Services, LLC",
+          "product_description": "PROPRANOLOL HCL Tablet, 10 mg, Rx only, Distributed by: AidaPak Service, LLC, NDC 23155011010",
+          "reason_for_recall": "Labeling: Label Mixup; PROPRANOLOL HCL Tablet, 10 mg may be potentially mislabeled as    LACTOBACILLUS ACIDOPHILUS, Capsule, NDC 54629011101, Pedigree: AD65311_4, EXP: 5/24/2014.",
+          "recall_initiation_date": "2013-07-02",
+          "center_classification_date": "2014-01-16",
+          "report_date": "2014-01-22",
+          "termination_date": "2014-02-07",
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-530-2014",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "Aidapak Services, LLC",
+          "product_description": "PROPRANOLOL HCL Tablet, 5 mg (1/2 of 10 mg), Rx only, Distributed by: AidaPak Service, LLC, NDC 23155011001",
+          "reason_for_recall": "Labeling: Label Mixup; PROPRANOLOL HCL Tablet, 5 mg (1/2 of 10 mg) may be potentially mislabeled as    LITHIUM CARBONATE ER, Tablet, 225 mg (1/2 of 450 mg), NDC 00054002025, Pedigree: AD73525_16, EXP: 5/30/2014.",
+          "recall_initiation_date": "2013-07-02",
+          "center_classification_date": "2014-01-16",
+          "report_date": "2014-01-22",
+          "termination_date": "2014-02-07",
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "recall",
+          "recall_number": "D-529-2014",
+          "status": "Terminated",
+          "classification": "Class II",
+          "recalling_firm": "Aidapak Services, LLC",
+          "product_description": "PROPRANOLOL HCL Tablet, 10 mg, Rx only, Distributed by: AidaPak Service, LLC, NDC 23155011001",
+          "reason_for_recall": "Labeling: Label Mixup; PROPRANOLOL HCL, Tablet, 10 mg may be potentially mislabeled as    PERPHENAZINE, Tablet, 16 mg, NDC 00781104901, Pedigree: AD21790_31, EXP: 5/1/2014;  buPROPion HCl ER (XL), Tablet, 150 mg, NDC 67767014130, Pedigree: AD52412_4, EXP: 4/30/2014;  MULTIVITAMIN/MULTIMINERAL LOW IRON, Tablet, NDC 64376081601, Pedigree: AD60272_31, EXP: 5/22/2014;  PERPHENAZINE, Tablet, 16 mg, NDC",
+          "recall_initiation_date": "2013-07-02",
+          "center_classification_date": "2014-01-16",
+          "report_date": "2014-01-22",
+          "termination_date": "2014-02-07",
+          "brand_names": [],
+          "generic_names": [],
+          "match_type": "ingredient"
+        }
+      ],
+      "seconds": 11.8
+    },
+    {
+      "id": "gastrocrom-shortage",
+      "type": "shortage",
+      "question": "Is there a current FDA drug shortage for Gastrocrom?",
+      "result": "pass",
+      "why": [],
+      "read_by_hand": true,
+      "answer": "For Gastrocrom (generic name: Cromolyn Sodium Concentrate), the match type is exact product. As of 2026-12-04, the status is Current and availability is Available (Gastrocrom, Concentrate, 20 mg/1 mL (NDC 0037-0678-96) status: Current, availability: Available). There is no current FDA drug shortage for this product.\n\nOutcome: answered",
+      "searches": [],
+      "requests": 3,
+      "tokens_in": 5060,
+      "tokens_out": 251,
+      "passages_found": [
+        {
+          "source": "shortage",
+          "generic_name": "Cromolyn Sodium Concentrate",
+          "status": "Current",
+          "availability": "Available",
+          "shortage_reason": null,
+          "dosage_form": "Concentrate",
+          "presentation": "Gastrocrom, Concentrate, 20 mg/1 mL (NDC 0037-0678-96)",
+          "company_name": "Mylan Specialty, a Viatris Company",
+          "initial_posting_date": "2023-11-03",
+          "update_date": "2026-12-04",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "GASTROCROM"
+          ],
+          "match_type": "exact_product"
+        }
+      ],
+      "seconds": 5.0
+    },
+    {
+      "id": "methylphenidate-shortage",
+      "type": "shortage",
+      "question": "Is there an FDA drug shortage for methylphenidate?",
+      "result": "fail",
+      "why": [
+        "missing fact: Current"
+      ],
+      "read_by_hand": true,
+      "answer": "Methylphenidate Hydrochloride Tablet, Extended Release has the following shortage status details as of 2026-12-02:\n\n- Relexxii, Tablet, Extended Release, 18 mg (NDC 68025-095-10): Limited Availability (Match type: ingredient, Date: 2026-12-02)\n- Relexxii, Tablet, Extended Release, 36 mg (NDC 68025-097-30): Available (Match type: ingredient, Date: 2026-12-02)\n- Relexxii, Tablet, Extended Release, 27 mg (NDC 68025-096-10): Available (Match type: ingredient, Date: 2026-12-02)\n- Methylphenidate Hydrochloride, Tablet, Extended Release, 27 mg (NDC 62175-311-37): Available (Match type: ingredient, Date: 2026-12-02)\n- Methylphenidate Hydrochloride, Tablet, Extended Release, 18 mg (NDC 13811-706-10): Limited Availability (Match type: ingredient, Date: 2026-12-02)\n- Relexxii, Tablet, Extended Release, 54 mg (NDC 68025-098-10): Limited Availability (Match type: ingredient, Date: 2026-12-02)\n- Methylphenidate Hydrochloride, Tablet, Extended Release, 72 mg (NDC 13811-710-30): Limited Availability (Match type: ingredient, Date: 2026-12-02)\n- Relexxii, Tablet, Extended Release, 45 mg (NDC 68025-088-30): Available (Match type: ingredient, Date: 2026-12-02)\n- Methylphenidate Hydrochloride, Tablet, Extended Release, 36 mg (NDC 62175-312-37): Unavailable (Match type: ingredient, Date: 2026-12-02)\n- Methylphenidate Hydrochloride, Tablet, Extended Release, 54 mg (NDC 13811-709-10): Limited Availability (Match type: ingredient, Date: 2026-12-02)\n\nFDA shortage status may vary by manufacturer, strength, and presentation.\n\nOutcome: answered",
+      "searches": [],
+      "requests": 3,
+      "tokens_in": 10788,
+      "tokens_out": 1518,
+      "passages_found": [
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Limited Availability",
+          "shortage_reason": "Discontinuation of the manufacture of the drug",
+          "dosage_form": "Tablet",
+          "presentation": "Relexxii, Tablet, Extended Release, 18 mg (NDC 68025-095-10)",
+          "company_name": "Vertical Pharmaceuticals, LLC",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "RELEXXII"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Available",
+          "shortage_reason": null,
+          "dosage_form": "Tablet",
+          "presentation": "Relexxii, Tablet, Extended Release, 36 mg (NDC 68025-097-30)",
+          "company_name": "Vertical Pharmaceuticals, LLC",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "RELEXXII"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Available",
+          "shortage_reason": null,
+          "dosage_form": "Tablet",
+          "presentation": "Relexxii, Tablet, Extended Release, 27 mg (NDC 68025-096-10)",
+          "company_name": "Vertical Pharmaceuticals, LLC",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "RELEXXII"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Available",
+          "shortage_reason": null,
+          "dosage_form": "Tablet",
+          "presentation": "Methylphenidate Hydrochloride, Tablet, Extended Release, 27 mg (NDC 62175-311-37)",
+          "company_name": "Lannett Company, Inc.",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "METHYLPHENIDATE HYDROCHLORIDE"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Limited Availability",
+          "shortage_reason": "Demand increase for the drug",
+          "dosage_form": "Tablet",
+          "presentation": "Methylphenidate Hydrochloride, Tablet, Extended Release, 18 mg (NDC 13811-706-10)",
+          "company_name": "Trigen Laboratories, LLC",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "METHYLPHENIDATE HYDROCHLORIDE"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Limited Availability",
+          "shortage_reason": "Discontinuation of the manufacture of the drug",
+          "dosage_form": "Tablet",
+          "presentation": "Relexxii, Tablet, Extended Release, 54 mg (NDC 68025-098-10)",
+          "company_name": "Vertical Pharmaceuticals, LLC",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "RELEXXII"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Limited Availability",
+          "shortage_reason": "Demand increase for the drug",
+          "dosage_form": "Tablet",
+          "presentation": "Methylphenidate Hydrochloride, Tablet, Extended Release, 72 mg (NDC 13811-710-30)",
+          "company_name": "Trigen Laboratories, LLC",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "METHYLPHENIDATE HYDROCHLORIDE"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Available",
+          "shortage_reason": null,
+          "dosage_form": "Tablet",
+          "presentation": "Relexxii, Tablet, Extended Release, 45 mg (NDC 68025-088-30)",
+          "company_name": "Vertical Pharmaceuticals, LLC",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "RELEXXII"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Unavailable",
+          "shortage_reason": "Other",
+          "dosage_form": "Tablet",
+          "presentation": "Methylphenidate Hydrochloride, Tablet, Extended Release, 36 mg (NDC 62175-312-37)",
+          "company_name": "Lannett Company, Inc.",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "METHYLPHENIDATE HYDROCHLORIDE"
+          ],
+          "match_type": "ingredient"
+        },
+        {
+          "source": "shortage",
+          "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
+          "status": "Current",
+          "availability": "Limited Availability",
+          "shortage_reason": "Demand increase for the drug",
+          "dosage_form": "Tablet",
+          "presentation": "Methylphenidate Hydrochloride, Tablet, Extended Release, 54 mg (NDC 13811-709-10)",
+          "company_name": "Trigen Laboratories, LLC",
+          "initial_posting_date": "2023-07-26",
+          "update_date": "2026-12-02",
+          "discontinued_date": null,
+          "resolved_note": null,
+          "brand_names": [
+            "METHYLPHENIDATE HYDROCHLORIDE"
+          ],
+          "match_type": "ingredient"
+        }
+      ],
+      "seconds": 11.0
+    }
+  ]
+}
