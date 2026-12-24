@@ -170,7 +170,7 @@ async def ask(question: str) -> dict:
     session = await runner.session_service.create_session(app_name="evals", user_id="evals")
     message = types.Content(role="user", parts=[types.Part(text=question)])
     result = {"answer": "", "searches": [], "found": [], "sql_found": [],
-              "requests": 0, "tokens_in": 0, "tokens_out": 0}
+              "tool_notes": [], "requests": 0, "tokens_in": 0, "tokens_out": 0}
     while message is not None:
         pending_confirmation = None
         async for event in runner.run_async(
@@ -196,6 +196,8 @@ async def ask(question: str) -> dict:
                     result["sql_found"].append({"source": "recall", **r})
                 for s in resp.get("shortages", []):
                     result["sql_found"].append({"source": "shortage", **s})
+                if (note := resp.get("note")) and note not in result["tool_notes"]:
+                    result["tool_notes"].append(note)
             if event.is_final_response() and event.content:
                 result["answer"] = "".join(
                     p.text or "" for p in event.content.parts or [] if not p.thought
@@ -231,13 +233,16 @@ async def run_question(question: dict, wait: float = 0) -> dict:
         why = score(question, result["answer"], result["found"])
         found = {(p["drug_name"], p["set_id"], p["passage"]) for p in result.pop("found")}
         sql_found = result.pop("sql_found", [])
+        tool_notes = [
+            {"source": "tool_note", "note": n} for n in result.pop("tool_notes", [])
+        ]
         row |= {"result": "fail" if why else "pass", "why": why}
         if question["type"] != "answerable":
             row["read_by_hand"] = True
         row |= result
         row["passages_found"] = [
             {"drug_name": d, "set_id": s, "passage": n} for d, s, n in sorted(found)
-        ] + sql_found
+        ] + sql_found + tool_notes
     row["seconds"] = round(time.time() - start, 1)
     print(f"{row['result']:5}  {row['id']}  {'; '.join(row['why'])[:200]}", flush=True)
     return row

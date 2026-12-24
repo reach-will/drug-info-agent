@@ -214,6 +214,8 @@ def judge_run(
             elif p.get("source") in ("recall", "shortage"):
                 row_data = {k: v for k, v in p.items() if k != "source" and v not in (None, "", [])}
                 context.append(f"[openFDA {p['source']}] {json.dumps(row_data, ensure_ascii=False)}")
+            elif p.get("source") == "tool_note" and p.get("note"):
+                context.append(f"[tool note] {p['note']}")
         tc = LLMTestCase(
             input=item["question"],
             actual_output=item["answer"],

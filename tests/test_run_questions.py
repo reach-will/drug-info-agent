@@ -142,6 +142,7 @@ def test_rescore_run_skips_sql_entries_in_passages_found():
                 "passages_found": [
                     {"drug_name": "P", "set_id": "a", "passage": 2},
                     {"source": "recall", "recall_number": "D-1"},
+                    {"source": "tool_note", "note": "FDA caveat"},
                 ],
             }
         ]
